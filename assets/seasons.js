@@ -51,6 +51,11 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/bc26final",
+          "note": "MIT’s 16-team final tournament."
+        },
+        {
           "label": "Watch a preserved tournament match",
           "url": "https://releases.battlecode.org/client/battlecode26/1.0.7/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc26%2Freplays%2F0fff1c91-641f-4709-8f6b-8e8ff5fd1dfc.bc26"
         },
@@ -89,6 +94,33 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Postmortem · “Sloppy Joe Pirates”",
           "url": "https://www.youtube.com/watch?v=8PEjZTzAjSA"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Generalized Stroke’s Theorem · Bot source",
+          "url": "https://github.com/uravt/Battlecode26",
+          "note": "The runner-up team links this code in its postmortem."
+        },
+        {
+          "label": "food · Bot source",
+          "url": "https://github.com/AlexT101/battlecode26",
+          "note": "Public repository with the finalist’s submitted bot."
+        },
+        {
+          "label": "Lorem Ipsum · Bot source",
+          "url": "https://github.com/Coderz75/Battlecode2026",
+          "note": "The finalist team links this code in its postmortem."
+        },
+        {
+          "label": "3MiceWalkIntoABar · Bot source",
+          "url": "https://github.com/outercloudstudio/battlecode-2026",
+          "note": "The team’s public release from the final tournament."
+        },
+        {
+          "label": "Powerpuff Girls · Bot source",
+          "url": "https://github.com/battlecode-archive/2026-Powerpuff-Girls",
+          "note": "Main tournament finalist. Public team release."
         }
       ],
       "History": [
@@ -188,6 +220,16 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official Java finals bracket",
+          "url": "https://challonge.com/bc25javafinal",
+          "note": "The main 16-team Java tournament."
+        },
+        {
+          "label": "Official Python finals bracket",
+          "url": "https://challonge.com/bc25pythonfinal",
+          "note": "The separate five-team Python final tournament."
+        },
+        {
           "label": "Watch a preserved tournament match",
           "url": "https://releases.battlecode.org/client/battlecode25/3.1.0/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc25java%2Freplays%2F782cd8de-7894-4d06-80c3-237d88673923.bc25java"
         },
@@ -226,6 +268,63 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Postmortem · “The Kragle”",
           "url": "https://battlecode.org/assets/files/postmortem-2025-the-kragle.pdf"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Silicon Geese · Bot source",
+          "url": "https://github.com/bredisrising/MIT-Battlecode-2025",
+          "note": "Public code from a Java finalist."
+        },
+        {
+          "label": "SPAARK · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-SPAARK",
+          "note": "The official team release from the high school champions."
+        },
+        {
+          "label": "Just Woke Up · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-Just-Woke-Up",
+          "note": "1st place in the main tournament. Public team release."
+        },
+        {
+          "label": "confused · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-confused",
+          "note": "2nd place in the main tournament. Public team release."
+        },
+        {
+          "label": "Om Nom · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-Om-Nom",
+          "note": "3rd place in the main tournament. Public team release."
+        },
+        {
+          "label": "immutable · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-immutable",
+          "note": "4th place in the main tournament. Public team release."
+        },
+        {
+          "label": "Gone Whalin · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-Gone-Whalin",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "lobster roll · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-lobster-roll",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "placeholder name 2 · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-placeholder-name-2",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "podemice · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-podemice",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "subscribe to caterpillow · Bot source",
+          "url": "https://github.com/battlecode-archive/2025-subscribe-to-caterpillow",
+          "note": "Main tournament finalist. Public team release."
         }
       ],
       "History": [
@@ -321,6 +420,11 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/bc24final",
+          "note": "MIT’s 16-team final tournament."
+        },
+        {
           "label": "Watch a preserved tournament match",
           "url": "https://releases.battlecode.org/client/battlecode24/3.0.5/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc24%2Freplays%2F6a87a7a0-97a6-42de-a1d2-22a070b8f1c8.bc24"
         },
@@ -347,6 +451,43 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Postmortem · “muskellunge” (13th)",
           "url": "https://dteather.com/blogs/battlecode24/"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "cout for clout · Bot source",
+          "url": "https://github.com/ChiMasterBing/battlecode24/tree/main/src/waxingmoon",
+          "note": "The high school champion’s final bot, linked in its postmortem."
+        },
+        {
+          "label": "muskellunge · Bot source",
+          "url": "https://github.com/shrimpkin/battlecode_24",
+          "note": "The team linked its 13th-place implementation in its writeup."
+        },
+        {
+          "label": "Gone Sharkin' · Bot source",
+          "url": "https://github.com/battlecode-archive/2024-Gone-Sharkin",
+          "note": "1st place in the main tournament. Public team release."
+        },
+        {
+          "label": "camel_case · Bot source",
+          "url": "https://github.com/battlecode-archive/2024-camel_case",
+          "note": "2nd place in the main tournament. Public team release."
+        },
+        {
+          "label": "dont eat my nonorientable shapes · Bot source",
+          "url": "https://github.com/battlecode-archive/2024-dont-eat-my-nonorientable-shapes",
+          "note": "3rd place in the main tournament. Public team release."
+        },
+        {
+          "label": "om nom · Bot source",
+          "url": "https://github.com/battlecode-archive/2024-om-nom",
+          "note": "4th place in the main tournament. Public team release."
+        },
+        {
+          "label": "placeholder name · Bot source",
+          "url": "https://github.com/battlecode-archive/2024-placeholder-name",
+          "note": "Main tournament finalist. Public team release."
         }
       ],
       "History": [
@@ -441,6 +582,11 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/bc23final",
+          "note": "MIT’s 16-team final tournament."
+        },
+        {
           "label": "Watch a preserved tournament match",
           "url": "https://releases.battlecode.org/client/battlecode23/3.0.15/visualizer.html?https://storage.googleapis.com/mitbattlecode-production-secure/episode/bc23/replays/429eb2e2-775b-43be-9ad6-0c9c738f4c73.bc23"
         },
@@ -479,6 +625,63 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "MIT News Video",
           "url": "https://www.youtube.com/watch?v=uz5hyXn9ICQ"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "no thoughts head empty · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-no-thoughts-head-empty",
+          "note": "The team placed second in the MIT Newbie tournament."
+        },
+        {
+          "label": "Producing Perfection · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-Producing-Perfection",
+          "note": "1st place in the main tournament. Public team release."
+        },
+        {
+          "label": "Gone Fishin' · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-Gone-Fishin",
+          "note": "2nd place in the main tournament. Public team release."
+        },
+        {
+          "label": "4 Musketeers · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-4-Musketeers",
+          "note": "3rd place in the main tournament. Public team release."
+        },
+        {
+          "label": "Your Anchor Is On Another Island · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-Your-Anchor-Is-On-Another-Island",
+          "note": "4th place in the main tournament. Public team release."
+        },
+        {
+          "label": "bruh · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-bruh",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "camel_case · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-camel_case",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "don't @ me · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-dont-at-me",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "Meteor · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-Meteor",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "Mittens · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-Mittens",
+          "note": "Main tournament finalist. Public team release."
+        },
+        {
+          "label": "om_nom · Bot source",
+          "url": "https://github.com/battlecode-archive/2023-om_nom",
+          "note": "Main tournament finalist. Public team release."
         }
       ],
       "History": [
@@ -577,12 +780,34 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/bc22_final",
+          "note": "MIT’s 16-team final tournament."
+        },
+        {
           "label": "Browser replay viewer",
           "url": "https://releases.battlecode.org/client/battlecode22/2.2.1/visualizer.html"
         },
         {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=X5d00wtBX3k"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Public team submissions for Mutation",
+          "url": "https://github.com/orgs/battlecode-archive/repositories?q=2022",
+          "note": "Battlecode Archive’s season-wide code collection."
+        },
+        {
+          "label": "wololo · Bot source",
+          "url": "https://github.com/battlecode-archive/2022-wololo",
+          "note": "The winning team’s public submission in Battlecode Archive."
+        },
+        {
+          "label": "5 Musketeers · Bot source",
+          "url": "https://github.com/battlecode-archive/2022-5-Musketeers",
+          "note": "The public code from the seventh–eighth place team."
         }
       ],
       "History": [
@@ -665,6 +890,11 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/bc21_final",
+          "note": "MIT’s 16-team final tournament."
+        },
+        {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=8UnK0dASHjo"
         },
@@ -687,6 +917,28 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Postmortem · “llllllll’s Disciple” (HS 3rd)",
           "url": "https://ivyzhang.me/bc21-postmortem"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Baby Ducks · Winner’s postmortem",
+          "url": "https://web.archive.org/web/20211208225123id_/http://web.mit.edu/agrebe/www/battlecode/21/index.html",
+          "note": "Team roster, strategy, and tournament notes from the champions."
+        },
+        {
+          "label": "Malott Fat Cats · Bot source",
+          "url": "https://github.com/IvanGeffner/battlecode2021",
+          "note": "The fourth-place team links this repository in its postmortem."
+        },
+        {
+          "label": "wololo · Bot source",
+          "url": "https://github.com/iliao2345/Battlecode2021",
+          "note": "The team released its code alongside its seventh–eighth place writeup."
+        },
+        {
+          "label": "Three Musketeers · Bot source",
+          "url": "https://github.com/BSreenivas0713/Battlecode2021",
+          "note": "The public code linked by the ninth–twelfth place team."
         }
       ],
       "History": [
@@ -790,6 +1042,11 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/bc20_final",
+          "note": "MIT’s 16-team final tournament."
+        },
+        {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=G4YwPfY2eBs"
         },
@@ -808,6 +1065,33 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Postmortem · “confused” (HS 2nd)",
           "url": "https://battlecode.org/assets/files/postmortem-2020-confused.pdf"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Battlegaode · Team postmortem",
+          "url": "https://web.archive.org/web/20200629175637id_/http://web.mit.edu/agrebe/www/battlecode/20/index.html",
+          "note": "Strategy and tournament notes from the third-place team."
+        },
+        {
+          "label": "smite · Bot source",
+          "url": "https://github.com/mvpatel2000/battlecode2020",
+          "note": "The runner-up team’s public repository."
+        },
+        {
+          "label": "The High Ground · Bot source",
+          "url": "https://github.com/uvafan/bc20",
+          "note": "Public release from the fourth-place team."
+        },
+        {
+          "label": "Bowl of Chowder · Bot source",
+          "url": "https://github.com/StoneT2000/Battlecode2020",
+          "note": "The team released its fifth–sixth place entry and postmortem."
+        },
+        {
+          "label": "confused · Bot source",
+          "url": "https://github.com/skipiano/bc20",
+          "note": "The second-place high school team links this code in its postmortem."
         }
       ],
       "History": [
@@ -887,6 +1171,11 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/bc_19_finals",
+          "note": "MIT’s 16-team Crusade final tournament."
+        },
+        {
           "label": "Official sample replay",
           "url": "https://raw.githubusercontent.com/battlecode/battlecode19/master/coldbrew/replay.bc19"
         },
@@ -909,6 +1198,18 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "“Oak’s Last Disciple”",
           "url": "https://battlecode.org/assets/files/postmortem-2019-oak.pdf"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "smite · Bot source",
+          "url": "https://github.com/mvpatel2000/Battlecode2019",
+          "note": "The winning team’s public repository."
+        },
+        {
+          "label": "Double J · Team postmortem",
+          "url": "https://github.com/programjames/BC19Bot/blob/master/Battlecode%202019%20Postmortem/Battlecode%202019%20Postmortem.md",
+          "note": "The team’s public writeup and repository."
         }
       ],
       "History": [
@@ -993,6 +1294,13 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=QdljkowowC4"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Battlecode finalist coverage in The Tech",
+          "url": "https://thetech.com/2018/02/08/iap-competitions",
+          "note": "A contemporaneous account of the final tournament and team strategies."
         }
       ],
       "History": [
@@ -1084,8 +1392,20 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://challonge.com/sv/69amgww2",
+          "note": "MIT’s 16-team final tournament."
+        },
+        {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=jkgt-c3Ag58"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "MIT Rejects Society · Bot source",
+          "url": "https://github.com/humford/Battlecode2017",
+          "note": "A public release from the finalists."
         }
       ],
       "History": [
@@ -1202,6 +1522,23 @@ window.BATTLECODE_SEASONS = [
           "url": "https://www.youtube.com/watch?v=4ruUyCbhnWg"
         }
       ],
+      "Teams & bots": [
+        {
+          "label": "future perfect · Bot source",
+          "url": "https://github.com/TheDuck314/battlecode2016",
+          "note": "The winning entry from Luchang Jin and Greg McGlynn."
+        },
+        {
+          "label": "Post-finals team releases",
+          "url": "https://web.archive.org/web/20160406043912id_/http://battlecodeforum.org/t/post-finals-share-your-code/254",
+          "note": "An archived community thread with public repositories shared by teams after the final."
+        },
+        {
+          "label": "Foundation · Bot source",
+          "url": "https://github.com/bshimanuki/battlecode2016",
+          "note": "The fourth-place team’s public release."
+        }
+      ],
       "History": [
         {
           "label": "MIT’s past years entry",
@@ -1285,6 +1622,13 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=RCdPQyG3c-U"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "the other team · Bot source",
+          "url": "https://github.com/TheDuck314/battlecode2015",
+          "note": "Greg McGlynn’s winning release includes the finals bot."
         }
       ],
       "History": [
@@ -1376,6 +1720,18 @@ window.BATTLECODE_SEASONS = [
           "url": "https://www.youtube.com/watch?v=JA2slZrL2wg"
         }
       ],
+      "Teams & bots": [
+        {
+          "label": "that one team · Bot source",
+          "url": "https://github.com/TheDuck314/battlecode2014",
+          "note": "Greg McGlynn’s winning entry."
+        },
+        {
+          "label": "that one team · Winner’s recollections",
+          "url": "https://web.archive.org/web/20180128165703id_/http://www.anatid.net:80/2014/12/battlecode-2014-recollections.html",
+          "note": "Greg McGlynn explains his 2014 strategy and finals run."
+        }
+      ],
       "History": [
         {
           "label": "MIT’s past years entry",
@@ -1456,8 +1812,30 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Final placements reported by The Tech",
+          "url": "https://www.thetech.com/2013/02/05/6x70-v133-n1",
+          "note": "Contemporary coverage lists Teh Nubs, Not Very Good At Battlecode, and GrumpyCat."
+        },
+        {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=sfiW7kZMpp8"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Archived official team roster",
+          "url": "https://web.archive.org/web/20130113024616id_/http://www.battlecode.org:80/contestants/teams/",
+          "note": "An early-season snapshot of the 2013 teams."
+        },
+        {
+          "label": "Teh Nubs · Bot source",
+          "url": "https://github.com/asdfryan/battlecode2013/tree/master/teams",
+          "note": "The winning team’s submission and earlier versions."
+        },
+        {
+          "label": "Teh Nubs · Winner’s postmortem",
+          "url": "https://tehnubs.blogspot.com/2013/02/battlecode-2013.html",
+          "note": "The champions describe how their strategy evolved."
         }
       ],
       "History": [
@@ -1546,6 +1924,18 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=v2QrKeZADig"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "fun gamers · Winner’s introduction to Battlecode",
+          "url": "https://cory.li/battlecode-intro/",
+          "note": "Cory Li reflects on the 2012 champion bot and other early seasons."
+        },
+        {
+          "label": "fun gamers · Team strategy lecture",
+          "url": "https://www.youtube.com/watch?v=pISCwkvKMZ0",
+          "note": "An MIT OpenCourseWare guest lecture from the 2012 winning team."
         }
       ],
       "History": [
@@ -1668,6 +2058,13 @@ window.BATTLECODE_SEASONS = [
         }
       ],
       "Matches": [],
+      "Teams & bots": [
+        {
+          "label": "Gunface · Published code excerpts",
+          "url": "https://stevearc.blogspot.com/2011/12/code-snippits_17.html",
+          "note": "The winner shares examples from the bot and its tooling."
+        }
+      ],
       "History": [
         {
           "label": "Archived competition overview",
@@ -1766,6 +2163,11 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official finals bracket",
+          "url": "https://web.archive.org/web/20100209040448id_/http://battlecode.mit.edu:80/2010/final-bracket.html",
+          "note": "The original final tournament record lists each round and team."
+        },
+        {
           "label": "Final tournament · part 1",
           "url": "https://www.youtube.com/watch?v=-xY49_R-8vA"
         },
@@ -1776,6 +2178,13 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Final tournament · part 3",
           "url": "https://www.youtube.com/watch?v=QffHpgESJ4g"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Championship recap in The Tech",
+          "url": "https://www.thetech.com/2010/02/02/battlecode-v130-n1",
+          "note": "Profiles the winners and describes their tournament strategy."
         }
       ],
       "History": [
@@ -1851,6 +2260,16 @@ window.BATTLECODE_SEASONS = [
         }
       ],
       "Matches": [
+        {
+          "label": "BattleCode Open Tournament results",
+          "url": "https://byronknoll.blogspot.com/2009/04/battlecode-tournament-results.html",
+          "note": "A contestant’s record of the separate open tournament held after the MIT finals."
+        },
+        {
+          "label": "Official MIT finals bracket",
+          "url": "https://web.archive.org/web/20090219234713id_/http://battlecode.mit.edu:80/2009/tournaments/finalbracket",
+          "note": "The original bracket preserves round-by-round pairings and team numbers."
+        },
         {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=4wrWv9dt_E0"
@@ -1947,8 +2366,20 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official final standings",
+          "url": "https://web.archive.org/web/20080821075730id_/http://battlecode.mit.edu/2008/info/glory",
+          "note": "MIT’s Hall of Fame lists the top teams in the MIT and open tournaments."
+        },
+        {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=62vm1Z4_Gok"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Championship recap in The Tech",
+          "url": "https://thetech.com/2008/02/08/6370-v128-n2",
+          "note": "Contemporary coverage of the winners and other finalists."
         }
       ],
       "History": [
@@ -2060,8 +2491,20 @@ window.BATTLECODE_SEASONS = [
       ],
       "Matches": [
         {
+          "label": "Official tournament ranks and match data",
+          "url": "https://web.archive.org/web/20070210202716id_/http://battlecode.mit.edu:80/2007/contestants/tournament",
+          "note": "MIT’s seeding ranks and tournament records."
+        },
+        {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=ycC4qNlmJKQ"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Finalist profiles in The Tech",
+          "url": "https://www.thetech.com/2007/02/06/16370-v127-n1",
+          "note": "Interviews with the winning team and Leeeeroooy Jenkins."
         }
       ],
       "History": [
@@ -2144,13 +2587,26 @@ window.BATTLECODE_SEASONS = [
           "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2006/software.pdf"
         }
       ],
-      "Matches": [],
-      "History": [
+      "Matches": [
         {
-          "label": "Archived RoboCraft site",
+          "label": "Official final standings and RoboCraft site",
           "url": "https://web.archive.org/web/20060905072939/http://robocraft.mit.edu/2006/home/index.html",
-          "note": "Wayback Machine · 2006-09-05"
+          "note": "Final placements and team members from the original competition site."
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Preserved contestant bot sources",
+          "url": "https://github.com/aiba/battlecode-history/tree/main/2006/teams",
+          "note": "Original team packages identified by number."
         },
+        {
+          "label": "Original team roster",
+          "url": "https://web.archive.org/web/20060905073246id_/http://robocraft.mit.edu/2006/home/teams",
+          "note": "Matches team numbers to names in the 2006 source archive."
+        }
+      ],
+      "History": [
         {
           "label": "MIT’s past years entry",
           "url": "https://battlecode.org/past.html#y2006"
@@ -2228,6 +2684,18 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Final tournament",
           "url": "https://www.youtube.com/watch?v=wX4fDTwtxl8"
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Official registered teams",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/community/team-list.html",
+          "note": "Lists champions CDG as Team 14."
+        },
+        {
+          "label": "Final tournament photographs",
+          "url": "https://github.com/aiba/battlecode-history/tree/main/2005/final-tournament-photos",
+          "note": "Preserved photos from the RoboCraft final."
         }
       ],
       "History": [
@@ -2321,6 +2789,58 @@ window.BATTLECODE_SEASONS = [
           "url": "https://www.youtube.com/watch?v=6jSaNKkPdhc"
         }
       ],
+      "Teams & bots": [
+        {
+          "label": "Team 19 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team19.jar",
+          "note": "1st place. The archive contains Java source."
+        },
+        {
+          "label": "Team 88 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team88.jar",
+          "note": "2nd place. The archive contains Java source."
+        },
+        {
+          "label": "Team 53 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team53.jar",
+          "note": "3rd place. The archive contains Java source and compiled classes."
+        },
+        {
+          "label": "Team 65 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team65.jar",
+          "note": "4th place. The archive contains Java source."
+        },
+        {
+          "label": "Team 57 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team57.jar",
+          "note": "5th place. The archive contains Java source."
+        },
+        {
+          "label": "Team 15 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team15.jar",
+          "note": "6th place. The archive contains Java source."
+        },
+        {
+          "label": "Team 6 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team06.jar",
+          "note": "7th place. The archive contains Java source."
+        },
+        {
+          "label": "Team 16 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team16.jar",
+          "note": "8th place. The archive contains Java source."
+        },
+        {
+          "label": "Team 20 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team20.jar",
+          "note": "9th place. The archive contains Java source and compiled classes."
+        },
+        {
+          "label": "Team 59 · Bot submission (JAR)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2004/teams/team59.jar",
+          "note": "10th place. The archive contains Java source."
+        }
+      ],
       "History": [
         {
           "label": "Official final standings",
@@ -2399,7 +2919,20 @@ window.BATTLECODE_SEASONS = [
           "url": "https://codeload.github.com/aiba/battlecode-history/zip/refs/heads/main"
         }
       ],
-      "Matches": [],
+      "Matches": [
+        {
+          "label": "Official final tournament bracket",
+          "url": "https://web.archive.org/web/20031229181945id_/http://web.mit.edu:80/ieee/6.370/2003/web/bracket.shtml",
+          "note": "The original double-elimination layout lists seeds and match slots."
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Hyperbola · Winning bot design notes",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/winning-team/team26/README.TXT",
+          "note": "Team 26 explains the preserved player’s strategy."
+        }
+      ],
       "History": [
         {
           "label": "MIT’s past years entry",
@@ -2476,7 +3009,7 @@ window.BATTLECODE_SEASONS = [
         {
           "label": "Archived tournament bracket",
           "url": "https://web.archive.org/web/20040125064913id_/http://web.mit.edu/ieee/6.370/2002/web/bracket.shtml",
-          "note": "Wayback Machine · 2004-01-25"
+          "note": "The official rerun placed Team 39 first, Team 25 second, and Team 32 third."
         },
         {
           "label": "Preliminary results",
@@ -2570,7 +3103,30 @@ window.BATTLECODE_SEASONS = [
           "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
         }
       ],
-      "Matches": [],
+      "Matches": [
+        {
+          "label": "Original contest results",
+          "url": "https://web.archive.org/web/20031003121706id_/http://web.mit.edu:80/ieee/6.370/2001/web/results.html",
+          "note": "MIT’s results index covers preliminaries, seeding, and eliminations."
+        },
+        {
+          "label": "Official final standings",
+          "url": "https://web.archive.org/web/20031004223021id_/http://web.mit.edu:80/ieee/6.370/2001/web/finals/index.html",
+          "note": "The complete 2001 elimination standings with team numbers."
+        }
+      ],
+      "Teams & bots": [
+        {
+          "label": "Original registered teams",
+          "url": "https://web.archive.org/web/20031003123208id_/http://web.mit.edu:80/ieee/6.370/2001/web/teams.html",
+          "note": "MIT’s registration roster."
+        },
+        {
+          "label": "DoesNotKnowJava and SocaBoys · Preliminary bots (JAR)",
+          "url": "https://web.archive.org/web/20031014203752id_/http://web.mit.edu:80/ieee/6.370/2001/web/prelims/prelims-top-two.jar",
+          "note": "MIT released these test builds early in the contest. Both teams later reached the finals."
+        }
+      ],
       "History": [
         {
           "label": "MIT’s past years entry",
