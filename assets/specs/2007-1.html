@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2007 · Battlecode specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://web.archive.org/web/20151205235952/http://battlecode.mit.edu/2007/docs/specs.html" target="_blank" rel="noopener noreferrer">Battlecode specifications</a></p>
+    
+<div>
+<h1>BattleCode 2007 Specifications</h1>
+</div>
+<p></p>
+<hr/>
+<p></p>
+<ul>
+<li><a href="#toc1">1. Robot Overview</a>
+</li>
+<li><a href="#toc2">2. Rounds and Timing</a>
+<ul>
+<li><a href="#toc3">2.1. Overview</a>
+</li>
+<li><a href="#toc4">2.2. Gameplay</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc5">3. Energon</a>
+<ul>
+<li><a href="#toc6">3.1. Overview</a>
+</li>
+<li><a href="#toc7">3.2. Obtaining Energon</a>
+</li>
+<li><a href="#toc8">3.3. Upkeep</a>
+</li>
+<li><a href="#toc9">3.4. Maximum Energon</a>
+</li>
+<li><a href="#toc10">3.5. Upgrades</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc11">4. The Map</a>
+<ul>
+<li><a href="#toc12">4.1. Overview</a>
+</li>
+<li><a href="#toc13">4.2. Layout</a>
+</li>
+<li><a href="#toc14">4.3. Height</a>
+</li>
+<li><a href="#toc15">4.4. Map Files</a>
+</li>
+<li><a href="#toc16">4.5. Constraints</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc17">5. The Objective</a>
+</li>
+<li><a href="#toc18">6. Games and Matches</a>
+</li>
+<li><a href="#toc19">7. Robot Abilities</a>
+<ul>
+<li><a href="#toc20">7.1. Actions</a>
+</li>
+<li><a href="#toc21">7.2. Sensors</a>
+</li>
+<li><a href="#toc22">7.3. Radio Communication</a>
+</li>
+<li><a href="#toc23">7.4. Transferring Energon</a>
+</li>
+<li><a href="#toc24">7.5. Suicide</a>
+</li>
+<li><a href="#toc25">7.6. EMPs</a>
+</li>
+<li><a href="#toc26">7.7. Archon Memory</a>
+</li>
+<li><a href="#toc27">7.8. Control Bits, Indicator Strings, and Breakpoints</a>
+</li>
+<li><a href="#toc28">7.9. Ending turn</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc29">8. Writing a Player</a>
+<ul>
+<li><a href="#toc30">8.1. Introduction</a>
+</li>
+<li><a href="#toc31">8.2. RobotController</a>
+</li>
+<li><a href="#toc32">8.3. Example: team000</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc33">9. Timing</a>
+<ul>
+<li><a href="#toc34">9.1. Introduction</a>
+</li>
+<li><a href="#toc35">9.2. Yielding</a>
+</li>
+<li><a href="#toc36">9.3. Monitoring</a>
+</li>
+<li><a href="#toc37">9.4. GameActionExceptions</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc38">10. Mechanics</a>
+<ul>
+<li><a href="#toc39">10.1. Java Language Usage</a>
+</li>
+<li><a href="#toc40">10.2. Memory Usage</a>
+</li>
+<li><a href="#toc41">10.3. Stack Overflows</a>
+</li>
+<li><a href="#toc42">10.4. Exceptions</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc43">11. Debugging</a>
+<ul>
+<li><a href="#toc44">11.1. System.out</a>
+</li>
+<li><a href="#toc45">11.2. Debug Methods</a>
+</li>
+<li><a href="#toc46">11.3. Breakpoints</a>
+</li>
+<li><a href="#toc47">11.4. Tournaments &amp; Course Credit</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc48">12. Disclaimers</a>
+</li>
+<li><a href="#toc49">Appendices</a>
+<ul>
+<li><a href="#toc50">Appendix A: Javadocs</a>
+</li>
+<li><a href="#toc51">Appendix B: robot abilities</a>
+</li>
+<li><a href="#toc52">Appendix C: Other Game Constants</a>
+</li>
+<li><a href="#toc53">Appendix D: Sensor and Attack Range Diagrams</a>
+<ul>
+<li><a href="#toc54">Archon</a>
+</li>
+<li><a href="#toc55">EMP</a>
+</li>
+<li><a href="#toc56">SAM</a>
+</li>
+<li><a href="#toc57">Scout</a>
+</li>
+<li><a href="#toc58">Soldier</a>
+</li>
+<li><a href="#toc59">Tank</a>
+</li>
+</ul>
+</li>
+<li><a href="#toc60">Appendix E: Specification Changelog</a>
+</li>
+</ul>
+</li>
+</ul>
+<p></p>
+<hr/>
+<p></p>
+<p>
+For this year's competition, you will write Java programs that play the game of BattleCode. BattleCode is a realtime strategy game. However, there are a number of differences between BattleCode and other realtime strategy games you may be familiar with.
+</p>
+<p>
+First, there is no collective player that controls the team. Instead, each robot is controlled by a separate instance of a class, and robots may only share information amongst themselves using radio communication.
+</p>
+<p>
+Second, there are no collective resources in BattleCode. Instead, there is a single type of resource called "energon," and each robot manages its own energon reserve.
+</p>
+<p>
+Third, the entire game is run by the BattleCode software; save for a couple exceptions, there is no human intervention during the course of the game.
+</p>
+<p>
+The rest of this document explains in detail the physics of the BattleCode world, and how to write your player.
+</p>
+<a id="toc1" name="toc1"></a>
+<h1>1. Robot Overview</h1>
+<p>
+Robots are the central part of the BattleCode world. They come in six varieties, each one having a distinct set of properties. These varieties are denoted by the RobotType enum. The following table describes the different robot types: 
+</p>
+<table>
+<tr>
+<td><img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/art/archon1.png"/></td>
+<td><b>Archon</b></td>
+<td>A special unit that produces energon, and cannot be spawned.</td>
+</tr>
+<tr>
+<td><img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/art/soldier1.png"/></td>
+<td><b>Soldier</b></td>
+<td>A cheap and fast ground unit that attacks other ground units at close range.</td>
+</tr>
+<tr>
+<td><img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/art/sam1.png"/></td>
+<td><b>SAM</b></td>
+<td>A Surface-to-Air Missile unit that attacks air units at close-medium range but cannot attack ground units.</td>
+</tr>
+<tr>
+<td><img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/art/tank1.png"/></td>
+<td><b>Tank</b></td>
+<td>A slow but hefty ground unit that attacks ground units with a powerful but delayed attack.</td>
+</tr>
+<tr>
+<td><img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/art/scout1.png"/></td>
+<td><b>Scout</b></td>
+<td>A fast and lightweight air unit that attacks other air units at close range.</td>
+</tr>
+<tr>
+<td><img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/art/emp1.png"/></td>
+<td><b>EMP</b></td>
+<td>An air unit that can detonate itself to damage nearby Archons.</td>
+</tr>
+</table>
+<p>
+Robots can evolve into different types according to the following evolution chart:
+</p>
+<p>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/evolution.png"/>
+</p>
+<a id="toc2" name="toc2"></a>
+<h1>2. Rounds and Timing</h1>
+<a id="toc3" name="toc3"></a>
+<h2>2.1. Overview</h2>
+<p>
+The "round" is the basic unit of time for a BattleCode match. Each round, every robot's player gets to use the processor for a certain amount of computation (see Timing below for more details on this). 
+</p>
+<a id="toc4" name="toc4"></a>
+<h2>2.2. Gameplay</h2>
+<p>
+During each game round, the existing robots are run sequentially, in their order of creation.  All actions (e.g., moving and attacking) take effect immediately, even before the remaining robots of the round are run.  This means that if Robot 1 was created before Robot 2, and Robot 1 moves during its turn, Robot 2 will see Robot 1 in its new location in the same round.  When all robots' computations have been run, the round is over.  At that point, several updates are made, including message broadcasts, energon transfers, energon upkeep, and removing robots that have less than 0 energon (in that order).
+</p>
+<a id="toc5" name="toc5"></a>
+<h1>3. Energon</h1>
+<a id="toc6" name="toc6"></a>
+<h2>3.1. Overview</h2>
+<p>
+Energon is the universal life-force in the BattleCode world. Every robot has an amount of energon, called its energon level.  When a robot is attacked, its energon level decreases.  If a robot has no energon at the end of a round, it dies and is removed from the game. 
+</p>
+<p>
+Energon is additionally used as a resource. It can be "spent" to create new robots, evolve into a different robot, or broadcast messages.  Robots are also capable of transferring energon to adjacent robots.
+</p>
+<p>
+With the exception of Archons, all robots consume energon simply by existing.  Each round, every robot's energon level decreases by an amount specified by RobotType.energonUpkeep().
+</p>
+<a id="toc7" name="toc7"></a>
+<h2>3.2. Obtaining Energon</h2>
+<p>
+Special units called Archons can produce energon.  Each Archon's energon level increases by a certain amount each round, called its energon production.  An Archon's energon production can be increased by picking up a production upgrade (see Upgrades), or decreased by being hit with an EMP (see below).
+</p>
+<p>
+All units also receive slight energon boosts by conserving computations.  This will be discussed further under Yielding below.
+</p>
+<a id="toc8" name="toc8"></a>
+<h2>3.3. Upkeep</h2>
+<p>
+Since all units except Archons consume energon, Archons can only support certain many robots each.  This imposes a natural unit limit instead of a hardcoded fixed number.  The choice of units and their differing decay rates determines how many robots a team may support.
+</p>
+<a id="toc9" name="toc9"></a>
+<h2>3.4. Maximum Energon</h2>
+<p>
+Each robot has a maximum energon level.  Archons cannot produce energon to exceed their maximum level, and robots cannot receive energon transfers that would exceed their maximum level.  Archons can increase their maximum energon level by picking up maximum energon upgrades (see Upgrades).  However, all other robots have a maximum energon level that is fixed by their robot type.
+</p>
+<a id="toc10" name="toc10"></a>
+<h2>3.5. Upgrades</h2>
+<p>
+The BattleCode world contains useful upgrades on the map.  When an Archon moves to the same location as an upgrade, it is automatically picked up.  An upgrade can only be collected once, i.e., once an Archon takes it, it's gone.  Note that only Archons can pick up upgrades.
+</p>
+<p>
+There are two types of upgrades: production upgrades, and max energon upgrades.  Collecting a production upgrade permanently increasing the Archon's production.  Collecting a max energon upgrade permanently increases the Archon's maximum energon level.
+</p>
+<a id="toc11" name="toc11"></a>
+<h1>4. The Map</h1>
+<a id="toc12" name="toc12"></a>
+<h2>4.1. Overview</h2>
+<p>
+BattleCode maps consist of a grid of squares, each with a pair of integer coordinates. Each square has a type of terrain: land or water. Land squares are traversible by all units; water squares are traversible only by airborne units.  Locations on the map are represented as instances of MapLocation objects. 
+</p>
+<a id="toc13" name="toc13"></a>
+<h2>4.2. Layout</h2>
+<p>
+Map coordinates are represented similarly to the pixels on a computer screen: x-coordinates increase moving to the right (East), and y-coordinates increase moving down (South). However, as an extra challenge, the top-left corner of the map is not necessarily (0, 0). The coordinates are randomly shifted, so the top-left corner might be (10573, 49972), to pick two random numbers. Thus, map boundaries cannot be inferred using absolute coordinates. 
+</p>
+<a id="toc14" name="toc14"></a>
+<h2>4.3. Height</h2>
+<p>
+Objects in the BattleCode world can exist at one of three vertical levels on the map: these levels are for ground robots, air robots, and upgrades. These levels are defined in the MapHeight enumeration. Only one object may exist per location per level at any given time. Certain robot types are restricted to the ground, and so may only occupy land squares, while others inhabit the air and so may traverse land or water squares.
+</p>
+<a id="toc15" name="toc15"></a>
+<h2>4.4. Map Files</h2>
+<p>
+Maps are specified by XML files, and can be found in the maps folder of the release archive. The schema for the files should be fairly intuitive, so if you'd like to add your own maps you can use the provided maps as a basis. 
+</p>
+<a id="toc16" name="toc16"></a>
+<h2>4.5. Constraints</h2>
+<p>
+You are welcome to create any map files you'd like, in order to test your players.  However, the maps used for the tournaments will abide by the following constraints. If a constraint is not listed here, do not assume that the tournament maps will abide by it. 
+</p>
+<ul>
+<li>The map will be rectangular, no smaller than 25 squares by 25 squares, and no larger than 40 squares by 40 squares. 
+</li>
+<li>Maps will look roughly like ground-traversible regions or corridors separated by thin areas of water. 
+</li>
+<li>There will exist a ground-traversible path between any two land squares. 
+</li>
+<li>The map will have a border of water at least one tile wide.
+</li>
+<li>Each team will start with 4 Archons, in a contiguous 2x2 square
+</li>
+<li>Teams' starting locations will be on diametrically opposite sides or corners of the map. 
+</li>
+<li>The map will be reasonably (though not perfectly) symmetric, so as not to favor one team over another.
+</li>
+<li>There will be 10-20 production upgrades on the map, each of which gives a 0.1 energon production boost
+</li>
+<li>There will be 20-30 max energon upgrades on the map, each of which gives a 5 energon boost to the maximum energon level
+</li>
+<li>All maps will specify a maximum round limit between 2000 and 6000 rounds, inclusive. 
+</li>
+<li>The three maps used for the three games of a match will be different maps, but all with the same dimensions (width and height)
+</li>
+</ul>
+<a id="toc17" name="toc17"></a>
+<h1>5. The Objective</h1>
+<p>
+The goal of this year's BattleCode game is simple: destroy the enemy's Archons.  Once a team loses all its Archons, their opponent wins.  If the round limit is reached, and each team has Archons, the winner is determined according to the following criteria, in order:
+</p>
+<ul>
+<li>the team with the largest number of living Archons
+</li>
+<li>the team with the greatest energon production among living Archons
+</li>
+<li>the team with the greatest total energon among all living units
+</li>
+<li>the team that registered first (i.e., the team with the lower team number)
+</li>
+</ul>
+<a id="toc18" name="toc18"></a>
+<h1>6. Games and Matches</h1>
+<p>
+Matches this year are all best of 3 games. Each game both players start with 4 Archons and end when a team's Archons are destroyed or the round limit is hit. Then another game is played until one team collects 2 game victories. No information is transferred between games except through the Archons' memory explained below.
+</p>
+<a id="toc19" name="toc19"></a>
+<h1>7. Robot Abilities</h1>
+<p>
+This section describes how robots can interact with the BattleCode world.  Your player controls robots with the RobotController class.  Unless otherwise noted, all methods referenced in this section are methods of RobotController.
+</p>
+<a id="toc20" name="toc20"></a>
+<h2>7.1. Actions</h2>
+<p>
+Each robot has a current action, e.g., IDLE, MOVING, ATTACKING, as enumerated by ActionType.
+</p>
+<p>
+Each robot also has an action queue. When a robot is IDLE, the first action in the action queue is automatically removed, and the robot executes that action. This allows actions to be automatically executed at the end of a robot's turn without explicit bytecode counting. Of course, a robot may yield and choose to execute an enqueued action before the end of its turn. Each action has a duration, of some number of rounds. Once the action is complete, the next action in the queue is automatically removed and executed. If there are no actions in the queue, the robot simply remains IDLE.
+</p>
+<p>
+In general, the effect of an action takes place immediately, even though the action may have a duration of some number of rounds.  For instance, when a robot moves, it instantly appears at its new location, and is then in ActionType.MOVING for some amount of time.
+</p>
+<p>
+Players can add actions to the action queue using methods of the form RobotController.queue_____.  Here are the possible actions that a robot can execute:
+</p>
+<blockquote>
+<i>Direction</i> - Each robot has a direction, as enumerated by Direction.  Calling queueSetDirection adds an action to the queue which, when executed, changes the robot's direction.  This action has a duration of 1 round.
+	</blockquote>
+<p></p>
+<blockquote>
+<i>Movement</i> - queueMoveForward and queueMoveBackward make a robot move one square forward or backward relative to its current Direction.  Moving backward does not change a robot's direction.  A ground robot may move into any square whose TerrainType permits ground objects and which is not already occupied by another ground object. Air robots can move into any square that is within the bounds of the map and is not occupied by another air robot.  The duration of this action is specified by RobotType.moveDelayOrthogonal() and RobotType.moveDelayDiagonal(); note that moving diagonally takes sqrt(2) times longer than moving orthogonally.
+	</blockquote>
+<p></p>
+<blockquote>
+<i>Attacking</i> - queueAttackGround and queueAttackAir make a robot attack a specified location.  The location must be within the robot's attack range, as defined by its RobotType.  If there is a robot at the specified location, that robot will have its energon level decreased by the strength of the attack, as defined by RobotType.attackPower().  Except for the Tank's attack, attacks damage the target robot immediately, and then occupy the attacking robot for a number of rounds.
+	</blockquote>
+<p></p>
+<blockquote>
+	Tanks' attacks are different in two ways. First, there is a delay between when the Tank fires an artillery shell, and when the shell impacts the target. Thus, damage is dealt GameConstants.TANK_DELAY_ROUNDS after the attack is executed. Second, the shell does "splash damage" -- dealing RobotType.TANK.attackPower() damage to the target location, and RobotType.TANK.attackPower() * GameConstants.TANK_FALLOUT_FRACTION damage to the 8 adjacent locations. 
+	</blockquote>
+<p></p>
+<blockquote>
+<i>Spawning</i> - A robot may spawn other robots using queueSpawn. The new robot appears directly in front of and adjacent to the parent robot.  Thus, robots can only spawn when the square in front of them is empty and of a terrain type traversible by the child. Child robots initially face in a random direction. They are always on the same team as their parents. Robots can only spawn the "basic" robot types, Soldier and Scout.  Ground units can spawn ground and air units.  Air units may only spawn air units.  Note that some robots cannot spawn other robot types simply because they can never have enough energon for the spawn cost.  For instance, because of max energon and upkeep, Scouts cannot spawn other Scouts.
+	</blockquote>
+<p></p>
+<blockquote>
+	The amount of energon required to spawn each robot is given by its RobotType.spawnCost(). Once a robot executes a spawn, the child robot appears immediately on the map in front of the parent and starts with that robot's RobotType.startEnergon() amount of energon. The child is engaged in ActionType.WAKING for a certain number of rounds. 
+	</blockquote>
+<p></p>
+<blockquote>
+	Unlike in previous years, there is no hard limit to the number of units a team can have on the map.
+	</blockquote>
+<p></p>
+<blockquote>
+<i>Evolving</i> - queueEvolve makes a robot "evolve" into a different robot type. Once a robot executes an evolution, the robot immediately becomes a robot of the new type. The robot is engaged in ActionType.EVOLVING for a number of rounds determined by rt.wakeDelay(), where rt is the RobotType of the new (evolved) robot. 
+	</blockquote>
+<p></p>
+<blockquote>
+	See above for a chart of which robots can involve into which. Once evolved, a robot cannot revert to its original robot type. 
+	</blockquote>
+<p></p>
+<p>
+In addition to actions, there are a number of other abilities that robots can perform:
+</p>
+<a id="toc21" name="toc21"></a>
+<h2>7.2. Sensors</h2>
+<p>
+Robots use their sensors to inspect the world around them. Sensor abilities are passive, and usually of the form get____ or sense____. These methods usually require that the target GameObject or map square fall within the calling robot's sensor range. One notable exception to this is the senseTerrainType method, which functions a little differently this year.  Robots automatically remember all terrain they've seen, so senseTerrainType returns the terrain type of a square if it has ever been in the robot's sensor range, even if it is not ''currently'' within sensor range.
+</p>
+<a id="toc22" name="toc22"></a>
+<h2>7.3. Radio Communication</h2>
+<p>
+Robots communicate with each other only by broadcasting messages. A message is an instance of class Message, and contains an array of integers, an array of Strings, and an array of MapLocations.  Each robot has an outgoing message queue and an incoming message queue.  When a robot calls queueBroadcast, a copy of the message is added to the outgoing message queue of the robot.  Each round, one message from the outgoing message queue is broadcasted.
+</p>
+<p>
+When a message is broadcasted, a copy of the message is instantly added to the incoming message queue of each robot within the sender's communication range (not including the sender itself).  Communication ranges are always circular.  The receiving robots may use the passive abilities getNextMessage or getAllMessages to retrieve messages from their incoming message queue.
+</p>
+<p>
+Any field of a Message instance may be null, and any element of an array may be null. Messages are essentially "cloned" when broadcast or received, so a single Message instance may be received, mutated, transmitted, mutated, and transmitted again. 
+</p>
+<p>
+The outgoing message queue has a maximum length of GameConstants.BROADCAST_QUEUE_LENGTH; the incoming message queue has no maximum length.  There is no limit to the size of messages, but sending a message requires an amount of energon that depends on the size of the message in bytes. Each integer element takes 4 bytes; each MapLocation takes 8 bytes, whether null or not; and each String element takes up a number of bytes equal to the length, with a minimum of 4 whether null or not. A null field of a Message (i.e. no array at all) takes 0 bytes. Sending a message requires GameConstants.BROADCAST_FIXED_COST in energon, plus GameConstants.BROADCAST_COST_PER_BYTE energon per byte. See Appendix C. 
+</p>
+<a id="toc23" name="toc23"></a>
+<h2>7.4. Transferring Energon</h2>
+<p>
+Robots can transfer energon between themselves using transferEnergon, which removes a specified amount of energon from the calling robot and adds it to the receiving robot. The receiving robot must be adjacent to or on same square as the transferring robot. Energon receiving is capped at a rate of GameConstants.ENERGON_TRANSFER_RATE units per round. Thus, if a robot transfers 10.0 energon, the receiving robot receives 2.0 energon per round for the next 5 rounds. The transferring robot is not bound to doing anything once the transfer starts, nor does it have to remain adjacent to the receiving robot.
+</p>
+<p>
+RobotController has two methods for sensing energon levels.  senseEnergonLevelOf senses a robot's current energon level.  senseEventualEnergonOf senses a robot's eventual energon level, taking into account pending transfers. Energon transfers are forbidden from increasing a robot's eventual energon past its max energon.
+</p>
+<a id="toc24" name="toc24"></a>
+<h2>7.5. Suicide</h2>
+<p>
+Calling suicide immediately kills the calling robot. As noted above, the robot is not actually removed from the game world until the end of the round. 
+</p>
+<a id="toc25" name="toc25"></a>
+<h2>7.6. EMPs</h2>
+<p>
+EMP units are special, because when they die, they create an EMP explosion.  Any Archons within a radius of GameConstants.EMP_RADIUS are affected.  Their energon production is immediately and permanently reduced by a factor of 1/(2+r), where r is the distance from the Archon to the EMP.
+</p>
+<p>
+EMPs arm and can detonate after finishing waking/evolving.  Then EMPs detonate when they die, even if the death is due to an unexpected attack.  The explosion affects both enemy and allied Archons.
+</p>
+<a id="toc26" name="toc26"></a>
+<h2>7.7. Archon Memory</h2>
+<p>
+Archons have the special ability to remember some limited state between different games of a match.  Each Archon can use setArchonMemory to save a long for the next game.  If multiple calls to setArchonMemory are made by a single Archon, the last call is what is saved.
+</p>
+<p>
+Any robot can use getOldArchonMemory to retrieve the four longs that were saved by the Archons in the last game.  If there was no previous game in the match, or the Archons did not save anything, the longs default to 0.
+</p>
+<a id="toc27" name="toc27"></a>
+<h2>7.8. Control Bits, Indicator Strings, and Breakpoints</h2>
+<p>
+There are several ways that the user can interact with robots.  First, any robot can use setIndicatorString to set a string that is visible to the user when mousing over the robot.  Second, the user can manually set a long for each robot, which the robot can query using getControlBits.  Finally, a robot can call breakpoint(), which flags the game engine to pause computation at the end of the round.  These methods are for debug purposes only.  During tournaments and scrimmages, the user will not be able to interact with the robots.  For more information on these debugging interfaces, check out Debugging below.
+</p>
+<a id="toc28" name="toc28"></a>
+<h2>7.9. Ending turn</h2>
+<p>
+Only yield and suicide end the turn of a robot.  Otherwise a turn ends naturally when the bytecode limit is hit.  All other abilities either enqueue something to be performed at the end of the turn or can be performed as many times as the player likes.  Thus, it is possible for a robot to transfer energon, broadcast 1 message, dispatch 1 action, and yield all within one round.
+</p>
+<a id="toc29" name="toc29"></a>
+<h1>8. Writing a Player</h1>
+<a id="toc30" name="toc30"></a>
+<h2>8.1. Introduction</h2>
+<p>
+Your player program must reside in a Java package named teamXXX, where XXX is your three-digit team number, with leading zeros included. You may have whatever subpackages you like. You must define teamXXX.RobotPlayer, which must implement java.lang.Runnable and have a public constructor that takes one argument, of type battlecode.common.RobotController. Whenever a new robot is created, your RobotPlayer class is instantiated by this constructor and passed the RobotController that controls the new robot. The game then calls your run() method. If this method ever finishes or terminates with an exception, the robot dies and is removed from the game. You are encouraged to wrap your code in loops and exception handlers so that this does not happen.
+</p>
+<a id="toc31" name="toc31"></a>
+<h2>8.2. RobotController</h2>
+<p>
+The RobotController argument to the RobotPlayer constructor is very important -- this is how you will control your robot.  RobotController has methods for sensing (e.g. senseLocationOf(Robot r)) and adding actions to the action queue (e.g., queueMoveForward()).  If you're not sure how to get your robot to do something, the Javadocs for RobotController are a good place start.
+</p>
+<a id="toc32" name="toc32"></a>
+<h2>8.3. Example: team000</h2>
+<p>
+Let's start with an example.  Here is a simple implementation of RobotPlayer, that runs straight until it hits something, then turns right, then runs straight, etc.: 
+</p>
+<pre>
+  package team000;
+  
+  import battlecode.common.*;
+  import static battlecode.common.GameConstants.*;
+  
+  public class RobotPlayer implements Runnable {
+     
+     private final RobotController myRC;
+        
+     public RobotPlayer(RobotController rc) {
+        myRC = rc;
+     }
+     
+     public void run() {
+        while(true){
+           try{
+              /*** beginning of main loop ***/
+                          
+              while(myRC.isActive()) {
+                 myRC.yield();
+              }
+  
+              if(myRC.canMove(myRC.getDirection())) {
+                 myRC.queueMoveForward();
+              }
+              else {
+                 myRC.queueSetDirection(myRC.getDirection().rotateRight());
+              }
+              myRC.yield();
+  
+              /*** end of main loop ***/
+           }catch(Exception e) {
+  
+              System.out.println("caught exception:");
+              e.printStackTrace();
+           }
+        }
+     }
+  }
+</pre>
+<p></p>
+<p>
+Notice the while(true) loop, which prevents the run method from returning.  While the robot is alive, it will be continually cycling through this loop. The try/catch block inside the loop prevents the robot from throwing an uncaught exception and dying. Also notice the while(myRC.isActive()) {myRC.yield();} loop. This loop effectively waits until the robot is IDLE.  Once the robot knows it is IDLE, it checks whether it can move forward in its current direction -- if so, it adds a "move forward" to the action queue, otherwise it adds a "set direction" to its action queue.
+</p>
+<p>
+The above team000 is included in the software release. Try compiling and running it to make sure the software works on your system.
+</p>
+<a id="toc33" name="toc33"></a>
+<h1>9. Timing</h1>
+<a id="toc34" name="toc34"></a>
+<h2>9.1. Introduction</h2>
+<p>
+Each robot is allowed a certain amount of computation each round.  Computation is measured in terms of Java bytecodes, the atomic instructions of compiled Java code.  Individual bytecodes are simple instructions such as "subtract" or "get field", and a single line of code generally contains several bytecodes.  (For details see <a href="http://en.wikipedia.org/wiki/Java_bytecode" rel="noopener noreferrer" target="_blank">http://en.wikipedia.org/wiki/Java_bytecode</a>.)  Each round, every player runs a number of bytecodes determined by GameConstants.BYTECODES_PER_ROUND.  When a robot hits the bytecode limit, its computation is paused while other robots get to do their computation in a round-robin fashion.  On the next round, the robot's computation is resumed exactly where it left off.  Thus, to the robot's code, the round change is invisible.  Nothing will jump out and shout at you when a round ends.
+</p>
+<p>
+Because the round can change at the end of any bytecode, unexpected things can happen.  For instance, consider the following example:
+</p>
+<pre>
+  Robot[] nearbyRobots = myRC.senseNearbyGroundRobots();
+  MapLocation loc = myRC.senseLocationOf(nearbyRobots[0]);
+</pre>
+<p>
+In the first line, the robot gets a list of all other robots in its sensor range.  In the second line, the robot senses the location of the first robot in the list.  However, what happens if the round changes between the first and second line?  A robot that was in sensor range when line 1 was executed might be out of sensor range when line 2 is executed, resulting in an exception.  Because of this, your code should be written defensively.  Think of this as a "real-world" robot, where things can fail at any time, and you have to be prepared to handle it.
+</p>
+<p>
+However, there are ways of dealing with this, as we'll see in the next section.
+</p>
+<a id="toc35" name="toc35"></a>
+<h2>9.2. Yielding</h2>
+<p>
+One way to deal with timing complexities is to use yield() judiciously.  Calling RobotController.yield() ends the robot's computation for the current round.  This has two advantages.
+</p>
+<p>
+First, robots receive a slight energon bonus for yielding computation.  The bonus is given by GameConstants.ENERGON_BONUS_PER_BYTECODE * (# of unused bytecodes in the round).
+</p>
+<p>
+Second, after a call to RobotController.yield(), subsequent code is executed at the beginning of a new round. Then, you have the full amount of bytecodes for your robot to do computations before the round changes.  For instance, let's modify the example above to be:
+</p>
+<pre>
+  myRC.yield();
+  Robot[] nearbyRobots = myRC.senseNearbyGroundRobots();
+  MapLocation loc = myRC.senseLocationOf(nearbyRobots[0]);
+</pre>
+<p>
+Since yield is called in line 1, line 2 will be executed at the beginning of a new round.  Since senseNearbyGroundRobots does not take very many bytecodes, it is pretty much guaranteed that there won't be a round change between lines 2 and 3.
+</p>
+<p>
+A common paradigm is to have a main loop, with a yield() at the bottom of the loop.  Thus, the top of the loop is always executed at the beginning of the round.  If all the robot's computation for one iteration of the loop can fit in one round, then there should be minimal problems with unexpected round changes.  Note that team000 above does this.
+</p>
+<a id="toc36" name="toc36"></a>
+<h2>9.3. Monitoring</h2>
+<p>
+The Clock class provides a way to identify the current round ( Clock.getRoundNum() ), and how many bytecodes have been executed during the current round ( Clock.getBytecodeNum() ).
+</p>
+<a id="toc37" name="toc37"></a>
+<h2>9.4. GameActionExceptions</h2>
+<p>
+GameActionExceptions are thrown whenever an ability cannot be performed. This is sometimes the result of attempting to perform an operation that does not make sense (like trying to attack ground with a Scout).  However, it is often the result of uncertainty about the gameworld, or an unexpected round change in your code.  Thus, you must write your player defensively and handle GameActionExceptions judiciously.  Each GameActionException has a GameActionExceptionType, which tells roughly what went wrong.  It is sometimes worthwhile to try to address and recover from the different kinds of GameActionExceptions by switching on their GameActionExceptionTypes.  But you should also be prepared for any ability to fail and make sure that this has as little effect as possible on the control flow of your program. This means catching GameActionExceptions close to where they may be thrown.
+</p>
+<p>
+Most methods explicitly throw GameActionExceptions (e.g., senseLocationOf).  However, because actions in the action queue are executed asynchronously, their GameActionExceptions are handled differently.  When an action results in a GameActionException (e.g., a robot tries to move into an occupied square), the GameActionException is not thrown.  Instead, the robot's action queue is cleared, and the exception is saved.  Your robot should poll for saved GameActionExceptions periodically by calling RobotController.getLastActionException(), which returns the last GameActionException from an action.
+</p>
+<a id="toc38" name="toc38"></a>
+<h1>10. Mechanics</h1>
+<p>
+This section deals with some of the mechanics of how your players are run in the game engine, including bytecode-counting, library restrictions, etc.
+</p>
+<a id="toc39" name="toc39"></a>
+<h2>10.1. Java Language Usage</h2>
+<p>
+Players may use classes from any of the following packages (not including subpackages): 
+</p>
+<pre>
+  java.io 
+  java.lang 
+  java.math 
+  java.util 
+  battlecode.common 
+</pre>
+<p></p>
+<p>
+EXCEPT for the following classes:
+</p>
+<pre>
+  java.io.File 
+  java.io.FileDescriptor 
+  java.io.FileInputStream 
+  java.io.FileOutputStream 
+  java.io.FilePermission 
+  java.io.FileReader 
+  java.io.FileWriter 
+  java.io.RandomAccessFile 
+  java.io.SerializablePermission 
+  java.lang.Class 
+  java.lang.ClassLoader 
+  java.lang.Compiler 
+  java.lang.InheritableThreadLocal 
+  java.lang.Package 
+  java.lang.Process 
+  java.lang.ProcessBuilder 
+  java.lang.Runtime 
+  java.lang.RuntimePermission 
+  java.lang.SecurityManager 
+  java.lang.Thread 
+  java.lang.ThreadGroup 
+  java.lang.ThreadLocal 
+  java.util.Calendar 
+  java.util.Currency 
+  java.util.Date 
+  java.util.EventListener 
+  java.util.EventListenerProxy 
+  java.util.EventObject 
+  java.util.FormattableFlags 
+  java.util.Formatter 
+  java.util.GregorianCalendar 
+  java.util.ListResourceBundle 
+  java.util.Locale 
+  java.util.MissingResourceException 
+  java.util.Properties 
+  java.util.PropertyPermission 
+  java.util.PropertyResourceBundle 
+  java.util.ResourceBundle 
+  java.util.SimpleTimeZone 
+  java.util.TimeZone 
+  java.util.Timer 
+  java.util.TimerTask 
+  java.util.UUID 
+  java.util.WeakHashMap 
+</pre>
+<p></p>
+<p>
+Furthermore, the following restrictions apply:
+</p>
+<ul>
+<li>Object.wait, Object.notify, and Object.notifyAll are not allowed. 
+</li>
+<li>java.lang.System only supports System.out and System.arraycopy 
+</li>
+<li>The random method of java.lang.Math and java.lang.StrictMath, and the Collections.shuffle method, are not allowed. 
+</li>
+</ul>
+<p>
+Note that violating any of the above restrictions will cause the robots to self-destruct when run, even if the source files compile without problems. 
+</p>
+<a id="toc40" name="toc40"></a>
+<h2>10.2. Memory Usage</h2>
+<p>
+Robots must keep their memory usage reasonable. If a robot uses more than 8 Mb bytes of heap space during a tournament or scrimmage match, the robot may be killed. 
+</p>
+<a id="toc41" name="toc41"></a>
+<h2>10.3. Stack Overflows</h2>
+<p>
+If a robot's stack depth exceeds GameConstants.STACK_SIZE_LIMIT, the game engine will consider it a stack overflow, and will kill the robot. 
+</p>
+<a id="toc42" name="toc42"></a>
+<h2>10.4. Exceptions</h2>
+<p>
+Throwing exceptions of any kind incurs a bytecode penalty given by GameConstants.EXCEPTION_BYTECODE_PENALTY, so unnecessary throwing of exceptions should be avoided. 
+</p>
+<a id="toc43" name="toc43"></a>
+<h1>11. Debugging</h1>
+<p>
+This section describes some of the features of the game engine intended to make debugging somewhat less painful.  Debug mode reveals  valuable information about robots at development time but will be turned off for scrimmages and real tournaments.
+</p>
+<a id="toc44" name="toc44"></a>
+<h2>11.1. System.out</h2>
+<p>
+Any output that your robots print to System.out is directed to the output stream of the BattleCode engine, prefixed with information about the robot.
+</p>
+<a id="toc45" name="toc45"></a>
+<h2>11.2. Debug Methods</h2>
+<p>
+The game engine has a feature that allows you to separate out debugging code that is unimportant to your player's performance in the tournament. Methods that have names beginning with "debug_" and that have a void return type are given special status. By default, these methods are skipped during execution of the player. When the System property debugMethodsEnabled is set to true, however, the methods are executed normally except that they do not count against your robot's bytecode limit.  Code that prepares the arguments to such a method may consume bytecodes, but the body of the method and any methods that it invokes are not counted.
+</p>
+<a id="toc46" name="toc46"></a>
+<h2>11.3. Breakpoints</h2>
+<p>
+Breakpoints allow you to pause the game engine's calculations. If breakpoints are enabled (see the software page), and a robot calls RobotController.breakpoint(), the game engine will stop computing at the end of the round. This gives you a chance to see exactly what's going on in the game when your robot hits a certain point in its code. You can resume the game engine's computation in the client, by hitting the "resume" button. If the match is being dumped straight to a file (i.e., there is no client to resume the game), breakpoints are ignored.
+</p>
+<p>
+Note that when a robot calls breakpoint(), computation will be stopped at the end of the round, not immediately when breakpoint() is called.  Depending on the circumstances, you might want to use breakpoint(); yield(); instead.
+</p>
+<a id="toc47" name="toc47"></a>
+<h2>11.4. Tournaments &amp; Course Credit</h2>
+<p>
+There are three important tournaments: the Seeding, Qualifying, and Final tournaments.  Check the Calendar page for dates and locations.  Here, we'll explain the mechanics of how the tournaments are run.
+</p>
+<p>
+The Seeding Tournament is a single elimination tournament.  Contestants are randomly seeded, and play continues until there is only one undefeated team.  Teams are ranked by the following criteria, in order:
+</p>
+<ul>
+<li>Furthest round achieved
+</li>
+<li>Greatest average differential between enemy energon production and allied energon production
+</li>
+<li>Greatest average differential between total enemy energon and total allied energon
+</li>
+</ul>
+<p>
+The Qualifying Tournament is a double elimination tournament (see e.g. <a href="http://en.wikipedia.org/wiki/Image:NSB-doubleelim-draw-2004.png" rel="noopener noreferrer" target="_blank">http://en.wikipedia.org/wiki/Image:NSB-doubleelim-draw-2004.png</a>).  Contestants are seeded by their place in the Seeding Tournament.  If a team did not have a submission for the Seeding Tournament, they are seeded last.  Play continues until there are 8 teams remaining.  These teams move on to the Final Tournament.
+</p>
+<p>
+The Final Tournament is another double elimination tournament.  Contestants are seeded by their performance in the Qualifying Tournament.  The Final Tournament starts with a blank state, i.e., any losses in the Qualifying Tournament are erased.
+</p>
+<p>
+To determine credit, we will take your team's final submission and have it play one match against the reference player.  We will specify which maps the match will be played on a couple days before the submission deadline.  Because you can run these matches yourself, so you should know in advance of the submission whether your player will beat the reference player.  If your player beats the reference player, everyone on your team receives 6 credits and 6 EDPs.
+</p>
+<p>
+If your submission does not beat the reference player, we will email you soon after the submission deadline. At this point, you can get credit an alternate way, by sending us a 2-page report on your player: its code design, how it works, an explanation of any AI paradigms you used, etc. We will look over your source code and your report, and if both show a significant amount of effort, thought, and good design techniques, we will give you 6 credits and 6 EDPs. 
+</p>
+<p>
+Also, note that you are allowed to drop 6.370 without penalty <b>very</b> late into IAP.
+</p>
+<a id="toc48" name="toc48"></a>
+<h1>12. Disclaimers</h1>
+<ol>
+<li>We have done our best to test and balance the properties of the BattleCode world. Inevitably, however, we will need to make adjustments in the interest of having a fair competition that allows a variety of creative strategies. We will endeavor to keep these changes to a minimum, and release them as early as possible. All changes will be carefully documented in the ChangeLog. 
+</li>
+<li>Despite our best efforts, there may be bugs or exploits that allow players to operate outside the spirit of the competition.  Using such exploits for the tournament or scrimmage will result in immediate disqualification, at the discretion of the directors.  Such exploits might include, but are not limited to, robot communication without messages, bypassing the bytecode limit, or terminating the game engine.  If you are not sure what qualifies as "in the spirit of the competition", ask the devs before submitting your code.
+</li>
+</ol>
+<a id="toc49" name="toc49"></a>
+<h1>Appendices</h1>
+<a id="toc50" name="toc50"></a>
+<h2>Appendix A: Javadocs</h2>
+<p>
+Javadocs can be found <a href="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/javadocs" rel="noopener noreferrer" target="_blank">here</a>, and they are also included in the software distribution.
+</p>
+<a id="toc51" name="toc51"></a>
+<h2>Appendix B: robot abilities</h2>
+<p>
+This table is a synopsis of the battlecode.common.RobotType enum.
+</p>
+<table>
+<tr>
+<th>Property</th>
+<th>SOLDIER</th>
+<th>TANK</th>
+<th>SCOUT</th>
+<th>ARCHON</th>
+<th>EMP</th>
+<th>SAM</th>
+</tr>
+<tr>
+<td colspan="7"><i>General</i></td>
+</tr>
+<tr>
+<td>double startEnergon</td>
+<td>5.0</td>
+<td>5.0</td>
+<td>5.0</td>
+<td>1.0</td>
+<td>5.0</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>double maxEnergon</td>
+<td>30.0</td>
+<td>50.0</td>
+<td>15.0</td>
+<td>60.0</td>
+<td>50.0</td>
+<td>50.0</td>
+</tr>
+<tr>
+<td>double spawnCost</td>
+<td>20.0</td>
+<td>10.0</td>
+<td>20.0</td>
+<td>0.0</td>
+<td>10.0</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>int spawnDelay</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>int wakeDelay</td>
+<td>50</td>
+<td>25</td>
+<td>50</td>
+<td>50</td>
+<td>50</td>
+<td>25</td>
+</tr>
+<tr>
+<td>int broadcastRadius</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>boolean isAirborne</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr>
+<td>double energonUpkeep</td>
+<td>0.2</td>
+<td>0.5</td>
+<td>0.1</td>
+<td>0.0</td>
+<td>0.6</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td colspan="7"><i>Movement</i></td>
+</tr>
+<tr>
+<td>int moveDelayOrthogonal</td>
+<td>5</td>
+<td>7</td>
+<td>5</td>
+<td>10</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>int moveDelayDiagonal</td>
+<td colspan="6">$((int)Math.round((double)moveDelayOrthogonal*Math.sqrt(2.0)))</td>
+</tr>
+<tr>
+<td colspan="7"><i>Sensor</i></td>
+</tr>
+<tr>
+<td>int sensorRadius</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>6</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>double sensorAngle</td>
+<td>180.0</td>
+<td>90.0</td>
+<td>360.0</td>
+<td>360.0</td>
+<td>360.0</td>
+<td>180.0</td>
+</tr>
+<tr>
+<td colspan="7"><i>Attack</i></td>
+</tr>
+<tr>
+<td>double attackAngle</td>
+<td>90.0</td>
+<td>45.0</td>
+<td>90.0</td>
+<td>0.0</td>
+<td>90.0</td>
+<td>90.0</td>
+</tr>
+<tr>
+<td>int attackRadiusMinSquared</td>
+<td>1</td>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>int attackRadiusMaxSquared</td>
+<td>2</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr>
+<td>boolean canAttackAir</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr>
+<td>boolean canAttackGround</td>
+<td>true</td>
+<td>true</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>int attackDelay</td>
+<td>5</td>
+<td>7</td>
+<td>5</td>
+<td>0</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>double attackPower</td>
+<td>6</td>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td colspan="7"><i>Other</i></td>
+</tr>
+<tr>
+<td>double sensorCosHalfTheta</td>
+<td colspan="6">$(Math.cos((sensorAngle/2.0)*Math.PI/180.0))</td>
+</tr>
+<tr>
+<td>double attackCosHalfTheta</td>
+<td colspan="6">$(Math.cos((attackAngle/2.0)*Math.PI/180.0))</td>
+</tr>
+</table>
+<a id="toc52" name="toc52"></a>
+<h2>Appendix C: Other Game Constants</h2>
+<p>
+The constants listed here are fields of battlecode.common.GameConstants.
+</p>
+<table>
+<tr>
+<td>BROADCAST_FIXED_COST</td>
+<td>0.01</td>
+<td>Fixed cost to send a message</td>
+</tr>
+<tr>
+<td>BROADCAST_COST_PER_BYTE</td>
+<td>0.0001</td>
+<td>Additional cost  per byte of message size</td>
+</tr>
+<tr>
+<td>MAP_MIN_HEIGHT</td>
+<td>25</td>
+<td>The minimum possible map height.</td>
+</tr>
+<tr>
+<td>MAP_MAX_HEIGHT</td>
+<td>40</td>
+<td>The maximum possible map height.</td>
+</tr>
+<tr>
+<td>MAP_MIN_WIDTH</td>
+<td>25</td>
+<td>The minimum possible map width.</td>
+</tr>
+<tr>
+<td>MAP_MAX_WIDTH</td>
+<td>40</td>
+<td>The maximum possible map width.</td>
+</tr>
+<tr>
+<td>BYTECODE_ENERGON_BONUS</td>
+<td>0.000008</td>
+<td>Amount of energon you get per unused bytecode for ending the round early</td>
+</tr>
+<tr>
+<td>EXCEPTION_BYTECODE_PENALTY</td>
+<td>500</td>
+<td>The bytecode penalty that is imposed each time an exception is thrown</td>
+</tr>
+<tr>
+<td>ARCHON_FULL_PRODUCTION</td>
+<td>1.0</td>
+<td>The amount of energon per round a full archon without upgrades (e.g., one of the starting archons) produces</td>
+</tr>
+<tr>
+<td>EMP_RADIUS</td>
+<td>5</td>
+<td>The range in which an archon will be hit by an EMP blast</td>
+</tr>
+<tr>
+<td>TANK_DELAY_ROUNDS</td>
+<td>5</td>
+<td>Number of rounds between when a tank attacks and when its shell impacts</td>
+</tr>
+<tr>
+<td>TANK_FALLOUT_FRACTION</td>
+<td>0.4</td>
+<td>Fraction of tank damage neighboring squares receive when its shell explodes.</td>
+</tr>
+<tr>
+<td>NUMBER_OF_INDICATOR_STRINGS</td>
+<td>3</td>
+<td>The number of indicator strings that a player can associate with a robot</td>
+</tr>
+<tr>
+<td>BYTECODES_PER_ROUND</td>
+<td>6000</td>
+<td>The number of bytecodes a robot can execute each round</td>
+</tr>
+<tr>
+<td>STACK_SIZE_LIMIT</td>
+<td>64</td>
+<td>The maximum stack size a robot can use without incurring penalties</td>
+</tr>
+<tr>
+<td>ACTION_QUEUE_LENGTH</td>
+<td>8</td>
+<td>The maximum number of actions that can be scheduled in a robot's action queue</td>
+</tr>
+<tr>
+<td>BROADCAST_QUEUE_LENGTH</td>
+<td>8</td>
+<td>The maximum number of messages that can be scheduled in a robot's broadcast queue</td>
+</tr>
+<tr>
+<td>ENERGON_TRANSFER_RATE</td>
+<td>2.0</td>
+<td>The amount of energon a robot can receive per round from transfers</td>
+</tr>
+</table>
+<a id="toc53" name="toc53"></a>
+<h2>Appendix D: Sensor and Attack Range Diagrams</h2>
+<p>
+In the following diagrams, blue squares indicate locations in the robot's sensor range, red ones indicate locations in the robot's attack range, and purple ones are for those locations in both the sensor and attack ranges of the robot.
+</p>
+<a id="toc54" name="toc54"></a>
+<h3>Archon</h3>
+<p>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/archon.png"/>
+</p>
+<a id="toc55" name="toc55"></a>
+<h3>EMP</h3>
+<p>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/emp.png"/>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/emp-diag.png"/>
+</p>
+<a id="toc56" name="toc56"></a>
+<h3>SAM</h3>
+<p>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/sam.png"/>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/sam-diag.png"/>
+</p>
+<a id="toc57" name="toc57"></a>
+<h3>Scout</h3>
+<p>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/scout.png"/>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/scout-diag.png"/>
+</p>
+<a id="toc58" name="toc58"></a>
+<h3>Soldier</h3>
+<p>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/soldier.png"/>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/soldier-diag.png"/>
+</p>
+<a id="toc59" name="toc59"></a>
+<h3>Tank</h3>
+<p>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/tank.png"/>
+<img alt="" loading="lazy" src="https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/docs/diagrams/tank-diag.png"/>
+</p>
+<a id="toc60" name="toc60"></a>
+<h2>Appendix E: Specification Changelog</h2>
+<p>
+<i>January 17, 2007</i>
+</p>
+<ul>
+<li>Changed Scout sensor radius from 4 to 5
+</li>
+<li>Clarify that robots can transfer energon to other robots on same square in 7.4
+</li>
+</ul>
+<p>
+<i>January 15, 2007</i>
+</p>
+<ul>
+<li>Changed Scout max energon from 20 to 15
+</li>
+</ul>
+<p>
+<i>January 12, 2007</i>
+</p>
+<ul>
+<li>correct evolving time to be the same as the waking delay of new robot (not spawn delay) in 7.1
+</li>
+<li>fix reference to appendix C not D in 7.3
+</li>
+<li>Update EMP_RADIUS from 6 to 5 in Appendix C
+</li>
+</ul>
+<p>
+<i>January 10, 2007</i>
+</p>
+<ul>
+<li>removed deprecated reference to "active ability" in 2.2
+</li>
+<li>clarified the order in which some updates take place in 2.2
+</li>
+<li>changed energonDecay to energonUpkeep in 3.1
+</li>
+<li>removed reference to <code>default.xml</code> map (from 2006) in 4.4
+</li>
+<li>added that maps in a best-of-3 match will be different in 4.5
+</li>
+<li>added that a robot can broadcast a message, transfer energon, dispatch an action, and yield within a single round (in 7)
+</li>
+<li>changed repeated moveDelayOrthogonal to moveDelayDiagonal in 7.1
+</li>
+<li>added that ground units can spawn air and ground units but air units can only spawn air units in 7.1
+</li>
+<li>added hyphens for readability in 7.1
+</li>
+<li>EMPs aren't armed until they're done waking in 7.6
+</li>
+<li>added bytecode reference in 9.1
+</li>
+<li>relettered appendicies (there should not have been C)
+</li>
+</ul>
+
+
+
+  </main>
+</body>
+</html>

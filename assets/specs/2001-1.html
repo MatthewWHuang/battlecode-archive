@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2001 · Konane specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://web.archive.org/web/20030831164625/http://web.mit.edu/ieee/6.370/2001/web/specifications.html" target="_blank" rel="noopener noreferrer">Konane specifications</a></p>
+    
+<table>
+<tbody>
+<tr>
+<td>6.370</td>
+<td>MIT IEEE/ACM Programming Competition <br/>IAP 2001
+<br/>Due: See <a href="#schedule">Schedule</a></td></tr></tbody></table>
+<h2>Handout</h2>
+<hr/>
+<p>Contents: 
+<ul>
+<li><a href="#introduction">Introduction</a>
+<li><a href="#description">Game Description</a>
+<li>Technical Guidelines 
+  <ul>
+<li><a href="#development-tools">Development Tools</a>
+<li><a href="#package-overview">Package Overview</a>
+<li><a href="#task-overview">Task Overview</a></li></li></li></ul>
+<li><a href="#schedule"></a><a name="stages">Schedule</a>
+<ul>
+<li><a href="#timeline">Timeline</a>
+<li><a href="#guest-lecture">Guest Lecture (January 17th)</a>
+<li><a href="#preliminary-rounds">Preliminary Rounds (January 21st)</a>
+<li><a href="#qualifying-rounds">Qualifying Rounds (January 27th-29th)</a> </li></li></li></li></ul>
+<li><a href="#what-we-give-you">What 
+  We Give You</a>
+<li><a href="#faq">Frequently Asked Questions</a>
+<li><a href="#helplines">Helplines</a>
+<li><a href="#detailed-specs">Appendix 
+  1: Detailed Requirements</a>
+<li><a href="#jar">Appendix 2: Konane.jar</a>
+<li><a href="#changelog">Change Log</a>
+</li></li></li></li></li></li></li></li></li></li></ul>
+<p>
+<hr/>
+<h1><a name="introduction"></a>Introduction</h1>Your assignment will be to write a program that plays
+<i>Konane</i>. Konane is an ancient Hawaiian board-game akin to checkers. It is
+played on a rectangular board with tokens of two colours placed in a
+checker-board pattern. Players alternate moving their pieces, jumping over and
+removing their opponents pieces until one player is left without any valid
+moves. 
+<h1><a name="description"></a>Game Description</h1>This section gives a
+description of the rules of Konane as it will be played in this
+competition. The game is a variant of Ancient Konane.
+<p>The game is played on a rectangular board, which is divided into a grid of
+squares (like a chessboard). The number of squares on the board will be varied
+through the competition, but will consist of at least 49 squares arranged in a 7
+x 7 pattern. Tokens of two colours (white and black, for simplicity) are
+arranged on the board in a checker-board pattern with white at top left. For example, a 7 x 9 board
+will contain 32 white tokens and 31 black tokens.</p>
+<p> <a name="specific-formula"></a>Each player is randomly associated with a colour at the beginning of a game.
+Then, the token at the centre and an adjoining token (of the other colour) is
+removed to make moves possible. In this contest, the row and column number of
+the removed tokens is determined as follows:<br/>       <code>middle row = (height - 1) / 2</code><br/>
+     <code>middle column 1 = (width - 1) / 2</code><br/>
+     <code>middle column 2 = middle column 1 + 1</code><br/>
+where row and column numbering begins with 0, <code>height</code> is the
+number of rows, and <code>width</code> is the number of columns.</p>
+<p>In Konane, players alternate making moves, with white beginning first. A
+valid move consists of a player moving one of his tokens over an adjoining token
+(of another colour) and placing it in the empty square just beyond and in the
+same line. The opponent's token is then removed from the board. Every valid move
+consists of at least one jump. Multiple jumps are allowed in a single move
+provided that they occur in a straight line; L-shaped jump sequences are not
+allowed. All tokens that have been jumped over are removed from the board.
+Players are not allowed to "advance" their tokens as in chess or
+checkers.</p>
+<p>The first player to run out of valid moves loses. This may mean that a player
+has lost all his tokens, or that the tokens are positioned so no valid move is possible. In this competition, players will also be allotted a
+certain time to finish the game. A player who runs out of time before his
+opponent does loses as well.</p>
+<p>We suggest that you play the game by hand early on to familiarize yourself
+with the rules of the game.</p>
+<h1><a name="guidelines"></a>Technical Guidelines</h1>
+<h3><a name="development-tools"></a>Development Tools</h3>
+<p>The programming contest will be conducted entirely in the Java language.
+Teams are free to use any development platform, but their solutions will
+be expected to compile and run with the latest Java Development Kit (JDK)
+and Java Runtime Enviroment (JRE) on Athena (v1.3.0); specifically, we will
+be using IBM's high-performance Java compiler called jikes with Sun's 1.3
+runtime libraries located in <code>&gt;jdkpath&lt;/jre/lib/rt.jar</code>
+ to compile contest solutions. All solutions that compile using Sun's javac
+compiler will also compile with jikes, but more quickly and efficiently.
+More information regarding jikes can be found at
+<a href="http://oss.software.ibm.com/developerworks/opensource/jikes/project" rel="noopener noreferrer" target="_blank">
+http://oss.software.ibm.com/developerworks/opensource/jikes/project</a>.
+We are also considering using IBM's JVM on Linux for the tournament,
+pending more thorough testing. None of these decisions, however, will affect
+your current development with Sun tools.</p>
+<p>Also, the cksum utility in GNU textutils will be used to calculate
+checksums of each team's source code. Hence, it is recommended that contestants
+use Athena workstations for development if possible. To use JDK 1.3.0 on
+Athena instead of the default 1.1.7, type the following at the shell prompt:
+</p>
+<p><code>athena% add java<br/>
+     athena% setenv PATH /mit/java_v1.3.0/bin:$PATH</code></p>
+<p>To use the jikes compiler, type the following at the shell prompt:</p>
+<p><code>athena% add jikes</code></p>
+<p>and add the following to your classpath:</p>
+<p><code>/mit/java_v1.3.0/jre/rt.jar</code></p>
+<p>The contest organizers have worked with Java on Linux,
+Solaris, and Microsoft Windows. Sun's JDK and JRE can be downloaded for
+Windows and Solaris from <a href="http://java.sun.com" rel="noopener noreferrer" target="_blank">http://java.sun.com</a>.
+The IBM's Sun-certified JDK 1.3 is available for Linux at
+<a href="http://www.ibm.com/java/jdk/linux130/index.html" rel="noopener noreferrer" target="_blank">
+http://www.ibm.com/java/jdk/linux130/index.html</a>.</p>
+<p>The source for textutils (which contains cksum), and other GNU tools
+can be downloaded from <a href="ftp://aeneas.mit.edu" rel="noopener noreferrer" target="_blank">ftp://aeneas.mit.edu</a>
+in the pub/gnu directory and compiled in a POSIX-compliant environment.
+ In Microsoft operating systems,
+Robert Ragno's port of cksum to Win32 is available from
+<a href="file:///C:/My Documents/My Webs/homepage/ieee-teaser/cksum.exe" rel="noopener noreferrer" target="_blank">
+http://web.mit.edu/ieee/iap/www/cksum.exe</a>. If you prefer to work in a 
+POSIX-compliant environment within Windows, including standard GNU tools like
+make, cvs, and cksum, we recommend the free Cygwin environment from Redhat
+at <a href="http://sources.redhat.com/cygwin" rel="noopener noreferrer" target="_blank">http://sources.redhat.com/cygwin/</a>.</p>
+<h3><a name="package-overview"></a>Package
+Overview</h3>
+<p>Teams will be provided with a downloadable Java archive file, <a href="#jar">konane.jar</a>, which contains the konaneCommon package:</p>
+<table>
+<tr>
+<td>Konane</td>
+<td>Container class of constants used in all game packages.
+      White and black tokens are represented by public static final byte fields.</td>
+</tr>
+<tr>
+<td>BoardGrid</td>
+<td>Class representing the Konane gameboard. Contains a rectangular array of token
+      values and methods to validate positions, sides, moves, to return valid moves in the board, and to
+      execute moves that will change the state of the board.</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>Class representing a move. It consists of a comment string,
+      an initial position (x,y) and a final position (x,y).</td>
+</tr>
+<tr>
+<td>Player</td>
+<td>An abstract class. It is the Java object that represents a
+      team and plays for them.</td>
+</tr>
+</table>
+<h3><a name="task-overview"></a>Task Overview</h3>
+<p>Every submission must contain a class named <code>Player</code> that extends
+<code>konaneCommon.Player</code>. The constructor for the <code>Player</code>
+class is the empty
+constructor by default and accepts no parameters. If the <code>Player</code>
+class needs
+to perform initialization code, it should override the constructor but
+should still accept zero parameters. The task of a team is to
+override the <code>makeMove</code> method of <code>konaneCommon.Player</code>
+  to return a valid <code>Move</code> given two parameters:
+an initial <code>BoardGrid</code> and a time limit in milliseconds.
+<p>A Konane game is simulated by two <code>Player</code> objects that
+alternate making <code>Moves</code> on a <code>BoardGrid</code>. Play
+continues until one
+<code>Player</code> object either runs out of moves,
+runs out of time, or forfeits. A Player may forfeit by returning
+a <code>Move</code> object with the comment value set to
+ <code>**FORFEIT**</code>.
+ <b>The return of
+an illegal move will be interpreted as a programming error and will cause an
+immediate forfeit of the game.</b></p>
+<p>The submission requirements are listed below and are elaborated in the
+ <a href="#detailed-specs">Detailed Requirements</a> and in
+  <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/readme.txt" rel="noopener noreferrer" target="_blank">readme.txt</a> in the Java archive.</p>
+<ol>
+<li>The team submission should define a package with a unique name of the
+    form <em><code>&lt;teamname&gt;</code>_xx</em> where
+    <em><code>&lt;teamname&gt;</code></em> is any string of 22 or less
+    characters chosen from [a-z,A-z,0-9] and <em><code>xx</code></em> is
+    the number assigned to each team upon registration. Each team's contact
+    person should e-mail their package name to the contest organizers at
+    <a>6370@mit.edu</a> as soon as possible.
+<li>The team package should include a class named Player that extends
+    konaneCommon.Player.
+<li>The Player class should override the Player.makeMove method, which is the
+    entry point into team-written code.
+<li>The team-written source code should not define any new threads of execution.
+<li>The team-written source code should not interface with non-Java code,
+    compiled native libraries, precompiled Java bytecode, or any Java
+    code not written by the team explicitly for this particular contest, with
+    the exception of the <code>BoardGrid</code>, <code>Move</code>,
+    <code>Konane</code>, and <code>Player</code> classes in the
+    <code>konaneCommon package</code>, and the standard runtime classes in
+    jre/lib/rt.jar of Sun's JDK 1.3.
+    Use of Java's Reflection classes, use of Class methods to access classes
+    not written by the team, file system operations, or network operations
+    is not allowed.
+<li>Team submissions should consist of team-written source code in a
+    jar file named after the team and a checksum of the source files. Teams
+    should send their jar file and checksum as e-mail attachment to
+    <a>6370@mit.edu</a> by the contest deadlines listed earlier in this document.
+</li></li></li></li></li></li></ol>
+<h1><a name="schedule"></a><a name="stages"></a>Schedule</h1>
+<h2><a name="timeline"></a>Timeline</h2>You will work in teams of three. All 
+members of a team have to be currently registered MIT students. Incomplete teams
+may add members with the permission of the organizers. Teams are expected to
+have familiarized themselves with the <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/rules.html" rel="noopener noreferrer" target="_blank"> rules</a> of this competition. 
+<table>
+<tbody>
+<tr>
+<th>Stage</th>
+<th>Date</th>
+<th>Location</th>
+<th>Comments</th></tr>
+<tr>
+<td>Specification Release</td>
+<td>Jan 7th</td>
+<td>online</td>
+<td>Specifications released.</td></tr>
+<tr>
+<td>Guest Lecture</td>
+<td>Jan 17th</td>
+<td>4-370</td>
+<td>Prof. Michael Ernst talks about Konane.</td></tr>
+<tr>
+<td>Preliminary Rounds</td>
+<td>Jan 21st</td>
+<td>private</td>
+<td>Benchmark teams for latter half of contest.</td></tr>
+<tr>
+<td>Lab Hours</td>
+<td>Jan 22nd-27th</td>
+<td>34-501</td>
+<td>Reserved lab space to test platform compliance.</td>
+</tr>
+<tr>
+<td>Code Submission</td>
+<td>Jan 27th</td>
+<td>TBA</td>
+<td>Complete source code turned in.</td>
+</tr>
+<tr>
+<td>Qualifying Rounds</td>
+<td>Jan 27th-29th</td>
+<td>TBA</td>
+<td>Identifying top 8 qualifiers for the live contest.</td>
+</tr>
+<tr>
+<td>Live Contest</td>
+<td>Jan 30th</td>
+<td>26-100</td>
+<td>Live contest for top 8 teams.</td></tr></tbody></table>
+<h2><a name="guest-lecture"></a>Guest Lecture (January 17th)</h2>Prof.
+Michael Ernst will give a <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/konane.pdf" rel="noopener noreferrer" target="_blank"> lecture</a> on Combinatorial
+Game Theory based on his previous work with Konane. The lecture will be from 1-2 pm in room 4-370. A listing of Prof. Ernst's publications can be found at <a href="http://sdg.lcs.mit.edu/~mernst/pubs/" rel="noopener noreferrer" target="_blank">http://sdg.lcs.mit.edu/~mernst/pubs/</a>.<p>Criteria for acceptance/elimination of submissions at the
+preliminary rounds will be refined at this date.</p>
+<h2><a name="preliminary-rounds"></a>Preliminary Rounds (January 21st)</h2>Teams will turn in
+submissions which will be privately played
+against one another. All submissions will be required to be fundamentally
+functional by this date, ie. they are <b> required</b> not to return an illegal move over
+the course of the test tournament. Seedings for the final phase of the
+competition will be determined at this stage. The best two submissions at this
+stage will be obfuscated, compiled and made available to all teams to benchmark
+against.
+<p>The submission deadline is 9 AM, 21st January 2001. The technical details of
+submission are to be found in Section 4 of the <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/README.txt" rel="noopener noreferrer" target="_blank">detailed
+requirements</a>.</p>
+<p>The top two submissions will also receive byes in the elimination rounds. Submissions that are invalid and/or do not demonstrate adequate progress at this stage may be eliminated from the competition at the discretion
+of the organizers.</p>
+<h2><a name="qualifying-rounds"></a>Qualifying Rounds (January 27th-29th)</h2>Submissions
+will be compiled, and then played against one another automatically. Contestants
+are free to inspect the process. We will begin a process of elimination of
+teams to reduce the field to eight teams for the final live contest on January
+30th.
+<p>The format of the qualifying rounds is still being worked on. This
+information will be posted here as soon as it is decided.</p>
+<h1><a name="what-we-give-you"></a>What We Give You</h1>
+<p>Each team is provided with this document, which is a printable record of
+the rules of Konane, the submission requirements, the contest schedule and
+other essential information. Teams are also provided with a downloadable jar
+file, <a href="#jar">konane.jar</a> which contains the following.</p>
+<ul>
+<li>A common package of Konane classes (<code>konaneCommon</code>),
+         along with Javadoc-generated HTML documentation, that should be used
+	  in writing a submission.
+    <li>A trivial reference implementation to serve as an example and
+     	against which team submissions can be tested.
+    <li>A test program to play two implementations against each other.
+  </li></li></li></ul>
+<h1><a name="faq"></a>Frequently Asked Questions</h1>
+<table>
+<tr>
+<td>Q)</td><td><b>Why is the reference player so slow on Athena JDK 1.3?</b></td>
+</tr>
+<tr>
+<td>A)</td><td>This problem was due to the busywait loop used in Simulator and the
+      combination of the Solaris 1.3 JVM and Solaris's lack of preemptive
+      multitasking. The Simulator (and ClientThread) now both use a wait/
+      notifyAll mechanism. Thanks to Chris Peikert for pointing this out.</td>
+</tr>
+<tr><td></td></tr>
+<tr>
+<td>Q)</td><td><b>What hardware will be used to run my Player?</b></td>
+</tr>
+<tr>
+<td>A)</td><td>
+Your players will be run within client JVMs on the Dell Linux machines
+      found in many Athena clusters. You may use these machines to test your
+      players under tournament conditions.</td>
+</tr>
+<tr><td></td></tr>
+<tr>
+<td>Q)</td><td><b>What size will the board be during the tournament?</b></td>
+</tr>
+<tr>
+<td>A)</td><td>As described in the online specs, the board size will be a randomly
+      chosen rectangle with a width from 7 to 14 columns and a height of 7 to
+      14 rows, inclusive. You may choose to write your algorithm to scale well
+      for any board size, or you may choose to optimize it for certain board
+      sizes. Currently we are going to vary the board size from game to game
+      during the tournament.</td>
+</tr>
+<tr><td></td></tr>
+<tr>
+<td>Q)</td><td><b>How long will each Player's time limit be during the tournament?</b></td>
+</tr>
+<tr>
+<td>A)</td><td>The time limit will be on the order of 2-5 minutes, or about 222222
+      milliseconds.</td>
+</tr>
+<tr><td></td></tr>
+<tr>
+<td>Q)</td><td><b>Will my Player be able to save state, and if so, how much?</b></td>
+</tr>
+<tr>
+<td>A)</td><td>Yes, each Player is loaded and instantiated at the beginning of each
+      game and remains persistent throughout the game. The JVM hosting your
+      Player will be running with a limited heap size on the order of 32MB;
+      all your state must be handled in RAM, as operations on the local file
+      system or over a network will not be allowed.</td>
+</tr>
+<tr><td></td></tr>
+<tr>
+<td>Q)</td><td><b>When will the source code for the game engine be released?</b></td>
+</tr>
+<tr>
+<td>A)</td><td>The full source for the game engine and graphics routines will probably
+      not be ready for public release until after the tournament is over.
+      The relevant classes of the game engine (dealing with player loading
+      and timing) are currently being released in konane.jar.</td>
+</tr>
+</table>
+<h1><a name="helplines"></a>Helplines</h1>
+<p>If you have a technical question about these specifications, first see if
+your question can be answered by the <a href="#detailed-specs"> Detailed Requirements</a> in Appendix 1. Also
+check the 6.370 contest website for the most recent revision of the
+specifications. If you have an administrative question about the contest, go to the website
+directly: <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/index.htm" rel="noopener noreferrer" target="_blank">http://web.mit.edu/ieee/iap/www/</a></p>
+<p> If your questions are still unanswered, e-mail the contest organizers at <a>6370@mit.edu</a>.
+Please remember that 6.370 is currently completely student run, so we might not
+have all the resources to answer your questions. Also, the contest organizers assume you have a basic knowledge of Java and/or have
+reference materials to consult.</p>
+<p>If you have a question about the Java
+programming language, you might want to try Sun's Java forums and tutorials at: <a href="http://java.sun.com" rel="noopener noreferrer" target="_blank">http://java.sun.com</a></p>
+<p>There is now an Athena mailing list, <a>
+6370-discuss@mit.edu</a>, for both teams and organizers to discuss technical
+issues and answer questions about the contest. We hope that contestants will
+ use these to involve themselves with the technical support process.</p>
+<hr/>
+<h1><a name="detailed-specs"></a>Appendix 1: Detailed Requirements</h1>
+<p>The technical requirements and instructions for submission are given in
+<a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/readme.txt" rel="noopener noreferrer" target="_blank">readme.txt</a>.
+This file is also included in the downloadable
+Java archive, <a href="#jar">konane.jar</a>.</p>
+<hr/>
+<h1><a name="jar"></a>Appendix 2: Konane.jar</h1>
+<a name="jar">
+<table>
+<tr>
+<td><p><strong>REVISION 6, 24 January 2001</strong><br/>
+<p>NOTE: Downloading with Netscape in Windows mangles the jar file. If
+you are using Windows, use another browser or secure file transfer method to retrieve the konane.jar.</p>
+<p></p></p></td></tr></table></a><a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/konane.jar" rel="noopener noreferrer" target="_blank">konane.jar</a>, 111 KB</p>
+<p>Contains the compiled konaneCommon class files, konaneCommon
+	documentation, reference implementation, a test program, and the
+        <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/readme.txt" rel="noopener noreferrer" target="_blank">technical readme file</a>, which also contains a log of changes made to the jar file.
+	<p>You can extract the jar file by typing the following at your shell
+	   prompt:<br/>
+<code>jar xvf konane.jar</code>.</p>
+
+
+
+<hr/>
+<h1><a name="changelog"></a>Change Log</h1>
+<p>This section will detail the changes made during revisions of this handout.
+ You may use the version number at the bottom of your hardcopy to determine what
+ has changed since you printed this handout.
+ <table>
+<tr>
+<td>Revision 1.01</td>
+<td>Initial release.</td>
+</tr>
+<tr>
+<td>Revision 1.1</td>
+<td>Corrected size of konane.jar file. Removed link to zip archive.<br/>
+            Changed use of Athena JDK to v1.3.0 from v1.1.7 in <code><a href="#development-tools">Development Tools</a></code>.</td>
+</tr>
+<tr>
+<td>Revision 1.2</td>
+<td>Added instructions to add the java locker before adding the Athena 1.3.0 JDK to PATH in <code>Development Tools</code>.<br/>
+	 Added link to <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/cksum.exe" rel="noopener noreferrer" target="_blank"> Robert Ragno's port of cksum</a> to Win32 in <code>Development Tools</code>.<br/>
+         Added more <a href="#specific-formula"> specific formula</a> for calculating the row and column of the removed tokens to <code>Game Description</code>.<br/>
+	 Expanded Restriction #5 in <code>Detailed Requirements</code> to
+	 forbid use of reflection, class loading, file system operations, and
+         network operations.<br/>
+         Added <code><a href="#faq">Frequently Asked Questions</a></code> section.<br/>
+	 Updated size of Rev. 3 konane.jar in <code>Appendix 2</code>.
+  <tr>
+<td>Revision 1.3</td>
+<td>Added time and location of <a href="#guest-lecture"> guest lecture</a>.<br/>
+      Added hyperlinks to change log.
+    </td>
+</tr>
+<tr>
+<td>Revision 1.4</td>
+<td>Added reference to 6370-discuss mailing list to <a href="#helplines">Helplines</a>.
+    <br/>Updated size of Rev. 4 konane.jar in <a href="#jar">Appendix 2</a>.
+    </td>
+</tr>
+<tr>
+<td>Revision 1.5</td>
+<td>Added link to <a href="https://web.archive.org/web/20030831164625id_/http://web.mit.edu/ieee/6.370/2001/web/konane-talk.pdf" rel="noopener noreferrer" target="_blank">PDF lecture slides</a>
+      of guest lecture.
+    <br/>Released <a href="#preliminary-rounds">submission deadline</a> for
+      preliminary rounds.
+    </td>
+</tr>
+<tr>
+<td>Revision 1.6</td>
+<td>Clarified Restriction #5 on interfacing with non-team-written classes in <a href="#task-overview">Task Overview</a></td>
+</tr>
+<tr>
+<td>Revision 1.7</td>
+<td>Compiler? But I...&amp;151;updated compilers to be used in the tournament in <a href="#development-tools">Development Tools</a>.<br/>
+    Updated <a href="#faq">FAQ</a> to include details about tournament hardware, time limits, board sizes, and the simulator bug.<br/>
+    Updated size of Rev. 6 konane.jar in <a href="#jar">Appendix 2</a>.</td>
+</tr></td></tr></table>
+<hr/>
+<p>rev 1.7 2001/01/24 13:00:00 ppham</p>
+</p></p></p></p>
+  </main>
+</body>
+</html>

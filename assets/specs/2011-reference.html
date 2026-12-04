@@ -1,0 +1,746 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2011 · Battlecode game constants</title><style>:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+</style></head><body><main><p class="source">The full gameplay rulebook could not be recovered. This Java API reference and the contemporary contestant writeups preserve parts of the rules. <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html" target="_blank" rel="noopener noreferrer">Java API source</a></p>
+<hr/>
+<!-- ========= START OF TOP NAVBAR ======= -->
+<a name="navbar_top"><!-- --></a>
+<a href="#skip-navbar_top" title="Skip navigation links"></a>
+<table border="0" cellpadding="1" cellspacing="0" summary="" width="100%">
+<tr>
+<td bgcolor="#EEEEFF" class="NavBarCell1" colspan="2">
+<a name="navbar_top_firstrow"><!-- --></a>
+<table border="0" cellpadding="0" cellspacing="3" summary="">
+<tr align="center" valign="top">
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/package-summary.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Package</b></font></a> </td>
+<td bgcolor="#FFFFFF" class="NavBarCell1Rev">  <font class="NavBarFont1Rev"><b>Class</b></font> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/package-tree.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Tree</b></font></a> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/deprecated-list.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Deprecated</b></font></a> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/index-all.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Index</b></font></a> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/help-doc.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Help</b></font></a> </td>
+</tr>
+</table>
+</td>
+<td align="right" rowspan="3" valign="top"><em>
+</em>
+</td>
+</tr>
+<tr>
+<td bgcolor="white" class="NavBarCell2"><font size="-2">
+ <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameActionExceptionType.html" rel="noopener noreferrer" target="_blank" title="enum in battlecode.common"><b>PREV CLASS</b></a> 
+ <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameObject.html" rel="noopener noreferrer" target="_blank" title="interface in battlecode.common"><b>NEXT CLASS</b></a></font></td>
+<td bgcolor="white" class="NavBarCell2"><font size="-2">
+<a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/index.html?battlecode/common/GameConstants.html" rel="noopener noreferrer" target="_blank"><b>FRAMES</b></a>   
+ <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html" rel="noopener noreferrer" target="_blank"><b>NO FRAMES</b></a>   
+ 
+<noscript>
+<a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/allclasses-noframe.html" rel="noopener noreferrer" target="_blank"><b>All Classes</b></a>
+</noscript>
+</font></td>
+</tr>
+<tr>
+<td class="NavBarCell3" valign="top"><font size="-2">
+  SUMMARY: NESTED | <a href="#field_summary">FIELD</a> | CONSTR | <a href="#methods_inherited_from_class_java.lang.Object">METHOD</a></font></td>
+<td class="NavBarCell3" valign="top"><font size="-2">
+DETAIL: <a href="#field_detail">FIELD</a> | CONSTR | METHOD</font></td>
+</tr>
+</table>
+<a name="skip-navbar_top"></a>
+<!-- ========= END OF TOP NAVBAR ========= -->
+<hr/>
+<!-- ======== START OF CLASS DATA ======== -->
+<h2>
+<font size="-1">
+battlecode.common</font>
+<br/>
+Class GameConstants</h2>
+<pre>
+<a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">java.lang.Object</a>
+  <b>battlecode.common.GameConstants</b>
+</pre>
+<hr/>
+<dl>
+<dt><pre>public final class <b>GameConstants</b><dt>extends <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">Object</a></dt></pre></dt></dl>
+
+<p>
+Defines game constants used throughout the packages.
+ This class is meant to be used in other classes with
+ an <code>import static battlecode.common.GameConstants.*;</code>.
+<p>
+<p>
+<hr/>
+<p>
+<!-- =========== FIELD SUMMARY =========== -->
+<a name="field_summary"><!-- --></a>
+<table border="1" cellpadding="3" cellspacing="0" summary="" width="100%">
+<tr bgcolor="#CCCCFF" class="TableHeadingColor">
+<th align="left" colspan="2"><font size="+2">
+<b>Field Summary</b></font></th>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double[]</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#BEAM_RAMP" rel="noopener noreferrer" target="_blank">BEAM_RAMP</a></b></code>
+<br/>
+          Damage done by successive attacks of the beam as long as it is focused</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#BROADCAST_COST_PER_BYTE" rel="noopener noreferrer" target="_blank">BROADCAST_COST_PER_BYTE</a></b></code>
+<br/>
+          Additional cost  per byte of message size</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#BROADCAST_FIXED_COST" rel="noopener noreferrer" target="_blank">BROADCAST_FIXED_COST</a></b></code>
+<br/>
+          Fixed cost to send a message</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#BUG_DURATION" rel="noopener noreferrer" target="_blank">BUG_DURATION</a></b></code>
+<br/>
+          Duration for which bug is in effect after it is planted</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#BUG_SENSOR_RANGE" rel="noopener noreferrer" target="_blank">BUG_SENSOR_RANGE</a></b></code>
+<br/>
+          Radius squared that the bug can sense</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#BYTECODE_LIMIT_ADDON" rel="noopener noreferrer" target="_blank">BYTECODE_LIMIT_ADDON</a></b></code>
+<br/>
+          The number of additioal bytecodes granted by a processor</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#BYTECODE_LIMIT_BASE" rel="noopener noreferrer" target="_blank">BYTECODE_LIMIT_BASE</a></b></code>
+<br/>
+          The base number of bytecodes a robot can execute each round</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#DUMMY_LIFETIME" rel="noopener noreferrer" target="_blank">DUMMY_LIFETIME</a></b></code>
+<br/>
+          The maximum lifetime of a DUMMY</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#EQUIP_WAKE_DELAY" rel="noopener noreferrer" target="_blank">EQUIP_WAKE_DELAY</a></b></code>
+<br/>
+          The number of rounds after a component is equipped before it may be used</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#EXCEPTION_BYTECODE_PENALTY" rel="noopener noreferrer" target="_blank">EXCEPTION_BYTECODE_PENALTY</a></b></code>
+<br/>
+          The bytecode penalty that is imposed each time an exception is thrown</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#HARDENED_MAX_DAMAGE" rel="noopener noreferrer" target="_blank">HARDENED_MAX_DAMAGE</a></b></code>
+<br/>
+          The maximum amount of damage done to a robot with Hardened from any one attack</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#INITIAL_FLUX" rel="noopener noreferrer" target="_blank">INITIAL_FLUX</a></b></code>
+<br/>
+          Initial flux for each team</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#IRON_EFFECT_ROUNDS" rel="noopener noreferrer" target="_blank">IRON_EFFECT_ROUNDS</a></b></code>
+<br/>
+          Number of rounds Iron stays in effect after it is activated</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MAP_MAX_HEIGHT" rel="noopener noreferrer" target="_blank">MAP_MAX_HEIGHT</a></b></code>
+<br/>
+          The maximum possible map height.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MAP_MAX_WIDTH" rel="noopener noreferrer" target="_blank">MAP_MAX_WIDTH</a></b></code>
+<br/>
+          The maxiumum possible map width.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MAP_MIN_HEIGHT" rel="noopener noreferrer" target="_blank">MAP_MIN_HEIGHT</a></b></code>
+<br/>
+          The minimum possible map height.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MAP_MIN_WIDTH" rel="noopener noreferrer" target="_blank">MAP_MIN_WIDTH</a></b></code>
+<br/>
+          The minumum possible map width.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MINE_DEPLETED_RESOURCES" rel="noopener noreferrer" target="_blank">MINE_DEPLETED_RESOURCES</a></b></code>
+<br/>
+          Minimum resources granted per flux mine after it is fully depleted</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MINE_DEPLETION_RATE" rel="noopener noreferrer" target="_blank">MINE_DEPLETION_RATE</a></b></code>
+<br/>
+          Rounds for the mine to lose 0.01</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MINE_RESOURCES" rel="noopener noreferrer" target="_blank">MINE_RESOURCES</a></b></code>
+<br/>
+          Maximum resources granted per flux mine before it starts to deplete</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MINE_ROUNDS" rel="noopener noreferrer" target="_blank">MINE_ROUNDS</a></b></code>
+<br/>
+          Rounds that a mine is fully operational</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MINES_MAX" rel="noopener noreferrer" target="_blank">MINES_MAX</a></b></code>
+<br/>
+          Maximum number of mines allowed on official maps.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#MINES_MIN" rel="noopener noreferrer" target="_blank">MINES_MIN</a></b></code>
+<br/>
+          Minimum number of mines allowed on official maps.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#NUMBER_OF_INDICATOR_STRINGS" rel="noopener noreferrer" target="_blank">NUMBER_OF_INDICATOR_STRINGS</a></b></code>
+<br/>
+          The number of indicator strings that a player can associate with a robot</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#PLATING_HP_BONUS" rel="noopener noreferrer" target="_blank">PLATING_HP_BONUS</a></b></code>
+<br/>
+           </td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#POWER_WAKE_DELAY" rel="noopener noreferrer" target="_blank">POWER_WAKE_DELAY</a></b></code>
+<br/>
+          The number of rounds it takes for components to wake up after a robot is powered on</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#REGEN_AMOUNT" rel="noopener noreferrer" target="_blank">REGEN_AMOUNT</a></b></code>
+<br/>
+          Hp regen bonus per round for each regen equipped</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#SHIELD_DAMAGE_REDUCTION" rel="noopener noreferrer" target="_blank">SHIELD_DAMAGE_REDUCTION</a></b></code>
+<br/>
+          The amount by which each shield reduces the damage from any attack</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#SHIELD_MIN_DAMAGE" rel="noopener noreferrer" target="_blank">SHIELD_MIN_DAMAGE</a></b></code>
+<br/>
+          A shield can reduce the damage done no lower than this value</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#TEAM_MEMORY_LENGTH" rel="noopener noreferrer" target="_blank">TEAM_MEMORY_LENGTH</a></b></code>
+<br/>
+          The number of longs that your team can remember between games.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static int</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#TRANSPORT_CAPACITY" rel="noopener noreferrer" target="_blank">TRANSPORT_CAPACITY</a></b></code>
+<br/>
+          The maximum capacity that dropships can transport.</td>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td align="right" valign="top" width="1%"><font size="-1">
+<code>static double</code></font></td>
+<td><code><b><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html#YIELD_BONUS" rel="noopener noreferrer" target="_blank">YIELD_BONUS</a></b></code>
+<br/>
+          The maximum fraction of upkeep that can be regained by yielding</td>
+</tr>
+</table>
+ 
+<!-- ========== METHOD SUMMARY =========== -->
+<a name="method_summary"><!-- --></a>
+<table border="1" cellpadding="3" cellspacing="0" summary="" width="100%">
+<tr bgcolor="#CCCCFF" class="TableHeadingColor">
+<th align="left" colspan="2"><font size="+2">
+<b>Method Summary</b></font></th>
+</tr>
+</table>
+ <a name="methods_inherited_from_class_java.lang.Object"><!-- --></a>
+<table border="1" cellpadding="3" cellspacing="0" summary="" width="100%">
+<tr bgcolor="#EEEEFF" class="TableSubHeadingColor">
+<th align="left"><b>Methods inherited from class java.lang.<a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">Object</a></b></th>
+</tr>
+<tr bgcolor="white" class="TableRowColor">
+<td><code><a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#clone()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">clone</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#equals(java.lang.Object)" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">equals</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#finalize()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">finalize</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#getClass()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">getClass</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#hashCode()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">hashCode</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#notify()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">notify</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#notifyAll()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">notifyAll</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#toString()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">toString</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#wait()" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">wait</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#wait(long)" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">wait</a>, <a href="http://download.oracle.com/javase/6/docs/api/java/lang/Object.html?is-external=true#wait(long, int)" rel="noopener noreferrer" target="_blank" title="class or interface in java.lang">wait</a></code></td>
+</tr>
+</table>
+ 
+<p>
+<!-- ============ FIELD DETAIL =========== -->
+<a name="field_detail"><!-- --></a>
+<table border="1" cellpadding="3" cellspacing="0" summary="" width="100%">
+<tr bgcolor="#CCCCFF" class="TableHeadingColor">
+<th align="left" colspan="1"><font size="+2">
+<b>Field Detail</b></font></th>
+</tr>
+</table>
+<a name="BROADCAST_FIXED_COST"><!-- --></a><h3>
+BROADCAST_FIXED_COST</h3>
+<pre>
+public static final double <b>BROADCAST_FIXED_COST</b></pre>
+<dl>
+<dd>Fixed cost to send a message
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.BROADCAST_FIXED_COST" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="BROADCAST_COST_PER_BYTE"><!-- --></a><h3>
+BROADCAST_COST_PER_BYTE</h3>
+<pre>
+public static final double <b>BROADCAST_COST_PER_BYTE</b></pre>
+<dl>
+<dd>Additional cost  per byte of message size
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.BROADCAST_COST_PER_BYTE" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MAP_MIN_HEIGHT"><!-- --></a><h3>
+MAP_MIN_HEIGHT</h3>
+<pre>
+public static final int <b>MAP_MIN_HEIGHT</b></pre>
+<dl>
+<dd>The minimum possible map height.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MAP_MIN_HEIGHT" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MAP_MAX_HEIGHT"><!-- --></a><h3>
+MAP_MAX_HEIGHT</h3>
+<pre>
+public static final int <b>MAP_MAX_HEIGHT</b></pre>
+<dl>
+<dd>The maximum possible map height.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MAP_MAX_HEIGHT" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MAP_MIN_WIDTH"><!-- --></a><h3>
+MAP_MIN_WIDTH</h3>
+<pre>
+public static final int <b>MAP_MIN_WIDTH</b></pre>
+<dl>
+<dd>The minumum possible map width.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MAP_MIN_WIDTH" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MAP_MAX_WIDTH"><!-- --></a><h3>
+MAP_MAX_WIDTH</h3>
+<pre>
+public static final int <b>MAP_MAX_WIDTH</b></pre>
+<dl>
+<dd>The maxiumum possible map width.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MAP_MAX_WIDTH" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="YIELD_BONUS"><!-- --></a><h3>
+YIELD_BONUS</h3>
+<pre>
+public static final double <b>YIELD_BONUS</b></pre>
+<dl>
+<dd>The maximum fraction of upkeep that can be regained by yielding
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.YIELD_BONUS" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="EXCEPTION_BYTECODE_PENALTY"><!-- --></a><h3>
+EXCEPTION_BYTECODE_PENALTY</h3>
+<pre>
+public static final int <b>EXCEPTION_BYTECODE_PENALTY</b></pre>
+<dl>
+<dd>The bytecode penalty that is imposed each time an exception is thrown
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.EXCEPTION_BYTECODE_PENALTY" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="NUMBER_OF_INDICATOR_STRINGS"><!-- --></a><h3>
+NUMBER_OF_INDICATOR_STRINGS</h3>
+<pre>
+public static final int <b>NUMBER_OF_INDICATOR_STRINGS</b></pre>
+<dl>
+<dd>The number of indicator strings that a player can associate with a robot
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.NUMBER_OF_INDICATOR_STRINGS" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="BYTECODE_LIMIT_BASE"><!-- --></a><h3>
+BYTECODE_LIMIT_BASE</h3>
+<pre>
+public static final int <b>BYTECODE_LIMIT_BASE</b></pre>
+<dl>
+<dd>The base number of bytecodes a robot can execute each round
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.BYTECODE_LIMIT_BASE" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="BYTECODE_LIMIT_ADDON"><!-- --></a><h3>
+BYTECODE_LIMIT_ADDON</h3>
+<pre>
+public static final int <b>BYTECODE_LIMIT_ADDON</b></pre>
+<dl>
+<dd>The number of additioal bytecodes granted by a processor
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.BYTECODE_LIMIT_ADDON" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="EQUIP_WAKE_DELAY"><!-- --></a><h3>
+EQUIP_WAKE_DELAY</h3>
+<pre>
+public static final int <b>EQUIP_WAKE_DELAY</b></pre>
+<dl>
+<dd>The number of rounds after a component is equipped before it may be used
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.EQUIP_WAKE_DELAY" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="POWER_WAKE_DELAY"><!-- --></a><h3>
+POWER_WAKE_DELAY</h3>
+<pre>
+public static final int <b>POWER_WAKE_DELAY</b></pre>
+<dl>
+<dd>The number of rounds it takes for components to wake up after a robot is powered on
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.POWER_WAKE_DELAY" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="HARDENED_MAX_DAMAGE"><!-- --></a><h3>
+HARDENED_MAX_DAMAGE</h3>
+<pre>
+public static final double <b>HARDENED_MAX_DAMAGE</b></pre>
+<dl>
+<dd>The maximum amount of damage done to a robot with Hardened from any one attack
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.HARDENED_MAX_DAMAGE" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="SHIELD_MIN_DAMAGE"><!-- --></a><h3>
+SHIELD_MIN_DAMAGE</h3>
+<pre>
+public static final double <b>SHIELD_MIN_DAMAGE</b></pre>
+<dl>
+<dd>A shield can reduce the damage done no lower than this value
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.SHIELD_MIN_DAMAGE" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="SHIELD_DAMAGE_REDUCTION"><!-- --></a><h3>
+SHIELD_DAMAGE_REDUCTION</h3>
+<pre>
+public static final double <b>SHIELD_DAMAGE_REDUCTION</b></pre>
+<dl>
+<dd>The amount by which each shield reduces the damage from any attack
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.SHIELD_DAMAGE_REDUCTION" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="IRON_EFFECT_ROUNDS"><!-- --></a><h3>
+IRON_EFFECT_ROUNDS</h3>
+<pre>
+public static final int <b>IRON_EFFECT_ROUNDS</b></pre>
+<dl>
+<dd>Number of rounds Iron stays in effect after it is activated
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.IRON_EFFECT_ROUNDS" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="PLATING_HP_BONUS"><!-- --></a><h3>
+PLATING_HP_BONUS</h3>
+<pre>
+public static final double <b>PLATING_HP_BONUS</b></pre>
+<dl>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.PLATING_HP_BONUS" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</dl>
+<hr/>
+<a name="REGEN_AMOUNT"><!-- --></a><h3>
+REGEN_AMOUNT</h3>
+<pre>
+public static final double <b>REGEN_AMOUNT</b></pre>
+<dl>
+<dd>Hp regen bonus per round for each regen equipped
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.REGEN_AMOUNT" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="TEAM_MEMORY_LENGTH"><!-- --></a><h3>
+TEAM_MEMORY_LENGTH</h3>
+<pre>
+public static final int <b>TEAM_MEMORY_LENGTH</b></pre>
+<dl>
+<dd>The number of longs that your team can remember between games.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.TEAM_MEMORY_LENGTH" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="TRANSPORT_CAPACITY"><!-- --></a><h3>
+TRANSPORT_CAPACITY</h3>
+<pre>
+public static final int <b>TRANSPORT_CAPACITY</b></pre>
+<dl>
+<dd>The maximum capacity that dropships can transport.  Note that
+ a chassis of capacity, say, six will take up six space in the
+ dropship, regardless of its components.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.TRANSPORT_CAPACITY" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MINE_RESOURCES"><!-- --></a><h3>
+MINE_RESOURCES</h3>
+<pre>
+public static final double <b>MINE_RESOURCES</b></pre>
+<dl>
+<dd>Maximum resources granted per flux mine before it starts to deplete
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MINE_RESOURCES" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MINE_DEPLETED_RESOURCES"><!-- --></a><h3>
+MINE_DEPLETED_RESOURCES</h3>
+<pre>
+public static final double <b>MINE_DEPLETED_RESOURCES</b></pre>
+<dl>
+<dd>Minimum resources granted per flux mine after it is fully depleted
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MINE_DEPLETED_RESOURCES" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MINE_ROUNDS"><!-- --></a><h3>
+MINE_ROUNDS</h3>
+<pre>
+public static final int <b>MINE_ROUNDS</b></pre>
+<dl>
+<dd>Rounds that a mine is fully operational
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MINE_ROUNDS" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MINE_DEPLETION_RATE"><!-- --></a><h3>
+MINE_DEPLETION_RATE</h3>
+<pre>
+public static final int <b>MINE_DEPLETION_RATE</b></pre>
+<dl>
+<dd>Rounds for the mine to lose 0.01
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MINE_DEPLETION_RATE" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="BEAM_RAMP"><!-- --></a><h3>
+BEAM_RAMP</h3>
+<pre>
+public static final double[] <b>BEAM_RAMP</b></pre>
+<dl>
+<dd>Damage done by successive attacks of the beam as long as it is focused
+<p>
+<dl>
+</dl>
+</p></dd></dl>
+<hr/>
+<a name="BUG_DURATION"><!-- --></a><h3>
+BUG_DURATION</h3>
+<pre>
+public static final int <b>BUG_DURATION</b></pre>
+<dl>
+<dd>Duration for which bug is in effect after it is planted
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.BUG_DURATION" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="BUG_SENSOR_RANGE"><!-- --></a><h3>
+BUG_SENSOR_RANGE</h3>
+<pre>
+public static final int <b>BUG_SENSOR_RANGE</b></pre>
+<dl>
+<dd>Radius squared that the bug can sense
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.BUG_SENSOR_RANGE" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="INITIAL_FLUX"><!-- --></a><h3>
+INITIAL_FLUX</h3>
+<pre>
+public static final double <b>INITIAL_FLUX</b></pre>
+<dl>
+<dd>Initial flux for each team
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.INITIAL_FLUX" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MINES_MIN"><!-- --></a><h3>
+MINES_MIN</h3>
+<pre>
+public static final int <b>MINES_MIN</b></pre>
+<dl>
+<dd>Minimum number of mines allowed on official maps.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MINES_MIN" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="MINES_MAX"><!-- --></a><h3>
+MINES_MAX</h3>
+<pre>
+public static final int <b>MINES_MAX</b></pre>
+<dl>
+<dd>Maximum number of mines allowed on official maps.
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.MINES_MAX" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<hr/>
+<a name="DUMMY_LIFETIME"><!-- --></a><h3>
+DUMMY_LIFETIME</h3>
+<pre>
+public static final int <b>DUMMY_LIFETIME</b></pre>
+<dl>
+<dd>The maximum lifetime of a DUMMY
+<p>
+<dl>
+<dt><b>See Also:</b><dd><a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/constant-values.html#battlecode.common.GameConstants.DUMMY_LIFETIME" rel="noopener noreferrer" target="_blank">Constant Field Values</a></dd></dt></dl>
+</p></dd></dl>
+<!-- ========= END OF CLASS DATA ========= -->
+<hr/>
+<!-- ======= START OF BOTTOM NAVBAR ====== -->
+<a name="navbar_bottom"><!-- --></a>
+<a href="#skip-navbar_bottom" title="Skip navigation links"></a>
+<table border="0" cellpadding="1" cellspacing="0" summary="" width="100%">
+<tr>
+<td bgcolor="#EEEEFF" class="NavBarCell1" colspan="2">
+<a name="navbar_bottom_firstrow"><!-- --></a>
+<table border="0" cellpadding="0" cellspacing="3" summary="">
+<tr align="center" valign="top">
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/package-summary.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Package</b></font></a> </td>
+<td bgcolor="#FFFFFF" class="NavBarCell1Rev">  <font class="NavBarFont1Rev"><b>Class</b></font> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/package-tree.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Tree</b></font></a> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/deprecated-list.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Deprecated</b></font></a> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/index-all.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Index</b></font></a> </td>
+<td bgcolor="#EEEEFF" class="NavBarCell1"> <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/help-doc.html" rel="noopener noreferrer" target="_blank"><font class="NavBarFont1"><b>Help</b></font></a> </td>
+</tr>
+</table>
+</td>
+<td align="right" rowspan="3" valign="top"><em>
+</em>
+</td>
+</tr>
+<tr>
+<td bgcolor="white" class="NavBarCell2"><font size="-2">
+ <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameActionExceptionType.html" rel="noopener noreferrer" target="_blank" title="enum in battlecode.common"><b>PREV CLASS</b></a> 
+ <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameObject.html" rel="noopener noreferrer" target="_blank" title="interface in battlecode.common"><b>NEXT CLASS</b></a></font></td>
+<td bgcolor="white" class="NavBarCell2"><font size="-2">
+<a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/index.html?battlecode/common/GameConstants.html" rel="noopener noreferrer" target="_blank"><b>FRAMES</b></a>   
+ <a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html" rel="noopener noreferrer" target="_blank"><b>NO FRAMES</b></a>   
+ 
+<noscript>
+<a href="https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/allclasses-noframe.html" rel="noopener noreferrer" target="_blank"><b>All Classes</b></a>
+</noscript>
+</font></td>
+</tr>
+<tr>
+<td class="NavBarCell3" valign="top"><font size="-2">
+  SUMMARY: NESTED | <a href="#field_summary">FIELD</a> | CONSTR | <a href="#methods_inherited_from_class_java.lang.Object">METHOD</a></font></td>
+<td class="NavBarCell3" valign="top"><font size="-2">
+DETAIL: <a href="#field_detail">FIELD</a> | CONSTR | METHOD</font></td>
+</tr>
+</table>
+<a name="skip-navbar_bottom"></a>
+<!-- ======== END OF BOTTOM NAVBAR ======= -->
+<hr/>
+</p></p></p></p></p></main></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2016 · Zombie Armageddon specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://s3.amazonaws.com/battlecode-releases-2016/releases/specs-armageddon.html" target="_blank" rel="noopener noreferrer">Zombie Armageddon specifications</a></p>
+    <p>content-panel</p>
+<h1 id="battlecode-zombie-armageddon">Battlecode - Zombie Armageddon</h1>
+<p>This year, we will be running a special tournament featuring a new game mode: <strong>Zombie Armageddon</strong>, sponsored and co-developed with <strong>Bloomberg</strong>.</p>
+<h2 id="plot">Plot</h2>
+<p>The Zombie virus continues to spread. The blue faction has been completely wiped out. Only one last hope remains for survival of all robot-ai kind. The only hope remains you, <strong>Red</strong>. You wont let yourself be Left 2 Die. </p>
+<p>Now that the planet has been <strong>overrun</strong>, you decide on a risky move. You decide to take the last of your Archons to the moon. You had heard of a few neutral landing in a remote location so you set the landing coordinates.</p>
+<p>Upon approaching the moon you notice structures, green ones, many of them. The moon is overrun. It is too late change course.</p>
+<p>As your ship crash lands you notice something. The moon has just turned to face the sun, it looks like the zombie robots approaching are burning down and collapsing. The zombie virus has a weakness. Sunlight. If only you could just use the bytecodes of the day to destroy the zombies.
+It is up to you to survive the <strong>Zombie Armageddon</strong>. </p>
+<h2 id="gameplay-changes">Gameplay Changes</h2>
+<ul>
+<li>This is a single AI version of Battlecode. The goal is to destroy all zombie robots including Zombie Dens.</li>
+<li>The main difference is that the game features a day-night cycle.</li>
+<li>Robots will spawn much more often during night than day.</li>
+<li>Day lasts for <code>GameConstants.ARMAGEDDON_DAY_TIMER</code> rounds (300), night lasts for <code>GameConstants.ARMAGEDDON_ROUNDS_TIMER</code> (900).</li>
+<li>During the day, zombie robots will be much less aggressive and not move towards your player.</li>
+<li>During the day, zombie robots have their hp adjusted by <code>GameConstants.ARMAGEDDON_DAY_ZOMBIE_REGENERATION</code> (-0.2) every round. During night, robots have their hp adjusted by <code>GameConstants.ARMAGEDDON_NIGHT_ZOMBIE_REGENERATION</code> (0.05) every round.</li>
+<li>The zombie outbreak multiplier is constant during day and night. During day it is set to <code>GameConstants.ARMAGEDDON_DAY_OUTBREAK_MULTIPLIER</code> (1) and at night it is <code>GameConstants.ARMAGEDDON_NIGHT_OUTBREAK_MULTIPLIER</code> (2).</li>
+<li>You have access to new RobotController methods <code>isArmageddon()</code> and <code>isArmageddonDayTime()</code>.</li>
+<li>XML map files have a new parameter called <code>armageddon</code> which states whether the map is in armageddon mode.</li>
+</ul>
+<h2 id="how-to-play">How to Play</h2>
+<p>At the end of Thursday, January 28 (11:59pm EST), we will take your most recent submission and enter it into the Zombie Armageddon tournament. This means that even after the final submission deadline for the main Battlecode tournament, you may continue working and submit something new for this tournament.</p>
+<p>We have provided a sample map, <code>boxy_armaggedon.xml</code>. To play the game, run a match with your player as Team A and any player as Team B. You can also test your bot online by challenging Teh Devs to an unranked scrimamge on the map <code>boxy_armageddon</code> with your own team as Team A.</p>
+<h2 id="prizes">Prizes</h2>
+<p>There will be a Zombie Armageddon tournament using an unreleased map. The top teams in this this tournament will receive prizes (the number of winners is TBD).</p>
+<p>Performance will be measured based on how long it takes to destroy all the zombie robots, including dens. The team that does this in the fewest rounds wins. If no team can destroy all the zombie dens, then the team that survives the longest wins.</p>
+<h2 id="good-night-and-good-luck">Good Night, and Good Luck</h2>
+
+  </main>
+</body>
+</html>

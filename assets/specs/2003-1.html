@@ -1,0 +1,1963 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2003 · RoboCraft specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://web.archive.org/web/20031206051040/http://web.mit.edu/ieee/6.370/2003/web/specs.shtml" target="_blank" rel="noopener noreferrer">RoboCraft specifications</a></p>
+    
+<table>
+<tr><td>
+<h1>
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/index.shtml" rel="noopener noreferrer" target="_blank">6.370 Home</a>:
+
+Specifications
+
+</h1>
+</td></tr>
+<tr><td>
+<h3>
+
+Table of Contents
+
+</h3>
+<ul>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#provide">What We Provide</a></li>
+<li><a href="#works">How It Works</a></li>
+<li><a href="#physics">Game Physics</a></li>
+<li><a href="#types">Droid Types</a></li>
+<li><a href="#abilities">Droid Abilities</a></li>
+<li><a href="#properties">Droid Properties</a></li>
+<li><a href="#maps">Tournaments &amp; Maps</a></li>
+<li><a href="#writing">Writing Your Solution</a></li>
+<li><a href="#examples">Example Code</a></li>
+<li><a href="#testing">Testing Your Solution</a></li>
+<li><a href="#submitting">Submitting Your Solution</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#helplines">Helplines</a></li>
+<li><a href="#download">Appendix A: Downloads</a></li>
+<li><a href="#javadoc">Appendix B: Javadoc HTML Class Documentation</a></li>
+<li><a href="#dev">Appendix C: Development Environment</a></li>
+<li><a href="#config">Appendix D: Configuring the Game Engine and the Pale River Map</a></li>
+<li><a href="#changes">Change Log</a></li>
+</ul>
+
+<a name="intro">
+<h3>
+
+Introduction
+
+</h3>
+</a>
+<p>
+
+As in last year's contest, your task will be to develop Java programs that
+
+will play a realtime strategy game using virtual droids. Each droid's hardware
+
+will be modelled as a set of abilities which your software will control
+
+through a fixed interface. Software will run in timesliced Java virtual
+
+machines written in Java, what we will call Droid Virtual Machines (DVMs).
+
+Using these abilities, droid software will be able to explore the closed
+
+universe and interact with other objects and droids.
+
+</p>
+<p>
+
+This contest is based on realtime (RTS) strategy games.
+
+If you are unfamiliar with RTS terminology, please consult our
+
+<a href="http://web.mit.edu/ieee/6.370/2002/primer.shtml" rel="noopener noreferrer" target="_blank">primer</a>.
+
+There are some differences to note from traditional RTS:
+
+</p>
+<ul>
+<li>
+
+Resources are not gathered and expended from a single, omnipresent
+
+"account" for each player. A droid may only gather and spend resources
+
+for itself.
+
+</li>
+<li>
+
+There is not a single omniscient player controlling the army. Each droid
+
+has a limited sensor and radio range and must communicate with other
+
+friendly droids to accomplish goals. As such, there is a very
+
+foggy fog-of-war in effect.
+
+</li>
+<li>
+
+There are no buildings per se. One type of droid is stationary, guards
+
+territory, and serves some other functions traditionally associated with
+
+buildings. However, they can also run code like other droids.
+
+</li>
+<li>
+
+There is no human intervention in the action of your droid army.
+
+Once a game begins, your software controls the droids until the game ends
+
+or is aborted.
+
+</li></ul>
+
+<a name="format"><h3>Contest Format</h3></a>
+<p>
+
+There are two submission deadlines, and two official tournament maps on which
+
+your entry
+
+must compete. <b>The goal of the maps is to build a hemlock as close as
+
+possible to a given destination point.</b>
+
+The goal is described in more detail in the
+
+<a href="#maps">Tournaments &amp; Maps</a> section.
+
+For the logistics see the section on
+
+<a href="#submitting">submitting</a> your solution.
+
+</p>
+<p>
+
+The first deadline is for your preliminary submission, which will compete
+
+in a single-elimination seeding tournament (the winner's bracket from
+
+our <a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/bracket.shtml" rel="noopener noreferrer" target="_blank">double-elimination</a> final bracket).
+
+Consult the
+
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/calendar.shtml" rel="noopener noreferrer" target="_blank">Calendar</a> for a detailed timetable of events.
+
+</p>
+<p>
+
+Teams will be ranked for the
+
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/bracket.shtml" rel="noopener noreferrer" target="_blank">final tournament bracket</a>
+
+based on matches won; ties will be broken by distance of the
+
+closest <i>mature</i> hemlock to the destination point.
+
+You may then improve your solution until the the second deadline,
+
+when you must submit the version which will compete in the final
+
+tournament.
+
+</p>
+
+<a name="provide">
+<h3>
+
+What We Provide
+
+</h3>
+</a>
+<p>
+
+We will provide you with a <a href="#download">JAR file</a>
+
+that contains the following:
+
+</p>
+<ul>
+<li>
+
+Specifications (this document)
+
+</li>
+<li>
+
+The <code>colony.common</code> package which defines the
+
+interface and constants you must use in developing a solution.
+
+</li>
+<li>
+
+The <code>java.lang</code>, <code>java.util</code>, and <code>java.io</code>
+
+packages implemented for the DVM.
+
+</li>
+<li>
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/index.html" rel="noopener noreferrer" target="_blank">Javadoc
+
+HTML documentation for the above packages.</a>
+</li>
+<li>
+
+Software to test your solution.
+
+</li>
+<li>
+
+Sample maps and example source code (but not the exact tournament maps or
+
+source code of the reference player).
+
+</li>
+<li>
+
+The compiled bytecode of the reference player (in package <code>team00</code>)
+
+which you must beat in the preliminary tournament to qualify for the
+
+finals and to receive credit for 6.370.
+
+</li>
+</ul>
+
+<a name="works">
+<h3>
+
+How It Works
+
+</h3>
+</a>
+<table>
+<tr><td>
+<img loading="lazy" src="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/images/droid1.gif"/>
+</td></tr>
+<tr><td>
+<p>
+
+In this contest, you will write the software that controls a droid hardware
+
+in the closed universe; see <a href="#writing">Writing Your Solution</a>
+
+for more details about writing this software. All the Java classes that you
+
+write will collectively be called <b>droid software</b>; specific classes
+
+which implement the <code>main</code> static method will be called
+
+<b>players</b>. In particular, the class called <code>Player</code> in your
+
+team package will be loaded by every droid when it first boots up; this
+
+class is known as the <b>primordial player</b>.
+
+</p>
+<p>
+<b>Droid hardware</b> is a collection of
+
+<a href="#abilities">abilities</a>, which are constraints on its interactions
+
+with the closed universe, and <a href="#properties">properties</a>, which
+
+are substates of the droid.
+
+</p>
+<p>
+
+Your code is compiled into Java bytecode and runs on a Java virtual machine
+
+written in Java, called a <b>Droid Virtual Machine</b>, or DVM. There is
+
+a separate DVM for every droid hardware in the engine, each with its
+
+own stack, program counter, static variables, garbage collection, and
+
+heap limit. There are a few exceptions:
+
+</p>
+<ul>
+<li>
+
+if you are replicating a new droid,
+
+it will not have an associated DVM to run code until it finishes
+
+assembling.
+
+</li>
+<li>
+
+If your droid software throws an uncaught exception or error,
+
+the game engine will
+
+remove the DVM from its collection and the associated droid hardware will
+
+be unpowered.
+
+</li>
+</ul>
+<p>
+
+Each droid hardware exports a
+
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/DroidHandle.html" rel="noopener noreferrer" target="_blank">DroidHandle</a>
+
+to its controlling DVM;
+
+this handle has methods for using abilities, gaining information about
+
+properties, and gaining information about the closed universe.
+
+<b>This handle is the only way your software can interact with other objects,
+
+droids, and the closed universe.</b>
+</p>
+</td></tr>
+<tr><td> <br/> <br/> </td></tr>
+<tr><td>
+<img loading="lazy" src="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/images/engine1.gif"/>
+</td></tr>
+<tr><td>
+<p>
+
+The game engine is what manages all the DVMs, droid hardwares, the map,
+
+the clock, and their interactions. In one cycle, the engine takes the
+
+following actions in order:
+
+</p>
+<ol>
+<li>
+
+Each DVM in the game engine receives an allotted number of bytecode
+
+instructions per cycle, called its <b>timeslice</b>. Each DVM currently
+
+gets 1000 instructions per cycle; the game engine runs these timeslices
+
+in sequences for every DVM in its collection. Some
+
+<a href="#abilities">abilities</a> are
+
+active, meaning they change game state and end
+
+the calling DVM's timeslice; use of active abilities queues up
+
+actions.
+
+</li>
+<li>
+
+After all DVMs have received their timeslice, the engine processes
+
+all queued actions <i>in order</i> to prevent inconsistencies in game state.
+
+Repair actions are always queued before other actions.
+
+ See <a href="#abilities">Droid Abilities</a>
+
+for details.
+
+</li>
+<li>
+
+Next, the action queue is cleared, and the engine calls a clocktick method
+
+for every clocked object in its collection. All droid hardwares are clocked
+
+objects, because certain properties are updated by the cycle (assembly status,
+
+map position, etc.). In addition, maps can be clocked (to end the game after
+
+a certain number of cycles for example) as well as artifacts (to take
+
+some special action at a specific time).
+
+</li>
+<li>
+
+Finally, the engine increments its time (in cycles), and begins the loop
+
+again.
+
+</li>
+</ol>
+</td></tr>
+</table>
+
+<a name="physics">
+<h3>
+
+Game Physics
+
+</h3>
+</a>
+<p>
+
+As mentioned above, time is measured in <b>cycles</b>, which is the
+
+longest continuous sequence of instructions executed by any one DVM.
+
+</p>
+<p>
+
+Distance is measured in <b>spans</b>, which are continuous. Speed
+
+is measured in spans per cycle.
+
+</p>
+<p>
+
+There is one resources in this game, metal <b>ore</b> out of which
+
+all droids are constructed. Ore is measured in a unit called <b>stone</b> and
+
+is available in fixed quantities at certain locations on a map.
+
+</p>
+<p>
+
+A droid's stored ore decreases when it replicates and increases when it
+
+gathers ore. Ore coalsces; that is, if a droid is already carrying ore, any
+
+additional ore it stores will "transfer" hit points over to the carried ore,
+
+rather than being stored itself.
+
+</p>
+<p>
+
+All objects, physical and nonphysical, are identified by
+
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/Moniker.html" rel="noopener noreferrer" target="_blank"><b>monikers</b></a>,
+
+which are permanently
+
+attached to this object upon its creation.
+
+All droids have unique monikers, but entities like abilities and
+
+terrains share a generic moniker. A moniker is analogous to
+
+a name or hash key.
+
+</p>
+<p>
+
+Physical objects, such as a droid or a piece of ore, 
+
+have a <b>position</b> on a map and <b>hit points</b> measured in stone.
+
+However, physical
+
+entities do not have a size; as such, they can occupy the same location or
+
+even pass through each other. Physical entities whose hit points reach zero
+
+are remove from the map and game engine.
+
+Abilities and terrains are examples of nonphysical entities.
+
+</p>
+<p>
+
+Unlike other physical objects, droids have <b>abilities</b>
+
+(including the ability
+
+to store other objects, travel around the map, and replicate)
+
+and are controlled by a DVM which can run bytecode.
+
+Replicants, or droids that have not fully self-assembled, are still physical
+
+objects but are uncontrolled and unpowered until they mature and their DVM
+
+boots up their army's primordial player.
+
+</p>
+
+<a name="types">
+<h3>
+
+Droid Types
+
+</h3>
+</a>
+<p>
+
+You will control four types of droids in the competition, which have all
+
+the same abilities and properties, but with different parameters
+
+(e.g. different ranges, different hit points).
+
+</p>
+<table>
+<tr>
+<td rowspan="2"><img loading="lazy" src="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/images/scion.gif"/></td>
+<th>Scion</th>
+</tr>
+<tr>
+<td>Land reconaissance and exploration.</td>
+</tr>
+<tr>
+<td rowspan="2"><img loading="lazy" src="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/images/hemlock.gif"/></td>
+<th>Hemlock</th>
+</tr>
+<tr>
+<td>Communications relay and perimeter guard.</td>
+</tr>
+<tr>
+<td rowspan="2"><img loading="lazy" src="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/images/seadragon.gif"/></td>
+<th>Sea Dragon</th>
+</tr>
+<tr>
+<td>Naval senty unit.</td>
+</tr>
+<tr>
+<td rowspan="2"><img loading="lazy" src="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/images/beetle.gif"/></td>
+<th>Beetle</th>
+</tr>
+<tr>
+<td>Aerial transport and scout.</td>
+</tr>
+</table>
+
+
+<a name="abilities">
+<h3>
+
+Droid Abilities
+
+</h3>
+</a>
+<p>
+
+All droids have the same basic abilities, which are described below.
+
+</p>
+<p>
+
+Active abilities cause a change in the game state and cost 1 cycle of time
+
+per use (that is, they are instantaneous and also end your DVM's timeslice).
+
+They cause actions to be queued up while DVMs are running, to be processed
+
+after all DVMs have run. Repair actions are queued up first; all other actions
+
+are queued up in the order they were created.
+
+</p>
+<p>
+
+Passive abilities do not change game state, and may be called multiple times
+
+in one cycle; however, they are idempotent in that calling them more than
+
+once per cycle gives you no new information.
+
+</p>
+<p>
+
+All uses of abilities are
+
+atomic function calls in the DVMs, meaning that they will always return
+
+execution to the DVM before its timeslice ends.
+
+Some abilities manage state for a droid or have ranges/parameters which
+
+are the described in the <a href="#table">property table</a>.
+
+</p>
+<p>
+
+The specific syntax for these abilities is discussed in the 
+
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html" rel="noopener noreferrer" target="_blank">PlayerConstants javadoc</a>. All the abilities below are linked directly to their corresponding
+
+moniker constant in this javadoc; moniker constants are passed into
+
+the <a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/DroidHandle.html#useAbility" rel="noopener noreferrer" target="_blank">DroidHandle.useAbility</a> method which is described in the <a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/writing.shtml" rel="noopener noreferrer" target="_blank">Writing Your Solution</a> section.
+
+</p>
+<p>
+
+Most of these abilities operate on monikers, which you must first retrieve
+
+using the Sensor ability. <b>Using these abilities when their conditions are
+
+not met will have no effect on the game state.</b>
+</p>
+<h6>Passive Abilities</h6>
+<ul>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_HIT_POINTS" rel="noopener noreferrer" target="_blank">GetHitPoints</a></b><br/>
+
+A droid can retrieve the hit points of any object within sensor range,
+
+including its own.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_ASSEMBLY" rel="noopener noreferrer" target="_blank">GetAssembly</a></b><br/>
+
+A droid can retrieve the assembly status of any object within sensor range,
+
+including its own. However, a droid that can run code to retrieve assembly
+
+will already be 100% assembled.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_POSITION" rel="noopener noreferrer" target="_blank">GetPosition</a></b><br/>
+
+A droid can retrieve the position of any object within sensor range,
+
+including its own, as a <code>MapPoint</code>.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_VELOCITY" rel="noopener noreferrer" target="_blank">GetVelocity</a></b><br/>
+
+A droid can retrieve the velocity of any object within sensor range,
+
+including its own, as a <code>Double</code>.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_TERRAIN" rel="noopener noreferrer" target="_blank">GetTerrain</a></b><br/>
+
+A droid can retrieve the terrain moniker of any position within its
+
+sensor range.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_ORE_AMOUNT" rel="noopener noreferrer" target="_blank">GetOreAmount</a></b><br/>
+
+A droid can retrieve the amount of ore carried by any droid within its
+
+sensor range, including itself.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_STORAGE" rel="noopener noreferrer" target="_blank">GetStorage</a></b><br/>
+
+A droid can retrieve the items stored by any object within sensor range,
+
+including its own stored items, as an array of <code>Moniker</code>s.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_OWNER" rel="noopener noreferrer" target="_blank">GetOwner</a></b><br/>
+
+A droid can retrieve the moniker of its owner if it is being carried.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_STORAGE_AVAILABLE" rel="noopener noreferrer" target="_blank">GetStorageAvailable</a></b><br/>
+
+A droid can retrieve the amount of storage available in any droid
+
+within sensor range, including itself, as an <code>Integer</code>. This
+
+amount of available storage is in stone and uses the hit points of all
+
+physical objects, and in the case of droids, all their stored items
+
+resolved recursively.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#GET_GOAL_STATUS" rel="noopener noreferrer" target="_blank">GetGoalStatus</a></b><br/>
+
+A droid can retrieve the number of artifacts left unclaimed on the map
+
+as an array of one Integer.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#RADIO_RECEIVE" rel="noopener noreferrer" target="_blank">RadioReceive</a></b><br/>
+
+Droids can receive messages sent using the Radio Transmit ability. Droids
+
+have a maximum buffer size of messages which are stored in a FIFO queue;
+
+when the maximum size has been reached, the oldest message is deleted and
+
+the newest one added. When this ability is used, all buffered messages are
+
+returned the buffer is cleared.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#SENSOR" rel="noopener noreferrer" target="_blank">Sensor</a></b><br/>
+
+Droids can retrieve the monikers of other free (unstored)
+
+physical objects that are
+
+nearby (within the range of the sensor).
+
+The droid itself does not show up in its sensor readings, nor do its
+
+stored items, nor do any objects carried by other droids. To get
+
+stored items within range, use the GetStorage ability on the owners.
+
+</li>
+</ul>
+<h6>
+
+Active Abilities
+
+</h6>
+<ul>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#RADIO_TRANSMIT" rel="noopener noreferrer" target="_blank">RadioTransmit</a></b><br/>
+
+Droids can send messages to each other in the form of a single Byte, Short,
+
+Integer, Long, Float, Double, Boolean, String, Moniker, or MapPoint. You may
+
+not send arrays of these objects or any other types, as was erroenously
+
+stated in previous revisions. The sender does not receive its
+
+own message back. All droids within the range of the transmitter receive
+
+the message; that is, the single transmitted object is queued in each
+
+droid's receive buffer, waiting to be retrieved with the Radio Receive
+
+ability.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#REBOOT" rel="noopener noreferrer" target="_blank">Reboot</a></b><br/>
+
+A droid can reboot itself to load a new class in the team package.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#STORE" rel="noopener noreferrer" target="_blank">Store</a></b><br/>
+<ul>
+<li>
+
+Droids have the ability to carry other physical objects and
+
+have a maximum capacity measured in stone; the storing weight of all
+
+physical objects is their current hit points. The one exception is that
+
+mature hemlocks cannot be carried.
+
+</li>
+<li>
+
+Droids must approach within
+
+a certain distance to store an object (specified in
+
+<code>colony.common.PlayerConstants.STORE_DISTANCE</code>.
+
+Currently this is 1.0 spans. A droid that stores an object is known as
+
+that object's <b>owner</b>.
+
+</li>
+<li>
+
+A stored droid cannot itself pick up new
+
+items or travel independently; its position is the same as its carrier.
+
+Droids cannot store themselves.
+
+</li>
+<li>
+
+Storage capacity is measured cumulatively; a droid must have enough
+
+storage capacity for any droids it wishes to carry as well as those droids'
+
+storage items.
+
+</li>
+<li>
+
+Ore that is stored will
+
+automatically coalesce with any ore that is already present; a droid will
+
+almost never need to retrieve ore monikers once the ore has been stored,
+
+but rather, it can use the GetOreAmount ability. If a droid only has
+
+room for part of a piece of ore, as much stone as will fit will coalesce into
+
+the droid's possession, and the remaining stone will be left on the map.
+
+</li>
+<li>
+
+If two droids simultaneously (in the same cycle) try to store an object,
+
+it will go to the oldest droid (the one who was created first).
+
+</li>
+</ul>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#DISCARD" rel="noopener noreferrer" target="_blank">Discard</a></b><br/>
+
+A droid  has the ability to discard objects that it is
+
+carrying. The discarded objects will be located at the droid's position at
+
+the time of discarding.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#ATTACK" rel="noopener noreferrer" target="_blank">Attack</a></b><br/>
+
+A droid can inflict damage on another droid within a certain range. There
+
+is no splash damage; only the droid which is targeted by an attack ability
+
+receives damage. Each droid type can only attack other droids on certain
+
+terrains; these are listed in <a href="#properties">Droid Properties</a>.
+
+Stored droids can be attacked as a unit on their carrier's terrain, but
+
+can only attack on their original allowed terrains. Replicants can be
+
+attacked whether they are carried or not, but obviously cannot attack back.
+
+If a replicant receives damage faster than it can assemble, it can be
+
+destroyed.
+
+When a droid is destroyed, anything it carries will be
+
+discarded into its owner if any; otherwise stored items will be discarded
+
+onto the map at the location of the droid when it was destroyed.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#REPAIR" rel="noopener noreferrer" target="_blank">Repair</a></b><br/>
+
+A droid can use any stored ore to repair damage to itself up to its maximum
+
+hit points. This repair uses an amount of ore equal to the minimum of the
+
+damage amount and available ore amount; repairs occur in 1 cycle.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#REPLICATE" rel="noopener noreferrer" target="_blank">Replicate</a></b><br/>
+
+A droid can replicate another droid of the same type if it is carrying
+
+enough ore. Replicants will appear on the map 1 span
+
+distant from the parent's location at the time of replication. They 
+
+are initially unpowered and have 0 hit points; they require
+
+a certain assembly time before they gain a DVM and can run code. During
+
+assembly, their hit points increase linearly to their maximum value;
+
+a replicant can be attacked at any time while it is assembling and can
+
+be destroyed before it finishes assembling.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#TRAVEL" rel="noopener noreferrer" target="_blank">Travel</a></b><br/>
+
+A droid can set its destination at a certain <code>MapPoint</code> and
+
+proceed their in a straight line at maximum velocity. However, certain droid
+
+types can only travel at certain speeds on certain terrains; see 
+
+<a href="#properties">Droid Properties</a> for details. Once a
+
+a destination is set, the droid can perform other actions while moving,
+
+including attacking, storing, discarding, repairing, and replicating.
+
+A droid can change destinations at any time, even whilst moving.
+
+</li>
+<li>
+<b><a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/colony/common/PlayerConstants.html#YIELD" rel="noopener noreferrer" target="_blank">Yield</a></b><br/>
+
+Ends a DVM's timeslice.
+
+</li>
+</li></ul>
+
+<a name="properties">
+<h3>
+
+Droid Properties
+
+</h3>
+</a>
+<p>
+
+Note that there is no property of energy and no special abilities (talents).
+
+</p>
+<a name="table">
+<table>
+<tr>
+<th>Type</th>
+<th>Hit Points<br/>(stone)</th>
+<th>Storage<br/>(stone)</th>
+<th>Assembly Time<br/>(cycles)</th>
+<th>Maximum Velocity<br/>(spans/cycle)</th>
+<th>Radio Range<br/>(spans)</th>
+<th>Radio Buffer Size(messages)</th>
+</tr>
+<tr>
+<td>Scion</td>
+<td>35</td>
+<td>50</td>
+<td>100</td>
+<td>0.3 land</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Hemlock</td>
+<td>100</td>
+<td>200</td>
+<td>500</td>
+<td>0.0 land</td>
+<td>50</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Sea Dragon</td>
+<td>65</td>
+<td>65</td>
+<td>250</td>
+<td>0.5 water, 0.1 land</td>
+<td>15</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Beetle</td>
+<td>40</td>
+<td>40</td>
+<td>200</td>
+<td>1.0 land, water, mountain</td>
+<td>25</td>
+<td>10</td>
+</tr>
+<tr>
+<th>Type</th>
+<th>Sensor Range<br/>(spans)</th>
+<th>Attack Range<br/>(spans)</th>
+<th>Attack Damage<br/>(stone/attack)</th>
+<th>Can travel on</th>
+<th colspan="2">Can attack units on</th>
+</tr>
+<tr>
+<td>Scion</td>
+<td>10</td>
+<td>5</td>
+<td>5</td>
+<td>Land</td>
+<td colspan="2">Land, Air</td>
+</tr>
+<tr>
+<td>Hemlock</td>
+<td>50</td>
+<td>10</td>
+<td>15</td>
+<td>Land</td>
+<td colspan="2">cannot travel</td>
+</tr>
+<tr>
+<td>Sea Dragon</td>
+<td>15</td>
+<td>3</td>
+<td>12</td>
+<td>Water, Land</td>
+<td colspan="2">Water, Land</td>
+</tr>
+<tr>
+<td>Beetle</td>
+<td>20</td>
+<td>5</td>
+<td>7</td>
+<td>Air</td>
+<td colspan="2">Air, Land</td>
+</tr>
+</table>
+</a>
+<ul>
+<li>
+
+Droids can <i>exist</i> on any terrain; terrain only affects a droid's
+
+ability to travel and to be attacked.
+
+</li>
+<li>
+<b>Hit points</b> are measured in stone and equal the amount of ore necessary
+
+to initially replicate the droid and also how much damage the droid can
+
+sustain before being destroyed.
+
+</li>
+<li>
+<b>Storage</b> is the amount that a droid can carry in stone, whether its
+
+cargo is ore or another droid.
+
+</li>
+<li>
+<b>Assembly time</b> is the number of cycles between the time a droid is
+
+first replicated to the time it is active and can run code.
+
+</li>
+<li>
+<b>Maximum velocity</b> is the maximum rate of change in the position
+
+of a droid, measured in spans per cycle.
+
+</li>
+</ul>
+
+<a name="maps">
+<h3>
+
+Tournaments &amp; Maps
+
+</h3>
+</a>
+<p>
+<b>Note that this section now describes this year's maps and goals.</b>
+</p>
+<p>
+<b>Maps</b> are two-dimensional arrays of grid points that are either
+
+land, water, or mountain. Mountains are impassable to both land and water
+
+units. Flying units are in the air terrain, which encompasses
+
+all three of these floor terrains. There will be two tournament maps, one
+
+for the preliminary tournament and one for the final tournament. The
+
+parameters that will remain fixed across each tournament (but may differ
+
+between the preliminaries and the finals) are:
+
+</p>
+<ul>
+<li>Map size (a rectangle anywhere from 200x200 to 500x500 spans in size,
+
+not necessarily be a square)</li>
+<li>Map terrains and layout (land, water, and mountain)</li>
+<li>Number and type of starting droids (always 4, one of each type)</li>
+<li>Amount and distribution of ore (500-1,000 stone total in 10-50 quantities)</li>
+<li>Goal (building a mature hemlock closest to the destination point)</li>
+<li>Time limit (5,000 cycles)</li>
+</ul>
+<p>
+
+Parameters which will vary randomly from match to match within the same
+
+tournament are:
+
+
+
+<ul>
+<li>Starting location (randomly chosen from several tactically equal positions), always near water, with all four initial droids within sensor range of each
+
+other (within a radius of 10 spans, the smallest sensor range (scion)).
+
+</li>
+<li>The destination point will be equidistant from each team's starting
+
+hemlock, between 400 and 500 spans away.</li>
+</ul>
+<p>
+
+Ore will be distributed in small quantities (no mines) around the map;
+
+it may be located anywhere on the map on any terrain. Ore
+
+is indestructible.
+
+</p>
+<p>
+
+Maps have a <b>goal</b> which is installed into every droid's
+
+handle. This year, the goal is to build a hemlock as close to the
+
+destination point as possible; the map will end whenever a Hemlock has
+
+been built within <code>PlayerConstants.STORE_DISTANCE</code> of the
+
+destination point (1.0 spans) or whenever the time (5000 cycles) runs out,
+
+whichever occurs first. The destination point is stored as a parameter
+
+in the goal and can be retrieved with the method
+
+<code>Goal.getParameter()</code>.
+
+ Note that one team will have a slight advantage
+
+of having a starting hemlock closer to the destination point due to
+
+the floating-point precision of map coordinates; this advantage will be
+
+no more than 1.0 spans.
+
+The winner of a match will be the team that has a <i>mature</i>
+
+hemlock closest to the destination point at the end of the match.
+
+Note that we make no guarantees about the terrain of the destination point,
+
+nor the configuration of mountains, water, and land around the destination
+
+point.
+
+</p>
+<p>
+
+In both the preliminary and final tournaments, teams will be ranked by
+
+the following ordering:
+
+</p>
+<ul>
+<li>Number of matches won (having the closest hemlock)</li>
+<li>Distance of closest hemlock to destination point</li>
+</ul>
+<p>
+
+The preliminary tournament results will rank teams for the final tournament,
+
+but otherwise you start the final tournament with a clean slate.
+
+</p>
+<p>
+
+A map has a certain number of positions called <b>sides</b>
+
+which can be filled by opposing teams. In all of our tournament matches,
+
+there will be two sides who will compete to proceed to the next match.
+
+Other than the information given in these specs, you will not be given any
+
+other information about the tournament maps, and you are strongly discouraged
+
+from optimising your solutions for any particular map.
+
+</p>
+
+<a name="writing">
+<h3>
+
+Writing Your Solution
+
+</h3>
+</a>
+<p>
+
+All your source files must use the same root package name.
+
+Specifically, all your source files must begin with the line:
+
+</p>
+<blockquote><code>
+
+package team<i>&lt;xx&gt;</i>;
+
+</code></blockquote>
+<p>
+
+where <i>&lt;xx&gt;</i> is the two-digit team ID number you received upon
+
+registration and which is available on the
+
+<a href="http://colony.mit.edu/6.370/team-list.php" rel="noopener noreferrer" target="_blank">teams list page</a>.
+
+You may use additional subpackages of your root team package if you wish.
+
+</p>
+<p>
+
+One of your source files must be named <code>Player.java</code> and define the
+
+public class <code>Player</code>. This class, and any other player class into
+
+which you would like to reboot, must have a method with the following
+
+signature:
+
+</p>
+<blockquote><code>
+
+public static void main(DroidHandle handle)
+
+</code></blockquote>
+<p>
+
+This is the entry point into your code; you should not let execution
+
+return from this method.
+
+</p>
+<p>
+
+Define any other modules or subpackages that you need.
+
+Make sure your code complies with the following requirements:
+
+</p>
+<ol>
+<li>
+
+Your team submission should use the root package team<i>xx</i>.
+
+</li>
+<li>
+
+The team package should include a class named <code>Player</code>. This
+
+class, and any other player class into which you would like to reboot,
+
+must have the following method signature:
+
+ <code>public static void main(DroidHandle handle)</code>.
+
+</li>
+<li>
+
+The team-written source code should not make use of the Thread class,
+
+the Runnable interface, or in any way spawn more threads of execution.
+
+</li>
+<li>
+
+The team-written source code should only make use of the
+
+<code>java.lang</code>, <code>java.util</code>, and <code>java.io</code>
+
+implementations that we document in the <a href="#javadocs">contest Javadocs</a>.
+
+</li>
+
+<li>
+
+The team-written source code should not interface with non-Java source code,
+
+compiled native libraries, compiled Java bytecode, or any Java
+
+source code not written by the team explicitly for this particular contest.
+
+Specifically, use of Java's Reflection classes, class loading,
+
+file system operations, and network operations is not allowed.
+
+</li>
+</ol>
+
+<a name="examples">
+<h3>
+
+Example Code
+
+</h3>
+</a>
+<p>
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/examples.shtml" rel="noopener noreferrer" target="_blank">
+
+For your edification, example code is dissected online.
+
+</a>
+</p>
+
+<a name="testing">
+<h3>
+
+Testing Your Solution
+
+</h3>
+</a>
+<p>
+
+Note that when you test your solution with our software, you are helping
+
+us test the final game engine as well. Please report any bugs or send
+
+feedback to <a>6.370-devs@mit.edu</a>.
+
+</p>
+<p>
+
+First download and extract the jar file
+
+<a href="#download"><code>6370.jar</code></a>.
+
+</p>
+<p>It will produce the following directory structure</p>
+<ul>
+<li><b>6.370/</b><br/>
+<ul>
+<li><b>classes/</b> - compiled bytecode of the contest software.</li>
+<li><b>docs/</b> - Javadoc HTML documentation for the common classes.</li>
+<li><b>conf/</b> - configuration files for the game engine</li>
+<li><b>images/</b> - icons and sprites used in contest software</li>
+<li><b>maps/</b> - map images</li>
+<li><b>logs/</b> - server and engine log files
+
+  <li><b>sources/</b> - example code
+
+  <li>specs.shtml - this document</li>
+</li></li></ul>
+</li>
+</ul>
+<p>
+
+Then you can compile your solution using the provided
+
+ <code>colony.common</code>
+
+package by including the <code>classes</code> subdirectory in your classpath.
+
+</p>
+<p>
+
+In order to test your solution, you will need to configure and start the
+
+simulator by editing the plaintext file <code>conf/sim.conf</code>.
+
+It contains one team per line, with seven
+
+to nine comma-delimited tokens, depending on whether a team has one, two, or
+
+three members. Note that the line below has been broken to fit on the page,
+
+but in the conf file it is one line.
+
+For the engine to locate your class, be sure to
+
+include the appropriate package name for one of the teams.
+
+Currently the built-in simulator map handles exactly two teams; you must
+
+enter at least two lines in the following format (they may be the same).
+
+</p>
+<blockquote><code>
+<i>&lt;team_id&gt;</i>,<i>&lt;team_name&gt;</i>,<i>&lt;package_name&gt;</i>,<i>&lt;division&gt;</i>,<i>&lt;major_colour&gt;</i>,<i>&lt;minor_colour&gt;</i>,<br/><i>&lt;first_member_login&gt;</i>,<i>&lt;second_member_login&gt;</i>,<i>&lt;third_member_login&gt;</i>
+</code></blockquote>
+<p>
+
+To run the simulator, add the Sun 1.3.0 JDK by typing:
+
+</p>
+<blockquote><code>
+
+add -f java
+
+</code></blockquote>
+<p>
+
+Then go to the <code>6.370</code> root directory and type:
+
+</p>
+<blockquote><code>
+
+java -classpath .:classes:<i>&lt;path_to_your_classes&gt;</i> colony.simulator.SimClient
+
+</code></blockquote>
+<p>
+
+If you are using Windows, substitute ';' for ':' above. If you are using
+
+Cygwin, enclosing the entire classpath argument in double quotes. Note that
+
+if you forget to include the current directory in the classpath (the leading
+
+period), the JVM will not be able to find the sprites, maps, or conf files,
+
+and you will be in a world of hurt. We are aware that the current
+
+simulator is quite slow on some Athena machines; we recommend running it
+
+on one of the newer Linux boxes.
+
+</p>
+<p>
+
+You can configure the map by reading and modifying the file
+
+<code>maps/paleriver.map</code>. It is a plaintext file with one
+
+directive per line; each directive has one or more parameters.
+
+</p>
+<p>
+
+You may use your mouse to drag the map around in the scroll pane, or you may
+
+use the minimap in the lower-right corner. Units show up as green dots on
+
+the minimap and static sprites on the main map.
+
+</p>
+
+<a name="submitting">
+<h3>
+
+Submitting Your Solution
+
+</h3>
+</a>
+<p>
+
+Your submission consists of one jar file which contains all your team's
+
+source code and documentation. The directory structure should look like:
+
+</p>
+<ul>
+<li>
+<b>&lt;jar root directory&gt;/</b><br/>
+<ul>
+<li>
+<code>README</code> - plaintext file describing any compilation issues, the
+
+location of any documentation or tests, and whether or not you would like
+
+to be used for academic judging.
+
+</li>
+<li>
+<code>Player.java</code> - your primordial player.
+
+</li>
+<li>
+<code><i>&lt;other source files&gt;</i></code>
+</li>
+</ul>
+</li></ul>
+<p>
+
+Do not include any enclosing directories or
+
+directory trees, as Java compilers will generate these automatically for
+
+object bytecode.
+
+</p>
+<p>
+
+Note that documentation is not necessary for the preliminary submission,
+
+and is only required for the final submission if you would like your
+
+entry to be judged for academic merit and the
+
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/prizes.shtml" rel="noopener noreferrer" target="_blank">Best of Contest special prizes</a> (note this
+
+in your README file).
+
+</p>
+<p>
+
+To pack your solution into a jar file for submission, type:
+
+</p>
+<blockquote><code>
+
+jar cvf team<i>&lt;xx&gt;</i>.jar -C <i>&lt;path to files&gt;</i> .
+
+</code></blockquote>
+<p>
+
+Note that the trailing '.' means the current directory, not the end of a
+
+sentence :)
+
+</p>
+<p>
+
+Note the two submission deadlines listed in boldface on the
+
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/calendar.shtml" rel="noopener noreferrer" target="_blank">Calendar</a>.
+
+</p>
+<p>
+
+The first member of your team (as specified when you register your team)
+
+should create a subdirectory in his or her home directory named
+
+<code>6.370</code> and give the Athena group <code>6.370</code> read permissions
+
+in AFS like so:
+
+</p>
+<blockquote><code>
+
+athena% cd<br/>
+
+athena% mkdir 6.370<br/>
+
+athena% fs sa 6.370 system:6.370 r
+
+</code></blockquote>
+<p>
+
+Place your jar file in this directory before the submission deadlines
+
+for retrieval by the contest organisers. You will receive an e-mail within
+
+an hour after submission telling you either that your solution has been
+
+validated and successfully compiled or that there are some problems you
+
+need to fix. 
+
+</p>
+
+<a name="troubleshooting">
+<h3>
+
+Troubleshooting
+
+</h3>
+</a>
+<p>
+
+If you are experiencing trouble with the software, please make sure you have
+
+downloaded the most recent version first <a href="#downloads">here</a>.
+
+</p>
+<p>
+<b>Problem: Receiving the following stack trace:</b><br/>
+<blockquote><code><pre>
+
+Uncaught error fetching image:
+
+java.lang.NullPointerException
+
+    at sun.awt.image.URLImageSource.getConnection(URLImageSource.java:102)
+
+    at sun.awt.image.URLImageSource.getDecoder(URLImageSource.java:111)
+
+    at sun.awt.image.InputStreamImageSource.doFetch(InputStreamImageSource.java:254)
+
+    at sun.awt.image.ImageFetcher.fetchloop(ImageFetcher.java:217)
+
+    at sun.awt.image.ImageFetcher.run(ImageFetcher.java:185)
+
+</pre></code></blockquote>
+</p>
+<p>
+<b>Solution:</b> Be sure to include the current directory, denoted by a period (.)
+
+in your classpath, as in:<br/>
+<blockquote><code>
+
+-classpath .:classes
+
+</code></blockquote>
+</p>
+<p>
+<b>Problem: Can't find class colony.simulator.SimClient</b>
+</p>
+<p>
+<b>Solution:</b> Be sure you are using the Sun JDK 1.3.0 (or later) 
+
+JVM by typing<br/>
+<blockquote><code>
+
+add -f java
+
+</code></blockquote>
+</p>
+<p>
+<b>Problem: Can't use inherited interfaces in casts.</b>
+</p>
+<p>
+<b>Solution:</b> This is a known issue but we are unable to fix it at
+
+this time. Please modify your solution so that it doesn't have to use
+
+inherited interfaces in casts. Sorry for the inconvenience.
+
+</p>
+
+<a name="helplines">
+<h3>
+
+Helplines
+
+</h3>
+</a>
+<p>
+
+First make sure your questions are not answered in these specifications
+
+(keeping in mind that they may change over time, as recorded in the
+
+<a href="#changes">Change Log</a>). If you are experiencing problems
+
+with our software, make sure you have downloaded the latest
+
+<a href="#downloads">jar file</a>, then check the
+
+ <a href="#troubleshooting">Troubleshooting</a> section for some common
+
+remedies.
+
+</p>
+<p>
+
+If you have a technical question about the specs of software,
+
+you can e-mail the 6.370 developers at
+
+<a>6.370-devs@mit.edu</a>.
+
+If you have an administrative question about the contest, you can e-mail the
+
+6.370 organisers at <a>6.370@mit.edu</a>.
+
+</p>
+<p>
+
+Organisers and developers may sometimes haunt the <code>6370</code>
+
+Zephyr instance. You can write to them by typing:
+
+</p>
+<blockquote><code>
+
+zwrite -i 6370
+
+</code></blockquote>
+<p>
+
+There is also an Athena mailing list
+
+(<a>6370-discuss@mit.edu</a>)
+
+for both teams and organisers to
+
+discuss technical issues and answer questions about the contest.
+
+We hope that competitors will help participate in the technical support
+
+effort.
+
+</p>
+<p>
+
+Please keep in mind that 6.370 is currently completely student run,
+
+so we might not have all the resources to answer your questions.
+
+Also, the contest organizers assume you have a basic knowledge of Java and/or
+
+have reference materials to consult.
+
+</p>
+<p>
+
+If you have a question about the Java programming language, you might want to
+
+try Sun's Java forums and tutorials at:
+
+<a href="http://java.sun.com" rel="noopener noreferrer" target="_blank">http://java.sun.com</a>
+</p>
+
+<a name="download">
+<h3>
+
+Appendix A: Downloads
+
+</h3>
+</a>
+<table>
+<tr><td>
+<p><b>Revision 2.6, 20 January 2003</b></p>
+<ul>
+<li>Destroying hemlocks on a Statuary Map no longer causes NullPointerExceptions.</li>
+<li>Hemlocks damaged while assembling reflect this damage when they are mature.
+
+</li>
+<li>Droid starting positions fixed to be within a 10-span radius circle.</li>
+<li>Static variable behaviour fixed in jjvm so that jikes-compiled bytecode works.</li>
+<li>String.substring indexes can now be equal to the string length.</li>
+</ul>
+<p>
+<b>NOTE:</b>
+
+Downloading with Netscape (4.7x and lower) in Windows mangles the jar file.
+
+Mozilla 
+
+If you are using Windows, use another browser or file transfer method to
+
+get this file.
+
+</p>
+<p>
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/6370.jar" rel="noopener noreferrer" target="_blank">6370.jar</a>, 1.0 MB
+
+</p>
+<p>
+
+To extract this file, type:
+
+</p>
+<blockquote><code>
+
+jar xvf 6370.jar
+
+</code></blockquote>
+</td></tr>
+</table>
+
+<a name="javadoc">
+<h3>
+
+Appendix B: Javadoc HTML Class Documentation and Examples
+
+</h3>
+</a>
+<p>
+<a href="https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/javadocs/index.html" rel="noopener noreferrer" target="_blank">Javadoc-generated HTML documentation</a>
+</p>
+<p>
+</p>
+
+<a name="dev">
+<h3>
+
+Appendix C: Development Environment
+
+</h3>
+</a>
+<p>
+
+The programming contest will be conducted entirely in the Java language.
+
+You are free to use any development platform, but your solutions must
+
+compile and run in a Sun-certified Java 2 Platform, Standard Edition 1.3.
+
+We recommend using Sun's free JDKs for Solaris, Linux, and Win32 available at:
+
+<a href="http://java.sun.com/j2se/1.3/" rel="noopener noreferrer" target="_blank">http://java.sun.com/j2se/1.3/</a>
+
+or <a href="http://www.ibm.com/java/jdk" rel="noopener noreferrer" target="_blank">IBM's Developer Kit for Linux, Java 2
+
+Technology Edition, Version 1.3</a>.
+
+</p>
+<p>
+
+Specifically, we will be using IBM's high-performance Java compiler called
+
+jikes (v1.15) with Sun's 1.3.0 runtime libraries. You can learn more at the
+
+<a href="http://www.ibm.com/developerworks/oss/jikes/" rel="noopener noreferrer" target="_blank">Jikes Homepage</a>.
+
+
+
+<p><b>We recommend working on Athena
+
+workstations, which already have all the necessary tools available.</b>
+
+
+
+However, we can provide limited support for development on private Linux
+
+and Win32 platforms using the tools described here.
+
+</p>
+<p>
+
+To use JDK 1.3.0 on Athena (and optionally the jikes compiler)
+
+add the following to your <code>.environment</code> file:
+
+</p>
+<blockquote><code>
+
+     add java<br/>
+
+     add jikes<br/>
+
+     setenv JIKESPATH /mit/java_v1.3.0/jre/lib/rt.jar<br/>
+</code></blockquote>
+<p>
+
+Then log out and log back in, or type <code>source ~/.environment</code>.
+
+</p>
+<p>
+
+If you prefer to work in a POSIX-compliant environment within Windows
+
+with GNU development tools (make, cvs, etc.) we recommend the free Cygwin
+
+environment from Redhat at <a href="http://sources.redhat.com/cygwin/" rel="noopener noreferrer" target="_blank">http://sources.redhat.com/cygwin/</a>.
+
+</p>
+
+<a name="config">
+<h3>
+
+Appendix D: Configuring the Game Engine and the Statuary Map
+
+</h3>
+</a>
+<p>
+
+Many parameters in the game engine and the Statuary map used in the simulator
+
+can be configured by reading and altering the plaintext conf files in
+
+the <code>conf</code> and <code>maps</code> directories, respectively.
+
+</p>
+<ul>
+<li><b>sim.conf</b> - teams used in the simulator</li>
+<li><b>scion.conf</b> - abilities and properties of Scions.</li>
+<li><b>hemlock.conf</b> - abilities and properties of Hemlocks.</li>
+<li><b>seadragon.conf</b> - abilities and properties of Sea Dragons.</li>
+<li><b>beetle.conf</b> - abilities and properties of Beetles.</li>
+<li><b>ore.conf</b> - abilities and properties of Ore.</li>
+</ul>
+
+<a name="changes">
+<h3>
+
+Change Log
+
+</h3>
+</a>
+<ul>
+<li>
+<b>1.0—6 January 2003</b>:<br/>
+
+Initial revision.
+
+</li>
+<li>
+<b>2.0—13 January 2003</b>:<br/>
+
+New goal and maps. Sea dragon no longer starts in water.
+
+</li>
+<li>
+<b>2.5—14 January 2003</b>:<br/>
+
+New reference player released. MapPoint and Moniker now implement Comparable
+
+for use in collections, the equals method, and the hashCode method.
+
+Ore naming bug fixed in statuary1.map. Clarification: matches are won by
+
+the closest <i>mature</i> hemlock to the goal point.
+
+</li>
+<li>
+<b>2.6—20 January 2003</b>:<br/>
+
+Droid starting positions fixed to be within circle with radius of 10 spans;
+
+map shape clarified to be rectangular. Seeding tournament format corrected
+
+to single-elimination, as described in the contest rules; ranking of teams
+
+in both tournaments in clarified. Droid properties
+
+clarified to include allowed travel terrains and allowed attack terrains.
+
+Inherited interfaces cannot be used in casts. No guarantees are made about
+
+terrain of destination point or the terrains around it.
+
+</li>
+</ul>
+</p></p></td></tr>
+<tr><td>
+
+</td></tr>
+</table>
+
+  </main>
+</body>
+</html>

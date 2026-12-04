@@ -1,0 +1,2606 @@
+// Season records, source links, and compatibility notes for the archive.
+window.BATTLECODE_SEASONS = [
+  {
+    "title": "Uneasy Alliances",
+    "short": "Protect the Rat King, collect cheese, and outscore your rivals.",
+    "summary": "Rat clans defended their kings and gathered cheese while facing a common threat from robot cats. They could cooperate against the cats or turn on each other.",
+    "winner": "subscribe to caterpillow",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2026 backup ZIP",
+          "url": "backups/battlecode-2026.zip",
+          "note": "144.8 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications · final release (archive copy)",
+          "url": "assets/specs/2026-1.html"
+        },
+        {
+          "label": "Battlecode specifications · final release (original)",
+          "url": "https://releases.battlecode.org/specs/battlecode26/1.2.6/specs.pdf"
+        },
+        {
+          "label": "Java API · 1.2.6",
+          "url": "https://releases.battlecode.org/javadoc/battlecode26/1.2.6/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Temurin Java 21 downloads",
+          "url": "https://adoptium.net/temurin/releases/?version=21"
+        },
+        {
+          "label": "Official starter scaffold",
+          "url": "https://github.com/battlecode/battlecode26-scaffold"
+        },
+        {
+          "label": "Engine 1.2.6 (Java JAR)",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode26-java/1.2.6/battlecode26-java-1.2.6.jar"
+        },
+        {
+          "label": "Windows replay client",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode26-client-win-tauri/1.0.7/battlecode26-client-win-tauri-1.0.7.zip"
+        },
+        {
+          "label": "Official engine source",
+          "url": "https://github.com/battlecode/battlecode26"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Watch a preserved tournament match",
+          "url": "https://releases.battlecode.org/client/battlecode26/1.0.7/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc26%2Freplays%2F0fff1c91-641f-4709-8f6b-8e8ff5fd1dfc.bc26"
+        },
+        {
+          "label": "Browser replay viewer",
+          "url": "https://releases.battlecode.org/client/battlecode26/1.0.7/index.html"
+        },
+        {
+          "label": "Download a tournament replay",
+          "url": "https://storage.googleapis.com/mitbattlecode-production-secure/episode/bc26/replays/0fff1c91-641f-4709-8f6b-8e8ff5fd1dfc.bc26"
+        },
+        {
+          "label": "Tournament replay index (JSON)",
+          "url": "https://api.battlecode.org/api/compete/bc26/match/tournament/?tournament_id=bc26final&format=json"
+        },
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=HVhT7MgSyUE"
+        },
+        {
+          "label": "Postmortem · “Generalized Stroke’s Theorem” (2nd Overall)",
+          "url": "https://battlecode.org/assets/files/postmortem-2026-generalized-strokes-theorem.pdf"
+        },
+        {
+          "label": "Postmortem · “food”",
+          "url": "https://www.alext.app/Battlecode_Postmortem_2026.pdf"
+        },
+        {
+          "label": "Postmortem · “3MiceWalkIntoABar”",
+          "url": "https://www.outercloud.dev/blogs/battlecode-2026/"
+        },
+        {
+          "label": "Postmortem · “Lorem Ipsum”",
+          "url": "https://battlecode.org/assets/files/postmortem-2026-lorem-ipsum.pdf"
+        },
+        {
+          "label": "Postmortem · “Sloppy Joe Pirates”",
+          "url": "https://www.youtube.com/watch?v=8PEjZTzAjSA"
+        }
+      ],
+      "History": [
+        {
+          "label": "Teams’ submissions",
+          "url": "https://github.com/battlecode-archive?tab=repositories"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2026"
+        },
+        {
+          "label": "Battlecode Archive",
+          "url": "https://github.com/battlecode-archive"
+        }
+      ]
+    },
+    "year": 2026,
+    "specs": [
+      {
+        "label": "Battlecode specifications · final release",
+        "url": "https://releases.battlecode.org/specs/battlecode26/1.2.6/specs.pdf",
+        "file": "assets/specs/2026-1.html",
+        "download": "assets/specs/2026-1.pdf"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "Engine 1.2.6 completed a Windows match on DefaultSmall with the official example bots and wrote a replay.",
+      "steps": [
+        "Set JAVA_HOME to a Java 21 JDK and unzip the official scaffold.",
+        "Set engine_version.txt to 1.2.6 and client_version.txt to 1.0.7. Keep the stock example teams in gradle.properties to run the sample match.",
+        "Run the scaffold command. Open the replay it writes with the matching Windows client or drop it into the browser viewer."
+      ],
+      "command": ".\\gradlew.bat run -Pmaps=DefaultSmall",
+      "note": "The verified engine run used the pinned release JAR directly. The Gradle wrapper can download the same engine from the official release repository."
+    },
+    "image": {
+      "file": "assets/images/2026.webp",
+      "alt": "Rat clans and cats on a dark tiled arena dotted with cheese",
+      "label": "Official tournament replay · gameplay capture",
+      "url": "https://releases.battlecode.org/client/battlecode26/1.0.7/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc26%2Freplays%2F0fff1c91-641f-4709-8f6b-8e8ff5fd1dfc.bc26"
+    }
+  },
+  {
+    "title": "Chromatic Conflict",
+    "short": "Paint the board with an army of robotic bunnies.",
+    "summary": "Teams built towers on ruins to fund their armies. Specialized robots spread or removed paint, and covering 70 percent of the board secured the win.",
+    "winner": "Just Woke Up",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2025 backup ZIP",
+          "url": "backups/battlecode-2025.zip",
+          "note": "174.8 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2025-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://releases.battlecode.org/specs/battlecode25/3.1.0/specs.pdf"
+        },
+        {
+          "label": "Java API · 3.1.0",
+          "url": "https://releases.battlecode.org/javadoc/battlecode25/3.1.0/index.html"
+        },
+        {
+          "label": "Java API",
+          "url": "https://releases.battlecode.org/javadoc/battlecode25/3.1.0/battlecode/common/package-summary.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Temurin Java 21 downloads",
+          "url": "https://adoptium.net/temurin/releases/?version=21"
+        },
+        {
+          "label": "Official starter scaffold",
+          "url": "https://github.com/battlecode/battlecode25-scaffold"
+        },
+        {
+          "label": "Engine 3.1.0 (Java JAR)",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode25-java/3.1.0/battlecode25-java-3.1.0.jar"
+        },
+        {
+          "label": "Windows replay client",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode25-client-win-tauri/3.1.0/battlecode25-client-win-tauri-3.1.0.zip"
+        },
+        {
+          "label": "Official engine source",
+          "url": "https://github.com/battlecode/battlecode25"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Watch a preserved tournament match",
+          "url": "https://releases.battlecode.org/client/battlecode25/3.1.0/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc25java%2Freplays%2F782cd8de-7894-4d06-80c3-237d88673923.bc25java"
+        },
+        {
+          "label": "Browser replay viewer",
+          "url": "https://releases.battlecode.org/client/battlecode25/3.1.0/index.html"
+        },
+        {
+          "label": "Download a tournament replay",
+          "url": "https://storage.googleapis.com/mitbattlecode-production-secure/episode/bc25java/replays/782cd8de-7894-4d06-80c3-237d88673923.bc25java"
+        },
+        {
+          "label": "Tournament replay index (JSON)",
+          "url": "https://api.battlecode.org/api/compete/bc25java/match/tournament/?tournament_id=bc25javafinal&format=json"
+        },
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=lVtX8-I_cWQ"
+        },
+        {
+          "label": "Postmortem · “Just Woke Up” (1st Overall)",
+          "url": "https://battlecode.org/assets/files/postmortem-2025-just-woke-up.pdf"
+        },
+        {
+          "label": "Postmortem · “confused” (2nd Overall)",
+          "url": "https://battlecode.org/assets/files/postmortem-2025-confused.pdf"
+        },
+        {
+          "label": "Postmortem · “Om Nom” (3rd Overall)",
+          "url": "https://battlecode.org/assets/files/postmortem-2025-om-nom.pdf"
+        },
+        {
+          "label": "Postmortem · “SPAARK” (HS 1st)",
+          "url": "https://battlecode.org/assets/files/postmortem-2025-spaark.pdf"
+        },
+        {
+          "label": "Postmortem · “The Kragle”",
+          "url": "https://battlecode.org/assets/files/postmortem-2025-the-kragle.pdf"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2025"
+        }
+      ]
+    },
+    "year": 2025,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://releases.battlecode.org/specs/battlecode25/3.1.0/specs.pdf",
+        "file": "assets/specs/2025-1.html",
+        "download": "assets/specs/2025-1.pdf"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "Engine 3.1.0 completed a Windows match on DefaultSmall with two Java bots that yield each turn and wrote a replay.",
+      "steps": [
+        "Set JAVA_HOME to a Java 21 JDK and unzip the official scaffold. Open its java subdirectory.",
+        "Set engine_version.txt to 3.1.0 and client_version.txt to 3.1.0. Keep the stock example teams in gradle.properties to run the sample match.",
+        "Run the scaffold command. Open the replay it writes with the matching Windows client or drop it into the browser viewer."
+      ],
+      "command": ".\\gradlew.bat run -Pmaps=DefaultSmall",
+      "note": "The verified engine run used the pinned release JAR directly. The Gradle wrapper can download the same engine from the official release repository."
+    },
+    "image": {
+      "file": "assets/images/2025.webp",
+      "alt": "Robot bunnies and towers spread gold and grey paint across the Evan map",
+      "label": "Official tournament replay · gameplay capture",
+      "url": "https://releases.battlecode.org/client/battlecode25/3.1.0/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc25java%2Freplays%2F782cd8de-7894-4d06-80c3-237d88673923.bc25java"
+    }
+  },
+  {
+    "title": "Breadwars",
+    "short": "Capture all three pieces of enemy bread.",
+    "summary": "Rival flocks of robotic ducks competed over bread. They dug or filled water tiles, set traps, and specialized by practicing their abilities.",
+    "winner": "Gone Sharkin’",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2024 backup ZIP",
+          "url": "backups/battlecode-2024.zip",
+          "note": "190.3 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications · final release (archive copy)",
+          "url": "assets/specs/2024-1.html"
+        },
+        {
+          "label": "Battlecode specifications · final release (original)",
+          "url": "https://releases.battlecode.org/specs/battlecode24/3.0.5/specs.md.html"
+        },
+        {
+          "label": "Java API · 3.0.5",
+          "url": "https://releases.battlecode.org/javadoc/battlecode24/3.0.5/index.html"
+        },
+        {
+          "label": "Specifications · 1.2.3",
+          "url": "https://releases.battlecode.org/specs/battlecode24/1.2.3/specs.md.html"
+        },
+        {
+          "label": "Java API · 1.2.3",
+          "url": "https://releases.battlecode.org/javadoc/battlecode24/1.2.3/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Official starter scaffold",
+          "url": "https://github.com/battlecode/battlecode24-scaffold"
+        },
+        {
+          "label": "Engine 3.0.5 (Java JAR)",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode24/3.0.5/battlecode24-3.0.5.jar"
+        },
+        {
+          "label": "Windows replay client",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode24-client-win-tauri/3.0.5/battlecode24-client-win-tauri-3.0.5.zip"
+        },
+        {
+          "label": "Official engine source",
+          "url": "https://github.com/battlecode/battlecode24"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Watch a preserved tournament match",
+          "url": "https://releases.battlecode.org/client/battlecode24/3.0.5/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc24%2Freplays%2F6a87a7a0-97a6-42de-a1d2-22a070b8f1c8.bc24"
+        },
+        {
+          "label": "Browser replay viewer",
+          "url": "https://releases.battlecode.org/client/battlecode24/3.0.5/index.html"
+        },
+        {
+          "label": "Download a tournament replay",
+          "url": "https://storage.googleapis.com/mitbattlecode-production-secure/episode/bc24/replays/6a87a7a0-97a6-42de-a1d2-22a070b8f1c8.bc24"
+        },
+        {
+          "label": "Tournament replay index (JSON)",
+          "url": "https://api.battlecode.org/api/compete/bc24/match/tournament/?tournament_id=bc24final&format=json"
+        },
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=F0jzPA_6YB4"
+        },
+        {
+          "label": "Postmortem · “cout for clout” (HS 1st)",
+          "url": "https://battlecode.org/assets/files/postmortem-2024-cout-for-clout.pdf"
+        },
+        {
+          "label": "Postmortem · “muskellunge” (13th)",
+          "url": "https://dteather.com/blogs/battlecode24/"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2024"
+        },
+        {
+          "label": "Battlecode 2024 Statistics",
+          "url": "https://jmerle.github.io/battlecode-2024-statistics/"
+        },
+        {
+          "label": "A Guide to Battlecode",
+          "url": "https://battlecode.org/assets/files/battlecode-guide-xsquare.pdf"
+        }
+      ]
+    },
+    "year": 2024,
+    "specs": [
+      {
+        "label": "Battlecode specifications · final release",
+        "url": "https://releases.battlecode.org/specs/battlecode24/3.0.5/specs.md.html",
+        "file": "assets/specs/2024-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "Engine 3.0.5 completed a Windows match on DefaultSmall with two Java bots that yield each turn and wrote a replay.",
+      "steps": [
+        "Set JAVA_HOME to a Java 8 JDK and unzip the official scaffold.",
+        "Set version.txt to 3.0.5. Keep the stock example teams in gradle.properties to run the sample match.",
+        "Run the scaffold command. Open the replay it writes with the matching Windows client or drop it into the browser viewer."
+      ],
+      "command": ".\\gradlew.bat run -Pmaps=DefaultSmall",
+      "note": "The verified engine run used the pinned release JAR directly. The Gradle wrapper can download the same engine from the official release repository."
+    },
+    "image": {
+      "file": "assets/images/2024.webp",
+      "alt": "Blue and red teams contest bread on a green map",
+      "label": "Official tournament replay · gameplay capture",
+      "url": "https://releases.battlecode.org/client/battlecode24/3.0.5/index.html?gameSource=https%3A%2F%2Fstorage.googleapis.com%2Fmitbattlecode-production-secure%2Fepisode%2Fbc24%2Freplays%2F6a87a7a0-97a6-42de-a1d2-22a070b8f1c8.bc24"
+    }
+  },
+  {
+    "title": "Tempest",
+    "short": "Anchor territory across floating islands.",
+    "summary": "Robots collected resources and deployed anchors on floating islands. The first team to hold three-quarters of the islands won.",
+    "winner": "Producing Perfection",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2023 backup ZIP",
+          "url": "backups/battlecode-2023.zip",
+          "note": "345.7 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2023-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://releases.battlecode.org/specs/battlecode23/3.0.15/specs.md.html"
+        },
+        {
+          "label": "Java API · 3.0.15",
+          "url": "https://releases.battlecode.org/javadoc/battlecode23/3.0.15/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Official starter scaffold",
+          "url": "https://github.com/battlecode/battlecode23-scaffold"
+        },
+        {
+          "label": "Engine 3.0.15 (Java JAR)",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode23/3.0.15/battlecode23-3.0.15.jar"
+        },
+        {
+          "label": "Windows replay client",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode23-client-win/3.0.15/battlecode23-client-win-3.0.15.zip"
+        },
+        {
+          "label": "Official engine source",
+          "url": "https://github.com/battlecode/battlecode23"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Watch a preserved tournament match",
+          "url": "https://releases.battlecode.org/client/battlecode23/3.0.15/visualizer.html?https://storage.googleapis.com/mitbattlecode-production-secure/episode/bc23/replays/429eb2e2-775b-43be-9ad6-0c9c738f4c73.bc23"
+        },
+        {
+          "label": "Browser replay viewer",
+          "url": "https://releases.battlecode.org/client/battlecode23/3.0.15/visualizer.html"
+        },
+        {
+          "label": "Download a tournament replay",
+          "url": "https://storage.googleapis.com/mitbattlecode-production-secure/episode/bc23/replays/429eb2e2-775b-43be-9ad6-0c9c738f4c73.bc23"
+        },
+        {
+          "label": "Tournament replay index (JSON)",
+          "url": "https://api.battlecode.org/api/compete/bc23/match/tournament/?tournament_id=bc23final&format=json"
+        },
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=oa4CAizd1Nk"
+        },
+        {
+          "label": "Postmortem · “Gone Fishin’” (2nd)",
+          "url": "https://battlecode.org/assets/files/postmortem-2023-gone-fishin.pdf"
+        },
+        {
+          "label": "Postmortem · “4 Musketeers” (3rd)",
+          "url": "https://battlecode.org/assets/files/postmortem-2023-4-musketeers.pdf"
+        },
+        {
+          "label": "Postmortem · “don’t @ me” (7th)",
+          "url": "https://battlecode.org/assets/files/postmortem-2023-dont-at-me.pdf"
+        },
+        {
+          "label": "Postmortem · “no thoughts head empty” (Newbie 2nd)",
+          "url": "https://battlecode.org/assets/files/postmortem-2023-no-thoughts.pdf"
+        },
+        {
+          "label": "MIT News Video",
+          "url": "https://www.youtube.com/watch?v=uz5hyXn9ICQ"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2023"
+        },
+        {
+          "label": "MIT News Article",
+          "url": "https://news.mit.edu/2023/robot-armies-battlecode-epic-screen-battles-0303"
+        },
+        {
+          "label": "Battlecode 2023 Statistics",
+          "url": "https://jmerle.github.io/battlecode-2023-statistics/"
+        }
+      ]
+    },
+    "year": 2023,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://releases.battlecode.org/specs/battlecode23/3.0.15/specs.md.html",
+        "file": "assets/specs/2023-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "Engine 3.0.15 completed a Windows match on maptestsmall with two Java bots that yield each turn and wrote a replay.",
+      "steps": [
+        "Set JAVA_HOME to a Java 8 JDK and unzip the official scaffold.",
+        "Set version.txt to 3.0.15. Keep the stock example teams in gradle.properties to run the sample match.",
+        "Run the scaffold command. Open the replay it writes with the matching Windows client or drop it into the browser viewer."
+      ],
+      "command": ".\\gradlew.bat run -Pmaps=maptestsmall",
+      "note": "The verified engine run used the pinned release JAR directly. The Gradle wrapper can download the same engine from the official release repository."
+    },
+    "image": {
+      "file": "assets/images/2023.webp",
+      "url": "https://releases.battlecode.org/client/battlecode23/3.0.15/visualizer.html?https://storage.googleapis.com/mitbattlecode-production-secure/episode/bc23/replays/429eb2e2-775b-43be-9ad6-0c9c738f4c73.bc23",
+      "label": "Official tournament replay · gameplay capture",
+      "alt": "Red and blue Tempest robots trade fire around the islands on Well"
+    }
+  },
+  {
+    "title": "Mutation",
+    "short": "Mine lead and gold to build and upgrade robots.",
+    "summary": "Teams mined lead and gold, managed rubble, and deployed modular armies to destroy the opposing Archons.",
+    "winner": "wololo",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2022 backup ZIP",
+          "url": "backups/battlecode-2022.zip",
+          "note": "135.2 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2022-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://releases.battlecode.org/specs/battlecode22/2.2.1/specs.md.html"
+        },
+        {
+          "label": "Java API · 2.2.1",
+          "url": "https://releases.battlecode.org/javadoc/battlecode22/2.2.1/index.html"
+        },
+        {
+          "label": "Competitor’s game overview",
+          "url": "https://battlecode.org/assets/files/postmortem-2022-5-musketeers.pdf"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Official starter scaffold",
+          "url": "https://github.com/battlecode/battlecode22-scaffold"
+        },
+        {
+          "label": "Engine 2.2.1 (Java JAR)",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode22/2.2.1/battlecode22-2.2.1.jar"
+        },
+        {
+          "label": "Windows replay client",
+          "url": "https://releases.battlecode.org/maven/org/battlecode/battlecode22-client-win/2.2.1/battlecode22-client-win-2.2.1.zip"
+        },
+        {
+          "label": "Official engine source",
+          "url": "https://github.com/battlecode/battlecode22"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Browser replay viewer",
+          "url": "https://releases.battlecode.org/client/battlecode22/2.2.1/visualizer.html"
+        },
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=X5d00wtBX3k"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2022"
+        }
+      ]
+    },
+    "year": 2022,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://releases.battlecode.org/specs/battlecode22/2.2.1/specs.md.html",
+        "file": "assets/specs/2022-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "Engine 2.2.1 completed a Windows match on maptestsmall with two Java bots that yield each turn and wrote a replay.",
+      "steps": [
+        "Set JAVA_HOME to a Java 8 JDK and unzip the official scaffold.",
+        "Set version.txt to 2.2.1. Keep the stock example teams in gradle.properties to run the sample match.",
+        "Run the scaffold command. Open the replay it writes with the matching Windows client or drop it into the browser viewer."
+      ],
+      "command": ".\\gradlew.bat run -Pmaps=maptestsmall",
+      "note": "The verified engine run used the pinned release JAR directly. The Gradle wrapper can download the same engine from the official release repository."
+    },
+    "image": {
+      "file": "assets/images/2022.webp",
+      "alt": "The Mutation game board in the original viewer",
+      "label": "Official MIT Battlecode gameplay still",
+      "url": "https://battlecode.org/assets/img/past/2022.gif"
+    }
+  },
+  {
+    "title": "Campaign",
+    "short": "Raise influence and win the election.",
+    "summary": "Enlightenment Centers turned influence into votes and fielded politician, slanderer, and muckraker robots. Teams raced to win the election.",
+    "winner": "babyducks",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2021 backup ZIP",
+          "url": "backups/battlecode-2021.zip",
+          "note": "31.1 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2021-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://github.com/battlecode/battlecode21/blob/master/specs/specs.md.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Gradle 5.6.2 (ZIP)",
+          "url": "https://downloads.gradle.org/distributions/gradle-5.6.2-bin.zip"
+        },
+        {
+          "label": "2017 engine with the original JSI classes",
+          "url": "https://s3.amazonaws.com/battlecode-maven/org/battlecode/battlecode/2017.1.6.2/battlecode-2017.1.6.2.jar"
+        },
+        {
+          "label": "Official engine source",
+          "url": "https://github.com/battlecode/battlecode21"
+        },
+        {
+          "label": "Official Java scaffold",
+          "url": "https://github.com/battlecode/battlecode21-scaffold"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=8UnK0dASHjo"
+        },
+        {
+          "label": "Postmortem · “Malott Fat Cats” (4th)",
+          "url": "https://battlecode.org/assets/files/postmortem-2021-malott-fat-cats.pdf"
+        },
+        {
+          "label": "Postmortem · “wololo” (7th-8th)",
+          "url": "https://battlecode.org/assets/files/postmortem-2021-wololo.pdf"
+        },
+        {
+          "label": "Postmortem · “California Roll” / “Chop Suey” (9th-12th)",
+          "url": "https://blog.stoneztao.com/posts/bc21/"
+        },
+        {
+          "label": "Postmortem · “Three Musketeers” (9th-12th)",
+          "url": "https://battlecode.org/assets/files/postmortem-2021-musketeers.pdf"
+        },
+        {
+          "label": "Postmortem · “llllllll’s Disciple” (HS 3rd)",
+          "url": "https://ivyzhang.me/bc21-postmortem"
+        }
+      ],
+      "History": [
+        {
+          "label": "Archived competition site",
+          "url": "https://web.archive.org/web/20211221014340/https://2021.battlecode.org/",
+          "note": "Wayback Machine · 2021-12-21"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2021"
+        }
+      ]
+    },
+    "year": 2021,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://github.com/battlecode/battlecode21/blob/master/specs/specs.md.html",
+        "file": "assets/specs/2021-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The official engine source built and its bundled bots completed 1,500 rounds on maptestsmall under Java 8. The test wrote a .bc21 replay.",
+      "steps": [
+        "Use the official engine source, Gradle 5.6.2, and a Java 8 JDK. Set JAVA_HOME so the engine build finds tools.jar.",
+        "Replace jcenter() with mavenCentral() in the working copy. Extract net/sf/jsi from the 2017.1.6.2 engine, repackage those files as engine\\libs\\jsi-1.1.0-SNAPSHOT.jar, and replace the old snapshot dependency with compile files('libs/jsi-1.1.0-SNAPSHOT.jar') in engine\\build.gradle.",
+        "Build the engine JAR and compile the bundled example player as shown below. Use the matching season’s viewer for the replay."
+      ],
+      "command": "gradle :engine:jar\n$engine = 'engine\\build\\libs\\engine.jar'\n$bot = 'example-bots\\src\\main\\examplefuncsplayer\\RobotPlayer.java'\nNew-Item -ItemType Directory -Force classes\njavac -cp $engine -d classes $bot\n$classes = (Resolve-Path classes).Path\njava -cp \"$engine;$classes\" `\n  '-Dbc.server.mode=headless' '-Dbc.server.wait-for-client=false' `\n  '-Dbc.game.maps=maptestsmall' '-Dbc.game.team-a=examplefuncsplayer' `\n  '-Dbc.game.team-b=examplefuncsplayer' \"-Dbc.game.team-a.url=$classes\" `\n  \"-Dbc.game.team-b.url=$classes\" '-Dbc.server.save-file=match.bc21' `\n  battlecode.server.Main '-c=-'",
+      "note": "The old public competition scaffold relied on GitHub Packages. The source build used the public dependencies linked in the archive."
+    },
+    "image": {
+      "file": "assets/images/2021.webp",
+      "alt": "The Campaign game board in the original viewer",
+      "label": "Official MIT Battlecode gameplay still",
+      "url": "https://battlecode.org/assets/img/past/2021.gif"
+    }
+  },
+  {
+    "title": "Soup",
+    "short": "Work the soup deposits before flooding advances.",
+    "summary": "Robots mined soup, moved dirt, and raised defenses against a rising water level. Teams competed to keep their headquarters alive while attacking their opponent.",
+    "winner": "Java Best Waifu",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2020 backup ZIP",
+          "url": "backups/battlecode-2020.zip",
+          "note": "25.0 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2020-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://web.archive.org/web/20201023010734id_/https://2020.battlecode.org/specs.html",
+          "note": "Wayback Machine · 2020-10-23"
+        },
+        {
+          "label": "Archived Java API",
+          "url": "https://web.archive.org/web/20201023010735/https://2020.battlecode.org/javadoc/battlecode/common/package-summary.html",
+          "note": "Wayback Machine · 2020-10-23"
+        },
+        {
+          "label": "Archived specifications",
+          "url": "https://web.archive.org/web/20201023010734mp_/https://2020.battlecode.org/specs.html",
+          "note": "Wayback Machine · 2020-10-23"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Gradle 5.6.2 (ZIP)",
+          "url": "https://downloads.gradle.org/distributions/gradle-5.6.2-bin.zip"
+        },
+        {
+          "label": "2017 engine with the original JSI classes",
+          "url": "https://s3.amazonaws.com/battlecode-maven/org/battlecode/battlecode/2017.1.6.2/battlecode-2017.1.6.2.jar"
+        },
+        {
+          "label": "Official engine source",
+          "url": "https://github.com/battlecode/battlecode20"
+        },
+        {
+          "label": "Official Java scaffold",
+          "url": "https://github.com/battlecode/battlecode20-scaffold"
+        },
+        {
+          "label": "Archived scaffold",
+          "url": "https://web.archive.org/web/20210106111145/https://github.com/battlecode/battlecode20-scaffold",
+          "note": "Wayback Machine · 2021-01-06"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=G4YwPfY2eBs"
+        },
+        {
+          "label": "Postmortem · “Java Best Waifu” (1st)",
+          "url": "https://battlecode.org/assets/files/postmortem-2020-java-best-waifu.pdf"
+        },
+        {
+          "label": "Postmortem · “The High Ground” (4th)",
+          "url": "https://battlecode.org/assets/files/postmortem-2020-the-high-ground.pdf"
+        },
+        {
+          "label": "Postmortem · “Bowl of Chowder” (5th-6th)",
+          "url": "https://stonet2000.github.io/battlecode/2020/"
+        },
+        {
+          "label": "Postmortem · “confused” (HS 2nd)",
+          "url": "https://battlecode.org/assets/files/postmortem-2020-confused.pdf"
+        }
+      ],
+      "History": [
+        {
+          "label": "Archived competition homepage",
+          "url": "https://web.archive.org/web/20200926231943/https://2020.battlecode.org/",
+          "note": "Wayback Machine · 2020-09-26"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2020"
+        }
+      ]
+    },
+    "year": 2020,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://web.archive.org/web/20201023010734/https://2020.battlecode.org/specs.html",
+        "file": "assets/specs/2020-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The official engine source built and its bundled bots completed 257 rounds on maptestsmall under Java 8. The test wrote a .bc20 replay.",
+      "steps": [
+        "Use the official engine source, Gradle 5.6.2, and a Java 8 JDK. Set JAVA_HOME so the engine build finds tools.jar.",
+        "Replace jcenter() with mavenCentral() in the working copy. Extract net/sf/jsi from the 2017.1.6.2 engine, repackage those files as engine\\libs\\jsi-1.1.0-SNAPSHOT.jar, and replace the old snapshot dependency with compile files('libs/jsi-1.1.0-SNAPSHOT.jar') in engine\\build.gradle.",
+        "Build the engine JAR and compile the bundled example player as shown below. Use the matching season’s viewer for the replay."
+      ],
+      "command": "gradle :engine:jar\n$engine = 'engine\\build\\libs\\engine.jar'\n$bot = 'example-bots\\src\\main\\examplefuncsplayer\\RobotPlayer.java'\nNew-Item -ItemType Directory -Force classes\njavac -cp $engine -d classes $bot\n$classes = (Resolve-Path classes).Path\njava -cp \"$engine;$classes\" `\n  '-Dbc.server.mode=headless' '-Dbc.server.wait-for-client=false' `\n  '-Dbc.game.maps=maptestsmall' '-Dbc.game.team-a=examplefuncsplayer' `\n  '-Dbc.game.team-b=examplefuncsplayer' \"-Dbc.game.team-a.url=$classes\" `\n  \"-Dbc.game.team-b.url=$classes\" '-Dbc.server.save-file=match.bc20' `\n  battlecode.server.Main '-c=-'",
+      "note": "The legacy source test suite also ran. VerifierTest.verifyGoodFolder failed with LinkageError, while the direct engine match completed."
+    },
+    "image": {
+      "file": "assets/images/2020.webp",
+      "alt": "Robots build walls as floodwaters spread",
+      "label": "Official MIT Battlecode gameplay still",
+      "url": "https://battlecode.org/assets/img/past/2020.gif"
+    }
+  },
+  {
+    "title": "Crusade",
+    "short": "Power a campaign to destroy enemy castles.",
+    "summary": "Castles and churches made it possible to field ranged units, defenders, and resource gatherers. Karbonite paid for construction and fuel powered movement and attacks.",
+    "winner": "smite",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2019 backup ZIP",
+          "url": "backups/battlecode-2019.zip",
+          "note": "23.2 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Official documentation source (archive copy)",
+          "url": "assets/specs/2019-1.html"
+        },
+        {
+          "label": "Official documentation source (original)",
+          "url": "https://github.com/battlecode/battlecode19/blob/master/app/src/views/docs.js"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Official engine and CLI source",
+          "url": "https://github.com/battlecode/battlecode19"
+        },
+        {
+          "label": "Battlecode 0.4.7 npm package",
+          "url": "https://registry.npmjs.org/bc19/0.4.7"
+        },
+        {
+          "label": "JavaScript example bot",
+          "url": "https://github.com/npfoss/examplefuncsplayer"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Official sample replay",
+          "url": "https://raw.githubusercontent.com/battlecode/battlecode19/master/coldbrew/replay.bc19"
+        },
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=_HeSkdl9QCU"
+        },
+        {
+          "label": "“NP-cgw” (Finalist)",
+          "url": "https://jerrymao.net/projects/battlecode/"
+        },
+        {
+          "label": "“smite” (1st)",
+          "url": "https://battlecode.org/assets/files/postmortem-2019-smite.pdf"
+        },
+        {
+          "label": "“Big Red Battlecode” (Finalist)",
+          "url": "https://battlecode.org/assets/files/postmortem-2019-big-red-battlecode.pdf"
+        },
+        {
+          "label": "“Oak’s Last Disciple”",
+          "url": "https://battlecode.org/assets/files/postmortem-2019-oak.pdf"
+        }
+      ],
+      "History": [
+        {
+          "label": "Archived competition site",
+          "url": "https://web.archive.org/web/20190209082535/http://battlecode.org/",
+          "note": "Wayback Machine · 2019-02-09"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2019"
+        }
+      ]
+    },
+    "year": 2019,
+    "specs": [
+      {
+        "label": "Official documentation source",
+        "url": "https://github.com/battlecode/battlecode19/blob/master/app/src/views/docs.js",
+        "file": "assets/specs/2019-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The official JavaScript engine package bc19@0.4.7 completed 1,000 rounds on Windows with Node 22 and produced a replay in memory.",
+      "steps": [
+        "Install the pinned npm package in a new folder. Download the official JavaScript example or use two folders with JavaScript bots.",
+        "Point the bundled runner at the two bot directories. The command pins the random seed and saves a replay."
+      ],
+      "command": "npm install bc19@0.4.7\nnpx bc19run -r .\\red-bot -b .\\blue-bot -s 1 --replay replay.bc19",
+      "note": "The smoke test exercised the same simulator directly. Java and Python originally depended on separate transpilation services."
+    },
+    "image": {
+      "file": "assets/images/2019.webp",
+      "alt": "Red and blue units on a Crusade map in the original client",
+      "label": "Official MIT Battlecode gameplay still",
+      "url": "https://battlecode.org/assets/img/past/2019.gif"
+    }
+  },
+  {
+    "title": "Escape to Mars",
+    "short": "Gather Karbonite and race to colonize Mars.",
+    "summary": "Workers mined Karbonite and built rockets to reach Mars. Teams fought and managed colonies on two separate planets.",
+    "winner": "Orbitary Graph",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2018 backup ZIP",
+          "url": "backups/battlecode-2018.zip",
+          "note": "20.0 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2018-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://s3.amazonaws.com/battlecode-2018/specs/battlecode-specs-2018.html"
+        },
+        {
+          "label": "Java API",
+          "url": "https://s3.amazonaws.com/battlecode-2018/api/java/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Python 3.6.8 official release",
+          "url": "https://www.python.org/downloads/release/python-368/"
+        },
+        {
+          "label": "Official scaffold and manager",
+          "url": "https://github.com/battlecode/bc18-scaffold"
+        },
+        {
+          "label": "Engine source",
+          "url": "https://github.com/battlecode/battlecode-2018"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=QdljkowowC4"
+        }
+      ],
+      "History": [
+        {
+          "label": "Archived competition site",
+          "url": "https://web.archive.org/web/20180204182328/http://battlecode.org/",
+          "note": "Wayback Machine · 2018-02-04"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2018"
+        }
+      ]
+    },
+    "year": 2018,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://s3.amazonaws.com/battlecode-2018/specs/battlecode-specs-2018.html",
+        "file": "assets/specs/2018-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The original Windows 64-bit Python binding completed a 750-round game with idle turns under portable Python 3.6.8.",
+      "steps": [
+        "Download and extract the official scaffold. Use a 64-bit Python 3.6 installation and install the manager requirements into that environment.",
+        "Set PYTHONPATH to the scaffold’s battlecode\\python directory. If the example bot’s run.bat uses py -3, point it to the same Python 3.6 interpreter.",
+        "Run the manager’s CLI from the scaffold folder. Use an existing map name from battlecode-maps and create the replay directory first."
+      ],
+      "command": "$env:PYTHONPATH = (Resolve-Path .\\battlecode\\python).Path\nNew-Item -ItemType Directory -Force replays\npython .\\battlecode-manager\\simple_cli.py -p1 examplefuncsplayer-python -p2 examplefuncsplayer-python -m close-quarters --replay-dir replays",
+      "note": "The test exercised the native GameController directly. For the bundled manager, use Python 3.6-compatible dependencies such as cffi 1.15.1 and psutil 5.9.8."
+    },
+    "image": {
+      "file": "assets/images/2018.webp",
+      "alt": "Robots on a green three-dimensional Battlecode map",
+      "label": "Official MIT Battlecode gameplay still",
+      "url": "https://battlecode.org/assets/img/past/2018.gif"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Harvest bullets and restore a ruined ecosystem.",
+    "summary": "Teams planted and tended trees, gathered bullets, and donated resources for victory points. Eliminating the opposing robots was another route to a win.",
+    "winner": "Arbitrary Graph Restoration Fund",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2017 backup ZIP",
+          "url": "backups/battlecode-2017.zip",
+          "note": "53.5 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2017-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2017/releases/specs-1.6.2.html"
+        },
+        {
+          "label": "Java API",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2017/releases/javadoc/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Official Java scaffold",
+          "url": "https://github.com/battlecode/battlecode-scaffold-2017"
+        },
+        {
+          "label": "Battlecode 2017.1.6.2 engine JAR",
+          "url": "https://s3.amazonaws.com/battlecode-maven/org/battlecode/battlecode/2017.1.6.2/battlecode-2017.1.6.2.jar"
+        },
+        {
+          "label": "Windows replay client",
+          "url": "https://s3.amazonaws.com/battlecode-maven/org/battlecode/battlecode-client-win/2017.1.6.2/battlecode-client-win-2017.1.6.2.zip"
+        },
+        {
+          "label": "Scaffold ZIP",
+          "url": "https://codeload.github.com/battlecode/battlecode-scaffold-2017/zip/refs/heads/master"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=jkgt-c3Ag58"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2017"
+        }
+      ]
+    },
+    "year": 2017,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://s3.amazonaws.com/battlecode-releases-2017/releases/specs-1.6.2.html",
+        "file": "assets/specs/2017-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "Engine 2017.1.6.2 and the official example player completed 2,561 rounds on shrine with Java 8 and wrote a .bc17 replay.",
+      "steps": [
+        "Download the Scaffold ZIP and the 2017.1.6.2 engine JAR above. Extract the scaffold and put the JAR in the folder containing build.gradle.",
+        "Use the Java 8 JDK for both java and javac. In PowerShell, open the scaffold folder and run the commands below to compile the example bot and play both sides on shrine.",
+        "Extract the Windows replay client and open match.bc17."
+      ],
+      "command": "$engine = (Resolve-Path '.\\battlecode-2017.1.6.2.jar').Path\n$classes = (New-Item -ItemType Directory -Force '.\\classes').FullName\njavac -cp $engine -d $classes .\\src\\examplefuncsplayer\\RobotPlayer.java\n\njava -cp \"$engine;$classes\" `\n  '-Dbc.server.mode=headless' `\n  '-Dbc.game.maps=shrine' `\n  '-Dbc.game.team-a=examplefuncsplayer' `\n  '-Dbc.game.team-b=examplefuncsplayer' `\n  \"-Dbc.game.team-a.url=$classes\" `\n  \"-Dbc.game.team-b.url=$classes\" `\n  '-Dbc.server.save-file=match.bc17' `\n  battlecode.server.Main '-c=-'",
+      "note": "The commands run the pinned engine directly and skip the scaffold?s legacy Gradle dependencies."
+    },
+    "image": {
+      "file": "assets/images/2017.webp",
+      "alt": "Red and blue robots compete beside islands of green trees",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=jkgt-c3Ag58&t=2480s"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Defeat rival archons and survive the zombies.",
+    "summary": "Teams protected their archons while fighting rival robots and neutral zombies. The separate Zombie Armageddon rules changed how the endgame played out.",
+    "winner": "future perfect",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2016 backup ZIP",
+          "url": "backups/battlecode-2016.zip",
+          "note": "22.0 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2016-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2016/releases/specs-1.0.0.html"
+        },
+        {
+          "label": "Zombie Armageddon specifications (archive copy)",
+          "url": "assets/specs/2016-2.html"
+        },
+        {
+          "label": "Zombie Armageddon specifications (original)",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2016/releases/specs-armageddon.html"
+        },
+        {
+          "label": "Archived specifications",
+          "url": "https://web.archive.org/web/20160526193844/http://s3.amazonaws.com/battlecode-releases-2016/releases/specs-1.0.0.html",
+          "note": "Wayback Machine · 2016-05-26"
+        },
+        {
+          "label": "Archived Zombie Armageddon rules",
+          "url": "https://web.archive.org/web/20160405040417/http://s3.amazonaws.com/battlecode-releases-2016/releases/specs-armageddon.html",
+          "note": "Wayback Machine · 2016-04-05"
+        },
+        {
+          "label": "Java API",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2016/releases/javadoc/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Battlecode 2016.0.1.0 engine JAR",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2016/releases/battlecode-2016.0.1.0.jar"
+        },
+        {
+          "label": "Battlecode 2016.1.0.0 engine JAR",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2016/releases/battlecode-2016.1.0.0.jar"
+        },
+        {
+          "label": "Engine source",
+          "url": "https://github.com/battlecode/battlecode-server-2016"
+        },
+        {
+          "label": "Viewer source",
+          "url": "https://github.com/battlecode/battlecode-client-2016"
+        },
+        {
+          "label": "2016 scaffold (pinned version)",
+          "url": "https://github.com/battlecode/battlecode-scaffold/tree/0ee61e205bdd84ac0124978caf79ede979e10a19"
+        },
+        {
+          "label": "Scaffold instructions",
+          "url": "https://github.com/battlecode/battlecode-scaffold/blob/master/README.md"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=4ruUyCbhnWg"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2016"
+        }
+      ]
+    },
+    "year": 2016,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://s3.amazonaws.com/battlecode-releases-2016/releases/specs-1.0.0.html",
+        "file": "assets/specs/2016-1.html"
+      },
+      {
+        "label": "Zombie Armageddon specifications",
+        "url": "https://s3.amazonaws.com/battlecode-releases-2016/releases/specs-armageddon.html",
+        "file": "assets/specs/2016-2.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The pinned 2016 scaffold and 2016.0.1.0 engine completed a 958-round match on closequarters using Java 8 and Ant.",
+      "steps": [
+        "Download the pinned 2016 scaffold, a Java 8 JDK, and Apache Ant.",
+        "Put the 2016.0.1.0 engine JAR in the scaffold’s lib folder as battlecode.jar. The pinned stock bc.conf already sets the two example bots and map.",
+        "Run the headless target from the scaffold folder."
+      ],
+      "command": "ant headless",
+      "note": "The standalone client from this season was JavaFX-based. The headless replay does not require JavaFX."
+    },
+    "image": {
+      "file": "assets/images/2016.webp",
+      "alt": "Robots and zombies on the Battlecode 2016 game board",
+      "label": "Official MIT Battlecode gameplay still",
+      "url": "https://battlecode.org/assets/img/past/2016.gif"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Take out towers to weaken the enemy HQ.",
+    "summary": "Each HQ was protected by up to six towers. Taking down those towers weakened the enemy HQ and opened a route to victory.",
+    "winner": "the other team",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2015 backup ZIP",
+          "url": "backups/battlecode-2015.zip",
+          "note": "20.1 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2015-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://github.com/battlecode/battlecode-server-2017/blob/2015-1.2.3/specs.md"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Battlecode 1.2.3 installer",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2015/releases/battlecode-1.2.3.jar"
+        },
+        {
+          "label": "Example player ZIP",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2015/players/exampleplayer.zip"
+        },
+        {
+          "label": "Installation instructions",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2015/docs/software.html"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=RCdPQyG3c-U"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2015"
+        }
+      ]
+    },
+    "year": 2015,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://github.com/battlecode/battlecode-server-2017/blob/2015-1.2.3/specs.md",
+        "file": "assets/specs/2015-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The original installer’s example bots completed 2,500 rounds on backdoor with Java 8 and wrote match.rms.",
+      "steps": [
+        "Use Apache Ant and a Java 8 JDK.",
+        "Run the JAR installer and change into the installation directory. Set these three properties in bc.conf because the saved defaults may refer to an old map and absent teams.",
+        "Run ant file to produce match.rms. The bundled graphical mode is ant run."
+      ],
+      "command": "java -jar battlecode-1.2.3.jar\n\n# In the installed bc.conf\nbc.game.maps=backdoor\nbc.game.team-a=examplefuncsplayer\nbc.game.team-b=examplefuncsplayer\n\n# In the installation directory\nant file",
+      "note": "If the old JOGL viewer fails to load, try the Java 2D client by setting bc.client.opengl=false in bc.conf."
+    },
+    "image": {
+      "file": "assets/images/2015.webp",
+      "alt": "Robots play on a map with bright orange channels",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=RCdPQyG3c-U&t=6310s"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Herd cows into pastures to collect milk.",
+    "summary": "Teams directed cow herds into pastures and could disrupt the other side by destroying enemy pastures. Milk collection determined the winner.",
+    "winner": "that one team",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2014 backup ZIP",
+          "url": "backups/battlecode-2014.zip",
+          "note": "47.2 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2014-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://raw.githubusercontent.com/battlecode/battlecode-server-2017/2014-1.3.3/specs.md"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Archived official installation guide",
+          "url": "https://web.archive.org/web/20200805164756/http://s3.amazonaws.com/battlecode-releases-2014/docs/software.html",
+          "note": "Wayback Machine · 2020-08-05"
+        },
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Apache Ant 1.9.16 (ZIP)",
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip"
+        },
+        {
+          "label": "Battlecode 1.3.3 installer",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2014/releases/battlecode-1.3.3.jar"
+        },
+        {
+          "label": "Example player ZIP",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2014/players/exampleplayer.zip"
+        },
+        {
+          "label": "Installation instructions",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2014/docs/software.html"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=JA2slZrL2wg"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2014"
+        }
+      ]
+    },
+    "year": 2014,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://raw.githubusercontent.com/battlecode/battlecode-server-2017/2014-1.3.3/specs.md",
+        "file": "assets/specs/2014-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The 1.3.3 example bots finished a 1,388-round match on cow with Java 7 and Ant 1.9.16.",
+      "steps": [
+        "Use a Java 7 JDK and Apache Ant 1.9.16. The current Ant release requires a newer JDK.",
+        "The shipped bc.conf may point to a missing map and teams. Set the three properties below before running the headless target.",
+        "Run ant file from the folder containing build.xml to write a replay."
+      ],
+      "command": "java -jar battlecode-1.3.3.jar\n\n# In the installed bc.conf\nbc.game.maps=cow\nbc.game.team-a=examplefuncsplayer\nbc.game.team-b=examplefuncsplayer\n\n# In the installation directory\nant file",
+      "note": "For the bundled Java 2D client, set bc.client.opengl=false in bc.conf. The old 3D viewer requires matching Java and JOGL library architectures."
+    },
+    "image": {
+      "file": "assets/images/2014.webp",
+      "alt": "A cow-herding map with green fields and blue channels",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=JA2slZrL2wg&t=4520s"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Build an army around a shared economy.",
+    "summary": "Soldiers and HQs shared a limited power supply. Teams built encampments, placed mines, and tried to destroy the opposing HQ.",
+    "winner": "Teh Nubs",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2013 backup ZIP",
+          "url": "backups/battlecode-2013.zip",
+          "note": "32.4 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode gameplay specifications (archive copy)",
+          "url": "assets/specs/2013-1.html"
+        },
+        {
+          "label": "Battlecode gameplay specifications (original)",
+          "url": "https://ocw.mit.edu/courses/6-370-the-battlecode-programming-competition-january-iap-2013/pages/specs-and-software/battlecode-2013-gameplay-specs/"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Apache Ant 1.9.16 (ZIP)",
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip"
+        },
+        {
+          "label": "MIT OpenCourseWare software and installers",
+          "url": "https://ocw.mit.edu/courses/6-370-the-battlecode-programming-competition-january-iap-2013/pages/specs-and-software/battlecode-2013-software/"
+        },
+        {
+          "label": "Battlecode 1.3.1 installer",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2013/releases/battlecode-1.3.1.jar"
+        },
+        {
+          "label": "Installation instructions",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2013/docs/software.html"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=sfiW7kZMpp8"
+        }
+      ],
+      "History": [
+        {
+          "label": "Complete MIT OpenCourseWare course",
+          "url": "https://ocw.mit.edu/courses/6-370-the-battlecode-programming-competition-january-iap-2013/"
+        },
+        {
+          "label": "Download course materials",
+          "url": "https://ocw.mit.edu/courses/6-370-the-battlecode-programming-competition-january-iap-2013/download/"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2013"
+        },
+        {
+          "label": "University of Belgrade mirror of official season pages",
+          "url": "https://poincare.matf.bg.ac.rs/~vladaf/Courses/PmfBl%20I%20UVI/Materijali/Igre/Aktivne/Battlecode/Battlecode%20-%20AI%20Programming%20Competition%203.htm"
+        }
+      ]
+    },
+    "year": 2013,
+    "specs": [
+      {
+        "label": "Battlecode gameplay specifications",
+        "url": "https://ocw.mit.edu/courses/6-370-the-battlecode-programming-competition-january-iap-2013/pages/specs-and-software/battlecode-2013-gameplay-specs/",
+        "file": "assets/specs/2013-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The 1.3.1 example bots finished the backdoor match on Java 7 and Ant 1.9.16.",
+      "steps": [
+        "Use a Java 7 JDK and Apache Ant 1.9.16. The current Ant release requires a newer JDK.",
+        "The shipped bc.conf may point to a missing map and teams. Set the three properties below before running the headless target.",
+        "Run ant file from the folder containing build.xml to write a replay."
+      ],
+      "command": "java -jar battlecode-1.3.1.jar\n\n# In the installed bc.conf\nbc.game.maps=backdoor\nbc.game.team-a=examplefuncsplayer\nbc.game.team-b=examplefuncsplayer\n\n# In the installation directory\nant file",
+      "note": "For the bundled Java 2D client, set bc.client.opengl=false in bc.conf. The old 3D viewer requires matching Java and JOGL library architectures."
+    },
+    "image": {
+      "file": "assets/images/2013.webp",
+      "alt": "Two armies approach one another across a grey battlefield",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=sfiW7kZMpp8&t=2760s"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Build a chain of power nodes.",
+    "summary": "Extend a power network from your base toward the opposing base. The network determines which parts of the map each team can use.",
+    "winner": "fun gamers",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2012 backup ZIP",
+          "url": "backups/battlecode-2012.zip",
+          "note": "10.5 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2012-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2012/docs/specs.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Battlecode 1.0.8 installer",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2012/releases/battlecode-1.0.8.jar"
+        },
+        {
+          "label": "Official installation instructions",
+          "url": "https://s3.amazonaws.com/battlecode-releases-2012/docs/software.html"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=v2QrKeZADig"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2012"
+        },
+        {
+          "label": "Winning fun gamers strategy report and original images",
+          "url": "https://archive.softwareheritage.org/browse/directory/54da187df0504f2854ff960b81d32de027540b55/",
+          "note": "Preserved by Software Heritage"
+        }
+      ]
+    },
+    "year": 2012,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://s3.amazonaws.com/battlecode-releases-2012/docs/specs.html",
+        "file": "assets/specs/2012-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The original installer and example bots completed a headless game on clash with Java 8 and wrote match.rms.",
+      "steps": [
+        "Use Apache Ant and a Java 8 JDK.",
+        "Run the JAR installer and change into the installation directory. Set these three properties in bc.conf because the saved defaults may refer to an old map and absent teams.",
+        "Run ant file to produce match.rms. The bundled graphical mode is ant run."
+      ],
+      "command": "java -jar battlecode-1.0.8.jar\n\n# In the installed bc.conf\nbc.game.maps=clash\nbc.game.team-a=examplefuncsplayer\nbc.game.team-b=examplefuncsplayer\n\n# In the installation directory\nant file",
+      "note": "If the old JOGL viewer fails to load, try the Java 2D client by setting bc.client.opengl=false in bc.conf."
+    },
+    "image": {
+      "file": "assets/images/2012.webp",
+      "alt": "Teams extend chains of nodes across the battlefield",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=v2QrKeZADig&t=4860s"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Assemble modular robots from components.",
+    "summary": "Robot chassis could be equipped with components. Teams used those builds to gather resources and defeat their opponent.",
+    "winner": "Gunface",
+    "specNote": "The engine reconstruction and surviving Java API record the gameplay rules for this release.",
+    "ruleSources": [
+      {
+        "label": "Gunface winner’s postmortem",
+        "url": "https://stevearc.blogspot.com/2011/12/battlecode-postmortem-2011.html"
+      },
+      {
+        "label": "Contestant’s overview",
+        "url": "https://bovard.dev/articles/battle_code_2011/"
+      }
+    ],
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2011 backup ZIP",
+          "url": "backups/battlecode-2011.zip",
+          "note": "113.4 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Gameplay rules reconstructed from the engine",
+          "url": "assets/specs/2011-engine-rules.html",
+          "note": "Unofficial reference for the preserved release"
+        },
+        {
+          "label": "Battlecode game constants (archive copy)",
+          "url": "assets/specs/2011-reference.html"
+        },
+        {
+          "label": "Preserved game constants (Java API)",
+          "url": "https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html"
+        },
+        {
+          "label": "Contestant’s rules overview",
+          "url": "https://bovard.dev/articles/battle_code_2011/"
+        },
+        {
+          "label": "Preserved 2011 Java API",
+          "url": "https://github.com/elcasteel/battlecode-pancake/tree/master/doc"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Apache Ant 1.9.16 (ZIP)",
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip"
+        },
+        {
+          "label": "Preserved 2011 installation (participant mirror)",
+          "url": "https://github.com/elcasteel/battlecode-pancake"
+        },
+        {
+          "label": "Battlecode 1.0.15 installer",
+          "url": "https://s3.amazonaws.com/battlecode-releases/releases/battlecode-1.0.15.jar"
+        },
+        {
+          "label": "Official installation instructions",
+          "url": "https://s3.amazonaws.com/battlecode-releases/docs/software.html"
+        },
+        {
+          "label": "Download preserved installation (ZIP)",
+          "url": "https://codeload.github.com/elcasteel/battlecode-pancake/zip/refs/heads/master"
+        },
+        {
+          "label": "Official 2011 final engine source",
+          "url": "https://github.com/battlecode/battlecode-server-2017/tree/2011-final"
+        },
+        {
+          "label": "Official 1.0.15 engine source",
+          "url": "https://github.com/battlecode/battlecode-server-2017/tree/2011-1.0.15"
+        }
+      ],
+      "Matches": [],
+      "History": [
+        {
+          "label": "Archived competition overview",
+          "url": "https://web.archive.org/web/20111102222726/http://www.battlecode.org/info/",
+          "note": "Wayback Machine · 2011-11-02"
+        },
+        {
+          "label": "Gunface winner’s postmortem",
+          "url": "https://stevearc.blogspot.com/2011/12/battlecode-postmortem-2011.html"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2011"
+        },
+        {
+          "label": "Cory Li’s 2011 contestant source, compiled bots, and standings",
+          "url": "https://archive.softwareheritage.org/browse/directory/70f39e082e087e710322f9185ae659d322e04e67/",
+          "note": "Preserved by Software Heritage"
+        }
+      ]
+    },
+    "year": 2011,
+    "specs": [
+      {
+        "label": "Gameplay rules reconstructed from the engine",
+        "url": "https://github.com/battlecode/battlecode-server-2017/tree/2011-1.0.15",
+        "file": "assets/specs/2011-engine-rules.html",
+        "sourceLabel": "Browse preserved engine"
+      },
+      {
+        "label": "Battlecode game constants",
+        "url": "https://raw.githubusercontent.com/elcasteel/battlecode-pancake/master/doc/battlecode/common/GameConstants.html",
+        "file": "assets/specs/2011-reference.html",
+        "note": "The full gameplay rulebook could not be recovered. This Java API reference and the contemporary contestant writeups preserve parts of the rules."
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The original 1.0.15 engine completed the duel matchup with two minimal bots under Java 7 and Ant 1.9.16.",
+      "steps": [
+        "Install battlecode-1.0.15.jar and enter the installed game folder.",
+        "Use Java 7 and Ant 1.9.16. Save the minimal bot below as teams\\smoke\\RobotPlayer.java. The stock starter bot triggered verifier errors on newer bytecode.",
+        "Set the three properties below in bc.conf. Compile the bot for Java 6 class files, then run the headless target."
+      ],
+      "command": "// teams\\smoke\\RobotPlayer.java\npackage smoke;\n\nimport battlecode.common.RobotController;\n\npublic class RobotPlayer implements Runnable {\n    private final RobotController rc;\n\n    public RobotPlayer(RobotController rc) {\n        this.rc = rc;\n    }\n\n    public void run() {\n        while (true) {\n            rc.yield();\n        }\n    }\n}\n\n# In bc.conf\nbc.game.maps=duel\nbc.game.team-a=smoke\nbc.game.team-b=smoke\n\n# In PowerShell\nNew-Item -ItemType Directory -Force bin\njavac -source 1.6 -target 1.6 -cp \"lib/*\" -d bin teams\\smoke\\RobotPlayer.java\nant file",
+      "note": "The minimal bot yields each turn to verify the match and replay path. Select real teams in bc.conf once their bytecode is compatible."
+    },
+    "image": {
+      "file": "assets/images/2011.webp",
+      "url": "https://github.com/elcasteel/battlecode-pancake",
+      "label": "Original Battlecode 2D client · local replay",
+      "alt": "The original 2011 Battlecode client shows modular robots and resource nodes on duel"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Enclose territory with connected buildings.",
+    "summary": "Connected building clusters scored from the area inside their convex hull. A team could also win by eliminating its opponent.",
+    "winner": "My Archon Died BellmanFording the Stream",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2010 backup ZIP",
+          "url": "backups/battlecode-2010.zip",
+          "note": "53.6 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2010-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://web.archive.org/web/20100112141832/http://battlecode.mit.edu/2010/docs/specs.html",
+          "note": "Wayback Machine · 2010-01-12"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Preserved 2010 installation (participant mirror)",
+          "url": "https://github.com/ckwang/Battlecode-2010"
+        },
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Apache Ant 1.9.16 (ZIP)",
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip"
+        },
+        {
+          "label": "Preserved 2010 installation ZIP",
+          "url": "https://codeload.github.com/ckwang/Battlecode-2010/zip/refs/heads/master"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament · part 1",
+          "url": "https://www.youtube.com/watch?v=-xY49_R-8vA"
+        },
+        {
+          "label": "Final tournament · part 2",
+          "url": "https://www.youtube.com/watch?v=lpAH8w-twxQ"
+        },
+        {
+          "label": "Final tournament · part 3",
+          "url": "https://www.youtube.com/watch?v=QffHpgESJ4g"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2010"
+        }
+      ]
+    },
+    "year": 2010,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://web.archive.org/web/20100112141832/http://battlecode.mit.edu/2010/docs/specs.html",
+        "file": "assets/specs/2010-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The preserved 2010 engine completed the adobe matchup with two minimal bots under Java 7 and Ant 1.9.16.",
+      "steps": [
+        "Extract the preserved 2010 installation ZIP.",
+        "Use Java 7 and Ant 1.9.16. Save the minimal bot below as teams\\smoke\\RobotPlayer.java. The stock starter bot triggered verifier errors on newer bytecode.",
+        "Set the three properties below in bc.conf. Compile the bot for Java 6 class files, then run the headless target."
+      ],
+      "command": "// teams\\smoke\\RobotPlayer.java\npackage smoke;\n\nimport battlecode.common.RobotController;\n\npublic class RobotPlayer implements Runnable {\n    private final RobotController rc;\n\n    public RobotPlayer(RobotController rc) {\n        this.rc = rc;\n    }\n\n    public void run() {\n        while (true) {\n            rc.yield();\n        }\n    }\n}\n\n# In bc.conf\nbc.game.maps=adobe\nbc.game.team-a=smoke\nbc.game.team-b=smoke\n\n# In PowerShell\nNew-Item -ItemType Directory -Force bin\njavac -source 1.6 -target 1.6 -cp \"lib/*\" -d bin teams\\smoke\\RobotPlayer.java\nant file",
+      "note": "The minimal bot yields each turn to verify the match and replay path. Select real teams in bc.conf once their bytecode is compatible."
+    },
+    "image": {
+      "file": "assets/images/2010.webp",
+      "alt": "Robots move across blue and green terrain in the 3D match client",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=-xY49_R-8vA&t=1850s"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Mine deposits and fight over resources.",
+    "summary": "Teams scored by mining resource deposits or won outright by eliminating the opposing team.",
+    "winner": "gtg ice skating lessons",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2009 backup ZIP",
+          "url": "backups/battlecode-2009.zip",
+          "note": "13.0 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2009-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://web.archive.org/web/20090219234708/http://battlecode.mit.edu/2009/docs/specs.html",
+          "note": "Wayback Machine · 2009-02-19"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Archived Battlecode 1.0.9 installer",
+          "url": "https://web.archive.org/web/20100704120928/http://battlecode.mit.edu/2009/releases/battlecode-1.0.9.jar",
+          "note": "Wayback Machine · 2010-07-04"
+        },
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Apache Ant 1.9.16 (ZIP)",
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=4wrWv9dt_E0"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2009"
+        }
+      ]
+    },
+    "year": 2009,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://web.archive.org/web/20090219234708/http://battlecode.mit.edu/2009/docs/specs.html",
+        "file": "assets/specs/2009-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The archived 1.0.9 installer and official refplayer completed a match on adobe with Java 7 and Ant 1.9.16.",
+      "steps": [
+        "Use a Java 7 JDK and Apache Ant 1.9.16. The current Ant release requires a newer JDK.",
+        "Install the archived JAR. Set bc.game.maps=adobe in bc.conf and leave both players set to refplayer.",
+        "Run ant file from the folder containing build.xml to write a replay."
+      ],
+      "command": "java -jar battlecode-1.0.9.jar\n\n# In the installed bc.conf\nbc.game.maps=adobe\n\n# In the installation directory\nant file",
+      "note": "For the bundled Java 2D client, set bc.client.opengl=false in bc.conf. The old 3D viewer requires matching Java and JOGL library architectures."
+    },
+    "image": {
+      "file": "assets/images/2009.webp",
+      "alt": "A three-dimensional Battlecode map with terrain and trenches",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=4wrWv9dt_E0&t=5240s"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Capture towers to gain territory.",
+    "summary": "Teams captured towers to extend their control across the battlefield. MIT preserved tournament footage and a screenshot from the finals.",
+    "winner": "In Memory of James Albrecht",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2008 backup ZIP",
+          "url": "backups/battlecode-2008.zip",
+          "note": "11.7 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Gameplay rules reconstructed from the engine",
+          "url": "assets/specs/2008-engine-rules.html",
+          "note": "Unofficial reference for the preserved release"
+        },
+        {
+          "label": "Battlecode game constants (archive copy)",
+          "url": "assets/specs/2008-reference.html"
+        },
+        {
+          "label": "Preserved game constants (Java API)",
+          "url": "https://raw.githubusercontent.com/jburly/battlecode/master/doc/battlecode/common/GameConstants.html"
+        },
+        {
+          "label": "MIT OpenCourseWare exercise using the 2008 game",
+          "url": "https://ocw.mit.edu/courses/16-410-principles-of-autonomy-and-decision-making-fall-2010/67633c6082a1724a3c469437d5c034cf_MIT16_410F10_assn02.pdf",
+          "note": "Supplemental course material"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Apache Ant 1.9.16 (ZIP)",
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip"
+        },
+        {
+          "label": "Preserved 2008 installation (participant mirror)",
+          "url": "https://github.com/jburly/battlecode"
+        },
+        {
+          "label": "Download preserved installation (ZIP)",
+          "url": "https://codeload.github.com/jburly/battlecode/zip/refs/heads/master"
+        },
+        {
+          "label": "MIT practice map and bot ZIP",
+          "url": "https://ocw.mit.edu/courses/16-410-principles-of-autonomy-and-decision-making-fall-2010/ed02243583f61d074896a96f370dff7e_assn02.zip",
+          "note": "Compatible with the 2008 release"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=62vm1Z4_Gok"
+        }
+      ],
+      "History": [
+        {
+          "label": "Archived specs and downloads page",
+          "url": "https://web.archive.org/web/20080220104126/http://battlecode.mit.edu/2008/contestants/downloads",
+          "note": "Wayback Machine · 2008-02-20"
+        },
+        {
+          "label": "Archived official contest rules page",
+          "url": "https://web.archive.org/web/20071018091905id_/http://battlecode.mit.edu/2008/contestants/rules",
+          "note": "Wayback Machine · 2007-10-18"
+        },
+        {
+          "label": "MIT News tournament report",
+          "url": "https://news.mit.edu/2008/iap-battlecode-tt0206"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2008"
+        },
+        {
+          "label": "MIT OpenCourseWare exercise page",
+          "url": "https://ocw.mit.edu/courses/16-410-principles-of-autonomy-and-decision-making-fall-2010/resources/assn02/"
+        }
+      ]
+    },
+    "year": 2008,
+    "specs": [
+      {
+        "label": "Gameplay rules reconstructed from the engine",
+        "url": "https://github.com/jburly/battlecode/blob/26875c65978a9702a6befc658744837eaff9b9f1/lib/battlecode.jar",
+        "file": "assets/specs/2008-engine-rules.html",
+        "sourceLabel": "Browse preserved engine"
+      },
+      {
+        "label": "Battlecode game constants",
+        "url": "https://raw.githubusercontent.com/jburly/battlecode/master/doc/battlecode/common/GameConstants.html",
+        "file": "assets/specs/2008-reference.html",
+        "note": "The season’s full gameplay rulebook could not be recovered. This is the original Java API reference for its game constants."
+      },
+      {
+        "label": "MIT OpenCourseWare exercise using the 2008 game",
+        "url": "https://ocw.mit.edu/courses/16-410-principles-of-autonomy-and-decision-making-fall-2010/67633c6082a1724a3c469437d5c034cf_MIT16_410F10_assn02.pdf",
+        "file": "assets/specs/2008-mit-course-exercise.html",
+        "download": "assets/specs/2008-mit-course-exercise.pdf"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The preserved 2008 installation completed headless matches with its bundled bots under Java 7 and Ant 1.9.16.",
+      "steps": [
+        "Use a Java 7 JDK and Apache Ant 1.9.16. The current Ant release requires a newer JDK.",
+        "Extract the preserved installation ZIP. The stock configuration pairs airplayer and refplayer on the bundled box and arena maps.",
+        "Run ant file from the folder containing build.xml to write a replay."
+      ],
+      "command": "ant file",
+      "note": "For the bundled Java 2D client, set bc.client.opengl=false in bc.conf. The old 3D viewer requires matching Java and JOGL library architectures."
+    },
+    "image": {
+      "file": "assets/images/2008.webp",
+      "alt": "Red and blue armies contest towers on a 3D battlefield",
+      "label": "MIT News tournament screenshot",
+      "url": "https://news.mit.edu/2008/iap-battlecode-tt0206"
+    }
+  },
+  {
+    "title": "Battlecode",
+    "short": "Race rival robots for battlefield control.",
+    "summary": "The 2007 contest paired battlefield combat with a production race. The early Battlecode-branded software was released as a Java installer.",
+    "winner": "My Other Programming Language is Scheme",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2007 backup ZIP",
+          "url": "backups/battlecode-2007.zip",
+          "note": "7.5 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Battlecode specifications (archive copy)",
+          "url": "assets/specs/2007-1.html"
+        },
+        {
+          "label": "Battlecode specifications (original)",
+          "url": "https://web.archive.org/web/20151205235952/http://battlecode.mit.edu/2007/docs/specs.html",
+          "note": "Wayback Machine · 2015-12-05"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Archived Battlecode 1.0.7 installer",
+          "url": "https://web.archive.org/web/20151205235952id_/http://battlecode.mit.edu/2007/releases/battlecode-1.0.7.jar",
+          "note": "Wayback Machine · 2015-12-05"
+        },
+        {
+          "label": "Contestant source",
+          "url": "https://github.com/dglittle/battlecode/tree/master/2007"
+        },
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Apache Ant 1.9.16 (ZIP)",
+          "url": "https://archive.apache.org/dist/ant/binaries/apache-ant-1.9.16-bin.zip"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=ycC4qNlmJKQ"
+        }
+      ],
+      "History": [
+        {
+          "label": "Original installer capture",
+          "url": "https://web.archive.org/web/20070209005042id_/http://battlecode.mit.edu:80/2007/releases/battlecode-1.0.7.jar",
+          "note": "Wayback Machine · 2007-02-09"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2007"
+        }
+      ]
+    },
+    "year": 2007,
+    "specs": [
+      {
+        "label": "Battlecode specifications",
+        "url": "https://web.archive.org/web/20151205235952/http://battlecode.mit.edu/2007/docs/specs.html",
+        "file": "assets/specs/2007-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The 1.0.7 installer extracted and its shipped reference bots finished a match on trap with Java 7 and Ant 1.9.16.",
+      "steps": [
+        "Use a Java 7 JDK and Apache Ant 1.9.16. The current Ant release requires a newer JDK.",
+        "Install the archived JAR, then run Ant from the installed folder. The release includes refplayer and the trap map.",
+        "Run ant file from the folder containing build.xml to write a replay."
+      ],
+      "command": "java -jar battlecode-1.0.7.jar\nant file",
+      "note": "For the bundled Java 2D client, set bc.client.opengl=false in bc.conf. The old 3D viewer requires matching Java and JOGL library architectures."
+    },
+    "image": {
+      "file": "assets/images/2007.webp",
+      "alt": "An overhead view of the Battlecode finals battlefield",
+      "label": "Frame from the MIT Battlecode finals",
+      "url": "https://www.youtube.com/watch?v=ycC4qNlmJKQ&t=3940s"
+    }
+  },
+  {
+    "title": "RoboCraft",
+    "short": "Hold the hills to earn points.",
+    "summary": "This king-of-the-hill season rewarded teams for controlling scoring squares. A preserved release includes the Java server, maps and example teams.",
+    "winner": "Mortar Kombat",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2006 backup ZIP",
+          "url": "backups/battlecode-2006.zip",
+          "note": "3.3 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "RoboCraft specifications (archive copy)",
+          "url": "assets/specs/2006-1.html"
+        },
+        {
+          "label": "RoboCraft specifications (original)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2006/spec.pdf"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Archived releases and setup",
+          "url": "https://web.archive.org/web/20060905073237/http://robocraft.mit.edu/2006/contestants/software",
+          "note": "Wayback Machine · 2006-09-05"
+        },
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "Preserved RoboCraft 1.1.5 release",
+          "url": "https://github.com/aiba/battlecode-history/tree/main/2006/robocraft-1.1.5"
+        },
+        {
+          "label": "Original installation guide (PDF)",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2006/software.pdf"
+        }
+      ],
+      "Matches": [],
+      "History": [
+        {
+          "label": "Archived RoboCraft site",
+          "url": "https://web.archive.org/web/20060905072939/http://robocraft.mit.edu/2006/home/index.html",
+          "note": "Wayback Machine · 2006-09-05"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2006"
+        }
+      ]
+    },
+    "year": 2006,
+    "specs": [
+      {
+        "label": "RoboCraft specifications",
+        "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2006/spec.pdf",
+        "file": "assets/specs/2006-1.html",
+        "download": "assets/specs/2006-1.pdf"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The original Java server finished a team000 versus team000 match on the default map under Java 7 and wrote a replay.",
+      "steps": [
+        "Download the preservation repository ZIP. Enter 2006\\robocraft-1.1.5 and use a portable Java 7 JDK.",
+        "Change to the server directory and run the match command. It uses the bundled configuration, bots, and maps."
+      ],
+      "command": "cd server\njava '-Drobocraft.serverEnabled=false' '-Drobocraft.displayEnabled=false' '-Drobocraft.throttleEnabled=false' '-Drobocraft.matchSaveEnabled=true' '-Drobocraft.matchSaveFilename=match.rms' -cp \"..\\teams;robocraft-1.1.5.jar;robocraft-bcel.jar\" robocraft.server.Server",
+      "note": "The original Java-only viewer uses the -d argument instead. The preserved native client binary targets PowerPC Mac."
+    },
+    "image": {
+      "file": "assets/images/2006.webp",
+      "url": "https://github.com/aiba/battlecode-history/tree/main/2006/robocraft-1.1.5",
+      "label": "Original RoboCraft renderer · local replay",
+      "alt": "RoboCraft robots move between hills and blue water in the original Java viewer"
+    }
+  },
+  {
+    "title": "RoboCraft",
+    "short": "Capture the flag as the arena contracts.",
+    "summary": "Protect your flag while attempting to take the opposing flag. The arena shrinks toward the end of the match.",
+    "winner": "CDG",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2005 backup ZIP",
+          "url": "backups/battlecode-2005.zip",
+          "note": "3.7 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "RoboCraft specifications (archive copy)",
+          "url": "assets/specs/2005-1.html"
+        },
+        {
+          "label": "RoboCraft specifications (original)",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html"
+        },
+        {
+          "label": "Java API",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable 32-bit Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_i686.zip"
+        },
+        {
+          "label": "RoboCraft 2.1.0 bundle",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/release/robocraft-2.1.0.tar.gz"
+        },
+        {
+          "label": "Official setup guide",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/software.html"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "Final tournament",
+          "url": "https://www.youtube.com/watch?v=wX4fDTwtxl8"
+        }
+      ],
+      "History": [
+        {
+          "label": "MIT OpenCourseWare project archive",
+          "url": "https://ocw.mit.edu/courses/6-370-robocraft-programming-competition-january-iap-2005/pages/projects/"
+        },
+        {
+          "label": "Preserved engine and viewer source",
+          "url": "https://github.com/aiba/battlecode-history/tree/main/2005"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2005"
+        }
+      ]
+    },
+    "year": 2005,
+    "specs": [
+      {
+        "label": "RoboCraft specifications",
+        "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html",
+        "file": "assets/specs/2005-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The original RoboCraft 2.1.0 engine completed a 3,953-round game on small.map with the bundled reference teams and Java 7.",
+      "steps": [
+        "Extract the original .tar.gz. Use the 32-bit Windows native libraries listed in MIT’s software guide and a matching 32-bit Java runtime.",
+        "Open the extracted folder and run the bundled Windows batch file. Keep the lib directory next to the JAR."
+      ],
+      "command": ".\\run-robocraft.bat",
+      "note": "The local test exercised the engine directly. The packaged Windows viewer uses 32-bit JOGL DLLs and needs matching 32-bit Java."
+    },
+    "image": {
+      "file": "assets/images/2005.webp",
+      "alt": "Blue and red robots around structures in RoboCraft",
+      "label": "Official RoboCraft rules screenshot",
+      "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html"
+    }
+  },
+  {
+    "title": "RoboCraft",
+    "short": "Hunt the enemy queen.",
+    "summary": "Teams of queens, soldiers, shooters, and flyers contested a shared arena. Victory came from destroying the opposing queen or leading the comparison at the time limit.",
+    "winner": "Team 19 · Joshua Marron and Dmitriy Rogozhnikov",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2004 backup ZIP",
+          "url": "backups/battlecode-2004.zip",
+          "note": "3.5 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "RoboCraft specifications (archive copy)",
+          "url": "assets/specs/2004-1.html"
+        },
+        {
+          "label": "RoboCraft specifications (original)",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/2004/www/specs/index.html"
+        },
+        {
+          "label": "Java API",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/2004/www/specs/javadoc/index.html"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 7 (Windows ZIP)",
+          "url": "https://cdn.azul.com/zulu/bin/zulu7.56.0.11-ca-jdk7.0.352-win_x64.zip"
+        },
+        {
+          "label": "RoboCraft 1.2.2 Java package",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/2004/www/specs/robocraft-1.2.2.jar"
+        },
+        {
+          "label": "Official setup guide",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/2004/www/specs/index.html#download"
+        },
+        {
+          "label": "Preserved engine source",
+          "url": "https://github.com/aiba/battlecode-history/tree/main/2004/engine"
+        }
+      ],
+      "Matches": [
+        {
+          "label": "RoboCraft 2004 final tournament",
+          "url": "https://www.youtube.com/watch?v=6jSaNKkPdhc"
+        }
+      ],
+      "History": [
+        {
+          "label": "Official final standings",
+          "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/2004/www/ranking.shtml.html"
+        }
+      ]
+    },
+    "year": 2004,
+    "specs": [
+      {
+        "label": "RoboCraft specifications",
+        "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/2004/www/specs/index.html",
+        "file": "assets/specs/2004-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "MIT’s original 1.2.2 package reached a Team A victory with the shipped sample bots and default map under Java 7.",
+      "steps": [
+        "Download the RoboCraft 1.2.2 Java package and extract it with jar xf robocraft-1.2.2.jar.",
+        "Change to the extracted robocraft-1.2.2 folder. A portable Java 7 JDK ran the bundled sample players and default map."
+      ],
+      "command": "java -cp \".;classes\" robocraft.MatchRunner --nographics --topspeed --noaudio",
+      "note": "Remove --nographics for the Swing map view. The engine printed the result and match statistics, then the legacy launcher stayed open."
+    },
+    "image": {
+      "file": "assets/images/2004.webp",
+      "alt": "RoboCraft robots fight around a wall and energon deposits",
+      "label": "Official RoboCraft rules screenshot",
+      "url": "https://web.mit.edu/6.370/mirror/robocraft.mit.edu/2004/www/specs/index.html"
+    }
+  },
+  {
+    "title": "RoboCraft",
+    "short": "Grow a hemlock near the destination.",
+    "summary": "Teams directed a colony to grow a mature hemlock as close as possible to the specified destination. The original simulator and winning entry survive in a participant’s archive.",
+    "winner": "Hyperbola",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2003 backup ZIP",
+          "url": "backups/battlecode-2003.zip",
+          "note": "0.1 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "RoboCraft specifications (archive copy)",
+          "url": "assets/specs/2003-1.html"
+        },
+        {
+          "label": "RoboCraft specifications (original)",
+          "url": "https://web.archive.org/web/20031206051040/http://web.mit.edu/ieee/6.370/2003/web/specs.shtml",
+          "note": "Wayback Machine · 2003-12-06"
+        },
+        {
+          "label": "Preserved official rules source",
+          "url": "https://raw.githubusercontent.com/aiba/battlecode-history/main/2003/engine/6.370/specs.shtml"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        },
+        {
+          "label": "Preserved simulator and configuration",
+          "url": "https://github.com/aiba/battlecode-history/tree/main/2003/engine/6.370"
+        },
+        {
+          "label": "Winning team’s bot",
+          "url": "https://github.com/aiba/battlecode-history/tree/main/2003/winning-team"
+        },
+        {
+          "label": "Original Java package",
+          "url": "https://codeload.github.com/aiba/battlecode-history/zip/refs/heads/main"
+        }
+      ],
+      "Matches": [],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2003"
+        }
+      ]
+    },
+    "year": 2003,
+    "specs": [
+      {
+        "label": "RoboCraft specifications",
+        "url": "https://web.archive.org/web/20031206051040/http://web.mit.edu/ieee/6.370/2003/web/specs.shtml",
+        "file": "assets/specs/2003-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Engine and original renderer tested on Windows",
+      "result": "The preserved 2003 engine ran for 837 cycles on Windows under Java 8, and its original renderer produced the gameplay still.",
+      "steps": [
+        "Download the preservation repository ZIP. Enter 2003\\engine\\6.370 and use a Java 8 JDK.",
+        "Use the two supplied sample teams in conf\\sim.conf. Replace the stock team entries with the two lines below before launching the Swing simulator."
+      ],
+      "command": "00,team00,team00,U,Black,Red,,,\n01,team2222,team2222,U,Black,Red,,,\n\n# Then in PowerShell\njava -cp \".;classes\" colony.simulator.SimClient",
+      "note": "The gameplay still comes from the stock statuary2.map and the bundled team00 and team2222 classes."
+    },
+    "image": {
+      "file": "assets/images/2003.webp",
+      "alt": "A match in the original RoboCraft renderer with blue water, green land and moving droids",
+      "label": "Match capture from the original RoboCraft simulator",
+      "url": "https://github.com/aiba/battlecode-history/tree/main/2003/engine/6.370"
+    }
+  },
+  {
+    "title": "RoboCraft",
+    "short": "Send droids to recover artifacts.",
+    "summary": "Teams programmed droids to retrieve artifacts. The team that collected more won, with average recovery time breaking ties.",
+    "winner": "Sons of Scion",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2002 backup ZIP",
+          "url": "backups/battlecode-2002.zip",
+          "note": "0.1 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "RoboCraft specifications (archive copy)",
+          "url": "assets/specs/2002-1.html"
+        },
+        {
+          "label": "RoboCraft specifications (original)",
+          "url": "https://web.archive.org/web/20180201041354/http://web.mit.edu/ieee/6.370/2002/web/specs.shtml",
+          "note": "Wayback Machine · 2018-02-01"
+        },
+        {
+          "label": "Archived original Java API",
+          "url": "https://web.archive.org/web/20170623213404/http://web.mit.edu/ieee/6.370/2002/web/javadocs/index.html",
+          "note": "Wayback Machine · 2017-06-23"
+        },
+        {
+          "label": "Contestant FAQ",
+          "url": "https://web.archive.org/web/20040125064530id_/http://web.mit.edu/ieee/6.370/2002/web/faq.shtml",
+          "note": "Original MIT contest record"
+        },
+        {
+          "label": "Official tournament rules",
+          "url": "https://web.archive.org/web/20040125064646id_/http://web.mit.edu/ieee/6.370/2002/web/rules.shtml",
+          "note": "Original MIT contest record"
+        }
+      ],
+      "Software": [],
+      "Matches": [
+        {
+          "label": "Archived tournament bracket",
+          "url": "https://web.archive.org/web/20040125064913id_/http://web.mit.edu/ieee/6.370/2002/web/bracket.shtml",
+          "note": "Wayback Machine · 2004-01-25"
+        },
+        {
+          "label": "Preliminary results",
+          "url": "https://web.archive.org/web/20040125064918id_/http://web.mit.edu/ieee/6.370/2002/web/prelims.shtml",
+          "note": "Original MIT contest record"
+        }
+      ],
+      "History": [
+        {
+          "label": "Archived season homepage",
+          "url": "https://web.archive.org/web/20040121004813id_/http://web.mit.edu/ieee/6.370/2002/web/",
+          "note": "Wayback Machine · 2004-01-21"
+        },
+        {
+          "label": "Season homepage",
+          "url": "https://web.archive.org/web/20040121004813/http://web.mit.edu/ieee/6.370/2002/web/",
+          "note": "Wayback Machine · 2004-01-21"
+        },
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2002"
+        },
+        {
+          "label": "Original 2002 calendar",
+          "url": "https://web.archive.org/web/20040125065036id_/http://web.mit.edu/ieee/6.370/2002/web/calendar.shtml",
+          "note": "Original MIT contest record"
+        },
+        {
+          "label": "Archived webcast pointer",
+          "url": "https://web.archive.org/web/20140209181434id_/http://web.mit.edu/webcast/6370-apc-30jan02-220k.ram",
+          "note": "The recovered reference points to a RealMedia stream whose media file remains missing."
+        }
+      ]
+    },
+    "year": 2002,
+    "specs": [
+      {
+        "label": "RoboCraft specifications",
+        "url": "https://web.archive.org/web/20180201041354/http://web.mit.edu/ieee/6.370/2002/web/specs.shtml",
+        "file": "assets/specs/2002-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Simulator package unavailable",
+      "result": "The original gameplay specifications, calendar, FAQ, contest rules and tournament results were recovered. The simulator binary and source package remain unrecovered.",
+      "steps": [
+        "Read the embedded specifications for the original bot API, configuration, and launch procedure.",
+        "If you have an original 6370.jar, keep its extracted classes and configuration together and follow that season’s guide."
+      ],
+      "command": "",
+      "note": ""
+    }
+  },
+  {
+    "title": "Konane",
+    "short": "Jump stones on a Hawaiian strategy board.",
+    "summary": "MIT’s inaugural competition used Konane, a two-player Hawaiian board game. Bots take turns jumping over opposing stones. The first player who cannot move loses.",
+    "winner": "MalamalamaWikiwiki",
+    "resources": {
+      "Local backup": [
+        {
+          "label": "Download the 2001 backup ZIP",
+          "url": "backups/battlecode-2001.zip",
+          "note": "0.1 MiB · local file"
+        }
+      ],
+      "Rules & API": [
+        {
+          "label": "Konane specifications (archive copy)",
+          "url": "assets/specs/2001-1.html"
+        },
+        {
+          "label": "Konane specifications (original)",
+          "url": "https://web.archive.org/web/20030831164625/http://web.mit.edu/ieee/6.370/2001/web/specifications.html",
+          "note": "Wayback Machine · 2003-08-31"
+        },
+        {
+          "label": "Original specifications",
+          "url": "https://web.archive.org/web/20030831164625/http://web.mit.edu/ieee/6.370/2001/web/specifications.html#description",
+          "note": "Wayback Machine · 2003-08-31"
+        }
+      ],
+      "Software": [
+        {
+          "label": "Archived Konane Java package",
+          "url": "https://web.archive.org/web/20040530222300id_/http://web.mit.edu/ieee/6.370/2001/web/konane.jar",
+          "note": "Wayback Machine · 2004-05-30"
+        },
+        {
+          "label": "Portable Java 8 (Windows ZIP)",
+          "url": "https://api.adoptium.net/v3/binary/latest/8/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+        }
+      ],
+      "Matches": [],
+      "History": [
+        {
+          "label": "MIT’s past years entry",
+          "url": "https://battlecode.org/past.html#y2001"
+        }
+      ]
+    },
+    "year": 2001,
+    "specs": [
+      {
+        "label": "Konane specifications",
+        "url": "https://web.archive.org/web/20030831164625/http://web.mit.edu/ieee/6.370/2001/web/specifications.html",
+        "file": "assets/specs/2001-1.html"
+      }
+    ],
+    "setup": {
+      "status": "Match verified on Windows",
+      "result": "The original MIT simulator completed a 23-move reference-vs-reference game on Windows with Java 8.",
+      "steps": [
+        "Download the archived Konane package from Downloads and use a Java 8 JDK.",
+        "Run these commands in the folder containing konane.jar. The simulator takes board width, height, per-player milliseconds, and the two bot package names."
+      ],
+      "command": "jar xf konane.jar\ncd konane\njava -cp classes simulator.Simulator 8 8 1000 reference reference",
+      "note": "The original simulator prints the board and moves in the terminal."
+    },
+    "image": {
+      "file": "assets/images/2001.webp",
+      "alt": "Board and a move printed by the original Konane simulator",
+      "label": "Match output from the original Konane simulator",
+      "url": "https://web.archive.org/web/20040530222300id_/http://web.mit.edu/ieee/6.370/2001/web/konane.jar"
+    }
+  }
+];

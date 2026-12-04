@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2023 · Battlecode specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://releases.battlecode.org/specs/battlecode23/3.0.15/specs.md.html" target="_blank" rel="noopener noreferrer">Battlecode specifications</a></p>
+    
+<h1 id="formal-specification">Formal specification</h1>
+<p><em>This is the formal specification of the Battlecode 2023 game.</em> Current version: <em>3.0.14</em></p>
+<p><strong>Welcome to Battlecode 2023: Tempest.</strong></p>
+<p>This is a high-level overview of this year's game. It is highly recommended to read this entire document before you begin writing bots.</p>
+<p><em>This document and the game it describes may be tweaked as the competition progresses. We'll try to keep changes to a minimum, but may have to make modifications to keep the game balanced. Any changes will be announced in the official Discord channel. You may find a Changelog at the bottom of this document.</em></p>
+<h1 id="background">Background</h1>
+<p>Lightning booms in the distance and mountains crack as they shift about. Rampant anomalies destroy the very fabric of reality, spurred by the misuse of mutation and alchemy. In a last ditch effort to save humanity, alchemists have torn open unstable portals to a new universe filled with beautiful floating islands and time-bending tempests.</p>
+<p>To anchor their dying universe to this bountiful world, humanity must take to the skies and explore the mysterious laws that govern them. But you are not alone – escapees from another reality have fled to this world as well and seek to take it for themselves. The battle of realities has begun, and only one will survive. </p>
+<h1 id="objective">Objective</h1>
+<p>In <strong>Battlecode: Tempest</strong>, you will write code to control your faction of robots, in a dangerous battle to conquer the sky islands of the world.</p>
+<p>The first faction to conquer 75% of the sky islands wins the battle. Islands are conquered by placing a reality anchor on them, and reality anchors are crafted at each factions headquarters. Each player begins with several headquarters which can create robots, craft anchors, and store resources.</p>
+<p>Good luck!</p>
+<h1 id="map-overview">Map overview</h1>
+<p>Each Battlecode game will be played on a map. The map is a discrete 2-dimensional rectangular grid, of size ranging between 20×20 and 60×60 inclusive. The bottom-left corner of the map will have coordinates (0, 0); coordinates increase East (right) and North (up). Coordinates on the map are represented as <code>MapLocation</code> objects holding the <code>x</code> and <code>y</code>  coordinates of the location.</p>
+<p>In order to prevent maps from favoring one player over another, it is guaranteed that the world is symmetric either by rotation or reflection.</p>
+<p><strong>Note that throughout this document there are mentions of “units” on the map. These units correspond to squared Euclidean distance. For example, a vision range of 36 units means that the robot can see a MapLocation within a circle of radius up to 6 tiles away.</strong></p>
+<h2 id="passability">Passability</h2>
+<p>Due to dangerous weather, each square of the map is marked as either impassable or passable. Impassable squares are covered by heavy storms and anomalous hurricanes, and cannot be moved into. Passable squares have clear skies, and can be freely moved through. These squares stay fixed throughout the game.</p>
+<h2 id="clouds-and-currents">Clouds and Currents</h2>
+<p>The magical winds contain time-bending properties that affect robots that pass through them. These winds cannot pass through impassable squares due to their anomalous weather. </p>
+<p>Time accelerating directional currents flow throughout the map, pushing robots in a specified direction. Robots in a current will be forced to move in the direction of the current at the end of the turn, applied after existing robot movement. Currents will usually appear together on the map in lines or other shapes. <strong>Each current must flow into a different square.</strong></p>
+<p>Time decelerating clouds also appear throughout the map, obscuring vision and slowing down robots within them. When a robot moves into a cloud, it becomes obscured, preventing enemy robots from seeing it with its normal vision radius. Instead, a vision range of 4 units is applied to sense obscured robots. Obscured robots also receive impaired vision, giving them a similar vision range of 4 units. While obscured robots can avoid detection, they receive an increase of 20% on their movement and action cooldowns (moving and acting more slowly), stacking with other time-bending effects. Movements and action cooldowns are defined further down. <strong>Clouds and currents cannot be on the same squares.</strong> </p>
+<p><strong>Note that all stacking of time-bending effects occurs additively.</strong></p>
+<h2 id="islands-headquarters-and-wells">Islands, Headquarters, and Wells</h2>
+<p>Certain areas of the map are designated as <em>sky islands</em>. Islands appear as groups of connected squares, each group composing a single island. To fully anchor your faction’s universe and win the game, your faction must have reality anchors on <strong>75%</strong> or more of the islands. Once this condition has been fulfilled, your faction will instantly win the game. Sky islands are passable squares. </p>
+<p>There will be between 4 and 35 (inclusive) sky islands spread across the map, and each island is guaranteed to have an area of at most 20.  </p>
+<p>Each team has 1-4 fixed <em>headquarters</em>. Headquarters cannot be moved or destroyed, as they hold the dimensional tears connecting universes. Robots and reality anchors are created at headquarters. <strong>Robots cannot move over headquarters</strong>. A headquarter cannot be located on a current. At the end of each round, headquarters deal 4 damage to every enemy robot within action radius.</p>
+<p><em>Resource wells</em> appear throughout the map and contain an infinite amount of a specific resource type. They cannot be moved or destroyed. No currents, headquarters, or impassable squares can be located on a well. <strong>Robots can travel over wells.</strong> </p>
+<h1 id="resources">Resources</h1>
+<p>The core resources are adamantium (Ad), mana (Mn), and elixir (Ex). Each headquarter has its own isolated stockpile of these resources, and constructing robots/reality anchors subtracts from this stockpile. Collecting and bringing back resources for your headquarters enables you to amass a larger and more powerful army of robots. <strong>Resources are not automatically usable when a carrier collects them - they must be carried back to a headquarter.</strong></p>
+<p>There are resource wells scattered around the map, each of a specific resource type. Wells contain an infinite amount of their specified resource, which can be drawn from them by carrier robots located on the well or one of the 8 neighboring squares. Elixir wells do not naturally spawn. Each headquarter will have at least one adamantium well located within 100 units of them. All maps are guaranteed to have at least one adamantium well and one mana well. </p>
+<p>Wells will undergo a transformation if the proper conditions are met. By default, carriers can collect from wells at a rate of 1 kg/action. If 1400 kg of the same resource is thrown into the well (adamantium for an adamantium well, etc.), the well will upgrade, allowing carriers to draw from them at a higher rate of 3 kg/action. Alternatively, if 600 kg of the opposite resource is thrown into the well, the well will transform into an elixir well. Note that only adamantium and mana wells can transform into elixir wells, and the new elixir well will no longer produce its original resource. </p>
+<p>For any given map, wells of a specific type cannot constitute more than 4% of the map’s area. It is also guaranteed that all Adamantium wells will be located within 100 units of a Mana well and vice versa. </p>
+<p>Every 5 rounds, each headquarter will naturally produce 6 kg of adamantium and 6 kg of mana, automatically adding these resources to its reserves. Both teams start the game with 200 kg of adamantium and 200 kg of mana in each headquarter. Resource costs for robot construction can be found in the in-depth section further below.</p>
+<h1 id="robots">Robots</h1>
+<p>The Battlecode world involves many robots of different kinds. All robots can perform actions such as moving, sensing, and communicating with each other. In each battle, your robots will face one opposing enemy team.</p>
+<p>The game is turn-based and divided into <strong>rounds</strong>. In each round, every robot gets a <strong>turn</strong> in which it gets a chance to run code and take actions. Code that a robot runs costs <strong>bytecodes</strong>, a measure of computational resources. A robot only has a predetermined amount of bytecodes available per turn, after which the robot's turn is immediately ended and computations are resumed on its next turn. If your robot has finished its turn, it should call <code>Clock.yield()</code> to wait for the next turn to begin.</p>
+<p>All robots have a certain amount of HP (also known as hitpoints, health, life, or such). When a robot's HP reaches zero, the robot is immediately removed from the game.</p>
+<p>Robots are assigned unique random IDs no smaller than 10,000, except for your headquarters.</p>
+<p>Robots interact with only their nearby surroundings through sensing, moving, and special abilities. Each robot runs an independent copy of your code. Robots will be unable to share static variables (they will each have their own copy), because they are run in separate JVMs.</p>
+<p>Two or more robots may not be on the same square. When their movement cooldown is over, robots can move onto any of the 8 neighboring squares. </p>
+<h2 id="headquarters">Headquarters</h2>
+<p>Headquarters store resources, spawn robots, and create reality anchors. Each headquarter can store an infinite amount of resources and anchors. Headquarters can spawn robots using their stored resources within an action radius defined in <strong>Robots in-depth</strong>, and carriers can deposit and receive resources and anchors when located on one of the eight neighboring squares. Headquarters cannot be moved, created, or destroyed.</p>
+<h2 id="carriers">Carriers</h2>
+<p>Carriers are produced with 50 kg of Ad. Upon creation, their inventory is empty. They can hold a maximum of 40 kg of material. The movement speed of a Carrier is dependent on the quantity the robot is carrying. Specifically, when a Carrier stores $m$ kg of materials, its movement cooldown is $\left\lfloor\left(5+\frac{3m}{8}\right)\right\rfloor$</p>
+<p>Carriers are the only robots that can move resources and anchors and interact with resource wells, headquarters, and sky islands. The range and rate at which they can interact with these depends on the material and target – see the Resource Wells, Headquarters, and Reality Anchors sections for more info. </p>
+<p>Carriers can also throw resources to attack. This attack strikes an enemy in the targeted location with damage proportional to the quantity of resources thrown. When throwing $m$ kg of resource, the damage dealt is $\left\lfloor\left(\frac{5m}{4}\right)\right\rfloor$. This attack can hit obscured robots even if they are out of vision. The thrown resources fall into the void, lost forever.</p>
+<h2 id="signal-amplifiers">Signal Amplifiers</h2>
+<p>Signal amplifiers are produced with 30 kg of adamantium and 15 kg of mana. They allow nearby team robots within 20 units (see our sensing/vision section for distance details) to write to their faction’s shared array. Robots not within range of a signal amplifier or other signal boosting square can read from their shared array but cannot write to the array.</p>
+<h2 id="launchers">Launchers</h2>
+<p>Launchers are produced with 45 kg of mana. They can deal damage to enemy robots by targeting a square within 16 units to attack. This attack can hit obscured robots even if they are out of vision. </p>
+<h2 id="temporal-destabilizers">Temporal Destabilizers</h2>
+<p>Temporal destabilizers are produced with 200 kg of elixir. Destabilizers can select a square within 13 units of them to attack. Once a square has been selected, destabilizers slow down time to all squares within 15 units of the square, applying a 10% increase on all base future robot cooldowns. This effect lasts for 5 turns, after which damage is dealt to all enemies in the affected area. This effect can stack up to 2 times (a max of 2 total destabilizers can impact a square). This attack can hit obscured robots even if they are out of vision. </p>
+<h2 id="temporal-boosters">Temporal Boosters</h2>
+<p>Temporal boosters are produced with 150 kg of elixir. Boosters can accelerate time around them by boosting, allowing ally robots to move and act faster than normal. Specifically, their boost ability applies a 10% tick reduction to all base ally robot cooldowns within 20 units of the booster for the next 10 turns. Note that the boosted location is fixed around the location the boost was applied, and does not move with the booster. This effect can stack up to 3 times with itself (a max of 3 total boosters can impact a square). </p>
+<h1 id="reality-anchors">Reality Anchors</h1>
+<p>Reality anchors are the devices used to control sky islands. Anchors are manufactured at headquarters. Upon being manufactured, reality anchors will be placed within the headquarter’s storage. A carrier robot must then retrieve it from the headquarters and bring it to the island to conquer it. To place an anchor onto an island, the carrier robot must occupy a square on the island. Once placed, the reality anchor will apply to the entire island; i.e. the entire island will be anchored. </p>
+<p>Reality anchors are 40 kg, meaning that carriers cannot carry any other items when holding an anchor. There are two types of anchors: Standard Anchors and Accelerating Anchors.</p>
+<p>Standard Anchors are crafted with 80 kg of adamantium and 80 kg of mana. Accelerating Anchors function similarly to Standard Anchors, but decrease surrounding ally robot cooldowns by 15%. This decrease affects all ally robot within 4 units of the island. These anchors are crafted with 300 kg of elixir. The boosting effects take place once the anchor has been placed and <strong>does not stack with itself</strong>.</p>
+<p>Standard anchors have a max health of 250 while accelerating anchors have a max health of 750. Once an anchor's health has been reduced to 0 the anchor is removed and the opposing team can place their own anchor on the island. At the end of each turn each anchor's health will change based on the occupancy of the island the anchor is planted on as follows: $\text{(% island occupied by placing team)} - \text{(% island occupied by opponent)}$. The health of an anchor can never increase past the initial max health of that type of anchor.</p>
+<p>Allied robots within 4 units of a controlled island get healed every round, at the end of the round. Standard Anchors heal 4 health, while Accelerating Anchors heal 6 health. Allied robots will not get healed on the turn that teams lose control of an island. Note that healing from controlled islands stacks.</p>
+<p>Teams can place an anchor on top of an island they already control, overriding their last anchor. The new anchor will be at full health, regardless of the health of the past anchor. The same anchor type does not need to be used to override. Note that overriding an anchor on an already controlled island does not contribute towards the total number of anchors placed tiebreaker described later on.</p>
+<h1 id="communication">Communication</h1>
+<p>Robots can only see their immediate surroundings and are independently controlled by copies of your code, making coordination very challenging. You will be unable to share any variables between them; note that even static variables will not be shared, as each robot will receive its own copy.</p>
+<p>To communicate between robots, alchemists from your home universe have developed a system to allow robots to read and write from a shared array of 64 non-negative integers strictly less than $2^{16}$. Array values persist across turns; ie. they are not reset. </p>
+<p>However, magic lingering in the winds has unexpectedly interfered with communication. While all robots can still read from the shared array for a specified bytecode cost, robots that stray too far from their headquarters and anchored islands cannot write to the array. To combat this interference, alchemists have developed powerful signal amplifier robots that allow nearby robots to write to the shared array. Robots must be within 20 units of a signal amplifier from their team, 4 units from an island with a planted reality anchor from their team, or 9 units from one of their headquarters to write to the shared array.  </p>
+<h1 id="sensing-and-vision">Sensing and Vision</h1>
+<p>A robot can “sense” a square if the square is within the robot's sight range. Vision is <strong>not</strong> shared between robots, so a robot cannot necessarily sense information that is in sight range of a different robot.</p>
+<p>Sensing range is measured in squared units (Euclidean distance squared). For squares within the sensing range, robots can sense robots, resource wells, terrain (clouds, currents, and impassibility), and the current timeflow (given as a multiplier to cooldown). They can sense the type of robot and the type of resource well. You can check whether a square within range is on the map using <code>onTheMap()</code>.</p>
+<p>Clouds obscure squares from the default vision radius. To sense these squares, a separate obscured vision of 4 units is applied. </p>
+<h1 id="victory-and-tiebreaks">Victory and Tiebreaks</h1>
+<p>To win <strong>Battlecode: Tempest</strong>, your objective is to conquer 75% or more of all sky islands. The first team to succeed at this immediately wins. Sky islands must be captured all at once; if a team has conquered 75% islands at independent points in time but no longer controls them, this condition is not satisfied. </p>
+<p>Games must end in finite amounts of time. If games do not end by round 2000, the following tiebreakers are applied in order to determine the stronger team.</p>
+<ol>
+<li>The team with more sky islands captured.</li>
+<li>The team with more reality anchors placed in total throughout the round (regardless of if they were destroyed or not).</li>
+<li>The team with a greater amount of elixir (added up across all headquarters and carriers).</li>
+<li>The team with a greater amount of mana (added up across all headquarters and carriers).</li>
+<li>The team with a greater amount of adamantium (added up across all headquarters and carriers).</li>
+<li>A uniformly random team will be selected.</li>
+</ol>
+<h1 id="actions-and-cooldowns">Actions and Cooldowns</h1>
+<p>Robots perform actions to interact with the game world, most of which cannot be performed multiple times in a single turn or in a short period of time. These actions are:</p>
+<ul>
+<li>Attacking. Attacking can only be done if the robot's action cooldown is less than 10 (can check with the <code>isActionReady()</code> method), the robot type is one that can attack, and the robot has the relevant resources required to attack (if it is a carrier). Attacking can be performed by calling the <code>attack()</code> method. This targets a particular square, damaging an enemy robot if they are located on the square. This increases the robot's action cooldown as determined by the robot type.</li>
+<li>Moving. Moving can only be done if the robot's movement cooldown is less than 10 (can check with the <code>isMovementReady()</code> method) and if the ending square is unoccupied and passible. Moving can be performed by calling the <code>move()</code> method. This moves the robot in the specified direction. This increases the robot's movement cooldown as determined by the robot type. If you wish to check whether a move is valid, you can use the <code>canMove()</code> method. </li>
+<li>Collection. Carriers can collect resources if the robot’s action cooldown is less than 10 (can check with the <code>isActionReady()</code> method), and can be performed by calling the <code>collectResource()</code> method. This extracts resources from the targeted resource well and adds it to the carrier’s inventory according to the level of the well. This increases the robot's action cooldown as specified in the robot details.</li>
+<li>Transferring. Carriers can transfer resources or anchors if the robot’s action cooldown is less than 10 (can check with the <code>isActionReady()</code> method), and can be performed by calling the <code>transferResource()</code> or <code>transferAnchor()</code> method. This transfers the specified amount of material to the target and removes it to the carrier’s inventory. If the given quantity is negative, the robot instead removes the specified materials. This increases the robot's action cooldown as specified in the robot details.</li>
+<li>Anchoring. Carriers can place anchors if the robot’s action cooldown is less than 10 (can check with the <code>isActionReady()</code> method), and can be performed by calling the <code>placeAnchor()</code> method. This places the held anchor on the sky island occupied by the robot and removes it to the carrier’s inventory. This increases the robot’s action cooldown as specified in robot details.</li>
+<li>Boosting. Temporal boosters can accelerate time around them, but only when their action cooldown is less than 10 (can check with the <code>isActionReady()</code> method), and can be performed by calling the <code>boost()</code> method. This increases the robot’s action cooldown as specified in robot details. </li>
+<li>Destabilizing. Temporal destabilizers can decelerate time and deal damage around a specified location, but only when their action cooldown is less than 10 (can check with the <code>isActionReady()</code> method), and can be performed by calling the <code>destabilize()</code> method. This targets a particular location. This increases the robot’s action cooldown as specified in robot details.</li>
+<li>Spawning. Headquarters can spawn robots, but only when their action cooldown is less than 10 (can check with the <code>isActionReady()</code> method), and can be performed by calling the <code>buildRobot()</code> method. This deducts the cost of the robot from the headquarter’s stockpile, then creates one robot of the specified type in the specified square. </li>
+<li>Crafting. Headquarters can craft anchors and hold them in their storage. This increases the headquarter’s action cooldown as specified in robot details. </li>
+<li>Communicating. All robots can read the team array by calling <code>readSharedArray()</code>, for standard Java bytecode costs. Robots satisfying the communication requirements can also update the contents of the shared array with <code>writeSharedArray()</code>, which incurs a flat bytecode cost of 75 bytecodes per write.</li>
+<li>Disintegrating. Any robot can call the <code>disintegrate()</code> method. This immediately destroys the robot that calls it.</li>
+</ul>
+<p><strong>After every turn, the movement and action cooldowns of all robots are decremented by 10.</strong></p>
+<h1 id="robots-in-depth">Robots in-depth</h1>
+<p>All robots can read from the shared team array. Robots satisfying the proper communication requirements can also write to the array. </p>
+<p>Attack and vision ranges are squared Euclidean distances. A vision range of 36 means that the robot can see a MapLocation within a circle of radius up to 6 tiles away.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Headquarter</th>
+<th>Carrier</th>
+<th>Launcher</th>
+<th>Destabilizer</th>
+<th>Booster</th>
+<th>Amplifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost</td>
+<td>N/A</td>
+<td>50 Ad</td>
+<td>45 Mn</td>
+<td>200 Ex</td>
+<td>150 Ex</td>
+<td>30 Ad, 15 Mn</td>
+</tr>
+<tr>
+<td>Cooldown / action</td>
+<td>2</td>
+<td>10</td>
+<td>10</td>
+<td>70</td>
+<td>140</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Cooldown / move</td>
+<td>N/A</td>
+<td>$\left\lfloor\left(5+\frac{3m}{8}\right)\right\rfloor$</td>
+<td>20</td>
+<td>20</td>
+<td>25</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Health</td>
+<td>N/A</td>
+<td>150</td>
+<td>200</td>
+<td>300</td>
+<td>400</td>
+<td>120</td>
+</tr>
+<tr>
+<td>Attack</td>
+<td>4</td>
+<td>$\left\lfloor\left(\frac{5m}{4}\right)\right\rfloor$</td>
+<td>20</td>
+<td>50</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Action radius</td>
+<td>9</td>
+<td>9</td>
+<td>16</td>
+<td>13</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Vision radius</td>
+<td>34</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>34</td>
+</tr>
+<tr>
+<td>Bytecode limit</td>
+<td>20,000</td>
+<td>12,500</td>
+<td>10,000</td>
+<td>10,000</td>
+<td>10,000</td>
+<td>10,000</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Headquarter: the central headquarters. Can spawn robots, build anchors, and store materials. Deals damage to all surrounding enemy robots at the end of each round.</li>
+<li>Carrier: the material moving robot. Can extract resources from wells, carry resources and anchors, plant anchors, and throw resources. </li>
+<li>Launcher: the general-purpose attack robot. Can attack a single robot in a specified location. </li>
+<li>Destabilizer: the offensive time manipulator. Can debuff enemy robots and attack groups of them.</li>
+<li>Booster: the supporting time manipulator. Can buff nearby ally robots. </li>
+<li>Amplifier: the communication essential. Allows nearby robots to write messages.</li>
+</ul>
+<h1 id="bytecode-limits">Bytecode Limits</h1>
+<p>Robots are also very limited in the amount of computation they are allowed to perform per turn. Bytecodes are a convenient measure of computation in languages like Java, where one Java bytecode corresponds roughly to one basic operation such as "subtract" or "get field", and a single line of code generally contains several bytecodes (for details see <a href="http://en.wikipedia.org/wiki/Java_bytecode" rel="noopener noreferrer" target="_blank">here</a>). Because bytecodes are a feature of the compiled code itself, the same program will always compile to the same bytecodes and thus take the same amount of computation on the same inputs. This is great, because it allows us to avoid using time as a measure of computation, which leads to problems such as nondeterminism. With bytecode cutoffs, re-running the same match between the same bots produces exactly the same results - a feature you will find very useful for debugging.</p>
+<p>Every round each robot sequentially takes its turn. If a robot attempts to exceed its bytecode limit (usually unexpectedly, if you have too big of a loop or something), its computation will be paused and then resumed at exactly that point next turn. The code will resume running just fine, but this can cause problems if, for example, you check if a tile is empty, then the robot is cut off and the others take their turns, and then you attempt to move into a now-occupied tile. Instead, use the <code>Clock.yield()</code> function to end a robot's turn. This will pause computation where you choose, and resume on the next line next turn.</p>
+<p>The per-turn bytecode limits for various robots are as follows:</p>
+<ul>
+<li>Headquarter: 20,000</li>
+<li>Carrier: 12,500</li>
+<li>Amplifier, Booster, Destabilizer, Launcher: 10,000</li>
+</ul>
+<p>Some standard functions such as the math library and sensing functions have fixed bytecode costs, available <a href="https://github.com/battlecode/battlecode23/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/MethodCosts.txt" rel="noopener noreferrer" target="_blank">here</a>. More details on this at the end of the spec.</p>
+<h1 id="appendix-other-resources-and-utilities">Appendix: Other resources and utilities</h1>
+<h2 id="sample-player"><strong>Sample player</strong></h2>
+<p>examplefuncsplayer, a simple player which performs various game actions, is included with battlecode. It includes helpful comments and is a template you can use to see what <code>RobotPlayer</code> files should look like.</p>
+<p>If you are interested, you may find the full game engine implementation <a href="https://github.com/battlecode/battlecode23/tree/master/engine" rel="noopener noreferrer" target="_blank">here</a>. This is not at all required, but may be helpful if you are curious about the engine's implementation specifics.</p>
+<h2 id="debugging"><strong>Debugging</strong></h2>
+<p>Debugging is extremely important. See the debugging tips to learn about our useful debug tools.</p>
+<h2 id="monitoring"><strong>Monitoring</strong></h2>
+<p>The <code>Clock</code> class provides a way to identify the current round (<code>rc.getRoundNum()</code>), and how many bytecodes have been executed during the current round (<code>Clock.getBytecodeNum()</code>).</p>
+<h2 id="gameactionexceptions"><strong>GameActionExceptions</strong></h2>
+<p><code>GameActionException</code>s are thrown when something cannot be done. It is often the result of illegal actions such as moving onto another robot, or an unexpected round change in your code. Thus, you must write your player defensively and handle <code>GameActionException</code>s judiciously. You should also be prepared for any ability to fail and make sure that this has as little effect as possible on the control flow of your program.</p>
+<p>Throwing any <code>Exception</code>s cause a bytecode penalty of 500 bytecodes. Unhandled exceptions may paralyze your robot.</p>
+<h2 id="complete-documentation"><strong>Complete documentation</strong></h2>
+<p>Every function you could possibly use to interact with the game can be found in our javadocs.</p>
+<h1 id="appendix-other-restrictions">Appendix: Other restrictions</h1>
+<h2 id="java-language-usage"><strong>Java language usage</strong></h2>
+<p>Players may use classes from any of the packages listed in <a href="https://github.com/battlecode/battlecode23/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/AllowedPackages.txt" rel="noopener noreferrer" target="_blank">AllowedPackages.txt</a>, except for classes listed in <a href="https://github.com/battlecode/battlecode23/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/DisallowedClasses.txt" rel="noopener noreferrer" target="_blank">DisallowedPackages.txt</a>. These files can be found here.</p>
+<p>Furthermore, the following restrictions apply:</p>
+<p><code>Object.wait</code>, <code>Object.notify</code>, <code>Object.notifyAll</code>, <code>Class.forName</code>, and <code>String.intern</code> are not allowed. <code>java.lang.System</code> only supports <code>out</code>, <code>arraycopy</code>, and <code>getProperty</code>. Furthermore, <code>getProperty</code> can only be used to get properties with names beginning with <code>"bc.testing."</code>. <code>java.io.PrintStream</code> may not be used to open files.</p>
+<p>Note that violating any of the above restrictions will cause the robots to explode when run, even if the source files compile without problems.</p>
+<h2 id="memory-usage"><strong>Memory usage</strong></h2>
+<p>Robots must keep their memory usage reasonable. If a robot uses more than 8 Mb of heap space during a tournament or scrimmage match, the robot may explode.</p>
+<h2 id="more-information-on-bytecode-costs"><strong>More information on bytecode costs</strong></h2>
+<p>Classes in <code>java.util</code>, <code>java.math</code>, and scala and their subpackages are bytecode counted as if they were your own code. The following functions in <code>java.lang</code> are also bytecode counted as if they were your own code.</p>
+<p><code>Math.random 
+ StrictMath.random 
+ String.matches 
+ String.replaceAll 
+ String.replaceFirst 
+ String.split</code></p>
+<p>The function <code>System.arraycopy</code> costs one bytecode for each element copied. All other functions have a fixed bytecode cost. These costs are listed in the <a href="https://github.com/battlecode/battlecode23/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/MethodCosts.txt" rel="noopener noreferrer" target="_blank"><code>MethodCosts.txt</code> file</a>. Methods not listed are free. The bytecode costs of <code>battlecode.common</code> functions are also listed in the javadoc.</p>
+<p>Basic operations like integer comparison and array indexing cost small numbers of bytecodes each.</p>
+<p>Bytecodes relating to the creation of arrays (specifically <code>NEWARRAY</code>, <code>ANEWARRAY</code>, and <code>MULTIANEWARRAY</code>; see <a href="https://en.wikipedia.org/wiki/Java_bytecode_instruction_listings" rel="noopener noreferrer" target="_blank">here</a> for reference) have an effective cost greater than a single bytecode. This is because these instructions, although they are represented as a single bytecode, can be vastly more expensive than other instructions in terms of computational cost. To remedy this, these instructions have a bytecode cost equal to the total length of the instantiated array. Note that this should have minimal impact on the typical team, and is only intended to prevent teams from repeatedly instantiating excessively large arrays.</p>
+<h1 id="appendix-lingering-questions-and-clarifications">Appendix: Lingering questions and clarifications</h1>
+<p>If something is unclear, direct your questions to our Discord where other people may have the same question. We'll update this spec as the competition progresses.</p>
+<h1 id="appendix-changelog">Appendix: Changelog</h1>
+<ul>
+<li><p>Version 3.0.13 (February 2, 2023) </p>
+<ul>
+<li>Previous cloud sensing fixed checked the incorrect location when determining radius: fixed</li>
+</ul></li>
+<li><p>Version 3.0.12 (February 1, 2023) </p>
+<ul>
+<li>Fixed sensing clouds within clouds to reduce vision radius</li>
+<li>Added Newbie/HS qualifier maps</li>
+</ul></li>
+<li><p>Version 3.0.10 (January 31, 2023) </p>
+<ul>
+<li>Released US Qualifier maps to public in client</li>
+</ul></li>
+<li><p>Version 3.0.9 (January 31, 2023)</p>
+<ul>
+<li>Released US Qualifier maps to public in engine</li>
+</ul></li>
+<li><p>Version 3.0.5 (January 29, 2023)</p>
+<ul>
+<li>Fix Repetition and Sakura maps</li>
+</ul></li>
+<li><p>Version 3.0.4 (January 28, 2023)</p>
+<ul>
+<li>International qualifiers map release</li>
+</ul></li>
+<li><p>Version 3.0.2 (January 26, 2023)</p>
+<ul>
+<li>Engine Fixes:
+<ul>
+<li>Carriers should now be able to attack using a held anchor</li>
+<li>Wells can no longer be upgraded using the wrong resource </li>
+</ul></li>
+</ul></li>
+<li><p>Version 3.0.1 (January 25, 2023)</p>
+<ul>
+<li>Internal release for mystery tournament</li>
+<li>Fixed spec changelog formatting</li>
+</ul></li>
+<li><p>Version 3.0.0 (January 24, 2023)</p>
+<ul>
+<li>Island/Anchor Buffs (island healing was too weak last patch, and very few teams found advantages in capturing and defending islands):
+<ul>
+<li>Healing affects all robots within 4 radius squared of an island</li>
+<li>Healing per turn increased from 1, 2 --&gt; 4, 6 for standard and accelerating anchors respectively</li>
+<li>Standard anchor cost reduced from 100 Ad, 100 Mn --&gt; 80 Ad, 80 Mn</li>
+</ul></li>
+<li>Launcher Nerfs (early game launcher rushes were too strong, so we'll be decreasing their damage and increasing their quantity to allow for longer combat):
+<ul>
+<li>Launcher damage decreased from 40 --&gt; 20</li>
+<li>Launcher move cooldown reverted from 15 --&gt; 20</li>
+<li>Launcher cost decreased from 60 Mn --&gt; 45 Mn</li>
+</ul></li>
+<li>Amplifier Buffs (amplifiers saw little use outside of the finals, so we intend to decrease the resources lost from creating an amplifier)
+<ul>
+<li>Amplifier cost decreased from 30 Ad, 30 Mn --&gt; 30 Ad, 15 Mn</li>
+</ul></li>
+<li>Carrier Revert (carrier action cooldown changes were unintuitive, so we intend to revert them to their past cooldowns)
+<ul>
+<li>Carrier cooldown reverted from 8 --&gt; 10</li>
+</ul></li>
+<li>Well Buffs (upgrading and converting wells was difficult due to achieve due to their high costs)
+<ul>
+<li>Elixir conversion cost decreased from 700 --&gt; 600</li>
+<li>Well upgrade cost decreased from 1700 --&gt; 1400</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.6 (January 24, 2023)</p>
+<ul>
+<li>Renamed Checkmate2 in Sprint 2 maps</li>
+</ul></li>
+<li><p>Version 2.0.5 (January 24, 2023)</p>
+<ul>
+<li>Fixed Checkmate in Sprint 2 maps</li>
+</ul></li>
+<li><p>Version 2.0.4 (January 23, 2023)</p>
+<ul>
+<li>Adding Sprint 2 maps</li>
+</ul></li>
+<li><p>Version 2.0.3 (January 20, 2023)</p>
+<ul>
+<li>Released additional maps with more clouds</li>
+<li>Client Fixes:
+<ul>
+<li>Currents now display direction in map editor</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.2 (January 19, 2023)</p>
+<ul>
+<li>Spec Fixes:
+<ul>
+<li>Anchor healing frequency fixed</li>
+<li>Headquarter cooldown fixed in table</li>
+<li>Passive resource gain number fixed</li>
+</ul></li>
+<li>Engine Fixes:
+<ul>
+<li>Fix bug in checking islands held win condition</li>
+<li>Carrier attacks correctly deduct resources from teamInfo</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.1 (January 18, 2023)</p>
+<ul>
+<li>Balance Changes:
+<ul>
+<li>Anchor healing frequency every 3 turns --&gt; 1 turn</li>
+<li>Passive headquarter resource increase from 2 Ad, 2 Mn --&gt; 6 Ad, 6 Mn</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.0 (January 18, 2023) - Post Sprint 1 Rebalancing</p>
+<ul>
+<li>Balance Changes:
+<ul>
+<li>All health and damage multiplied by 10 (except amplifier health)
+<ul>
+<li>Amplifier health 40 --&gt; 120</li>
+</ul></li>
+<li>Controlled islands heal ally robots 1 health every 3 rounds for standard anchors, 2 health every 3 rounds for accelerating anchors</li>
+<li>Headquarters do 4 damage to all enemy robots within action radius at the end of each round</li>
+<li>Carrier bytecode limit 10000 --&gt; 12500, Amplifier bytecode limit 7500 --&gt; 10000</li>
+<li>senseMapInfo bytecode cost 10 --&gt; 5, senseNearbyMapInfos 200 --&gt; 100, all MapInfo methods which previously cost 5 bytecode lowered to 2</li>
+<li>canAttack bytecode cost 10 --&gt; 5, senseRobotAtLocation 25 --&gt; 15</li>
+<li>Carrier maximum damage 80 --&gt; 50</li>
+<li>Amplifier build cost 40 Ad, 40 Mn --&gt; 30 Ad, 30 Mn</li>
+<li>Launcher damage 60 --&gt; 30</li>
+<li>Launcher movement cooldown 20 --&gt; 15</li>
+<li>GameConstants.WELL<em>STANDARD</em>RATE 2 --&gt; 1</li>
+<li>GameConstants.WELL<em>ACCELERATED</em>RATE 6 --&gt; 3</li>
+<li>Carrier action cooldown 10 --&gt; 8</li>
+<li>Headquarter action cooldown 10 --&gt; 2</li>
+<li>Change guarantee on adamantium wells: at least one well will be within 100 units of EACH HQ
+<ul>
+<li>Modified AllElements, ArtistRendition and Pit maps to satisfy the new constraints</li>
+</ul></li>
+<li>Increase minimum opposite well distance from 81 --&gt; 100</li>
+<li>GameConstants.UPGRADE<em>TO</em>ELIXIR 1000 --&gt; 700</li>
+<li>GameConstants.UPGRADE<em>WELL</em>AMOUNT 2400 --&gt; 1700</li>
+</ul></li>
+<li>Engine Fixes:
+<ul>
+<li>Changed canAttack and attack to succeed but deal no damage to empty locations, friendly robots, and headquarters to prevent detecting obscured robots</li>
+<li>Removed carriers' held resources being counted twice for use in tiebreakers  </li>
+<li>Removed deprecated methods (senseCooldownMultiplier, senseDestabilizeTurns, senseBoostTurns)</li>
+<li>Fixed spec of onTheMap</li>
+<li>getAllLocationsWithinRadiusSquared now correctly supports -1</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.3.7 (January 17, 2023)</p>
+<ul>
+<li>Display sprint 1 maps in client</li>
+</ul></li>
+<li><p>Version 1.3.6 (January 17, 2023)</p>
+<ul>
+<li>Released sprint 1 maps</li>
+<li>Engine Fixes:
+<ul>
+<li>Fixed assertion that is getting compiled out</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.3.5 (January 17, 2023)</p>
+<ul>
+<li>Non-essential update for competitors but critical for infrastructure:
+<ul>
+<li>Modify tournament mode in client for new infrastructure</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.3.4 (January 17, 2023)</p>
+<ul>
+<li>Non-essential update for competitors but critical for infrastructure:
+<ul>
+<li>Fix a broken release by starting afresh.</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.3.3 (January 17, 2023)</p>
+<ul>
+<li>Engine Fixes:
+<ul>
+<li>Fixed more bugs with boosts from accelerating anchors</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.3.2 (January 16, 2023)</p>
+<ul>
+<li>Spec Fixes:
+<ul>
+<li>Documented replacing ally anchor behaviors (actually this time)</li>
+<li>Fix README link</li>
+</ul></li>
+<li>Engine Fixes:
+<ul>
+<li>Fixed bug where removing accelerating anchors caused exceptions</li>
+<li>Illegal robots no longer auto forfeit future games in series</li>
+</ul></li>
+<li>Client Fixes:
+<ul>
+<li>Lower opacity of effects</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.3.1 (January 15, 2023)</p>
+<ul>
+<li>Engine Fixes:
+<ul>
+<li>Fixed headquarter colors being reversed when teams are reversed (from alternateOrder)</li>
+<li>Fixed issue in checking maps with islands on edges</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.3.0 (January 15, 2023)</p>
+<ul>
+<li>Spec Fixes:
+<ul>
+<li>Clarified that clouds change vision radius to 4 units</li>
+</ul></li>
+<li>Engine Fixes:
+<ul>
+<li>Added check for islands being continuous for map to be valid (old maps may need to be recreated)</li>
+<li>Removed exception throw in onTheMap</li>
+<li>Fixed exception print in examplefuncsplayer</li>
+<li>Added senseCloud and senseNearbyCloudLocations methods which allow sensing of visible clouds</li>
+<li>Fixed destabilizer damage</li>
+<li>Fixed updating teamInfo counts for resources</li>
+<li>Added alternateOrder option to gradle, when enabled this option will mean if multiple consecutive maps are played then teams will swap turn order</li>
+<li>Changed error message to current version number :)</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.4 (January 13, 2023)</p>
+<ul>
+<li>Engine Fixes:
+<ul>
+<li>Fixed the spelling of getCooldownMultiplier</li>
+<li>Removed getAnchor from the default RobotPlayer</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.3 (January 13, 2023)</p>
+<ul>
+<li>Non-essential update for competitors but critical for infrastructure:
+<ul>
+<li>Remove verbose deprecation output. Method deprecation will be re-documented in the future.</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.2 (January 12, 2023)</p>
+<ul>
+<li>Spec Fixes:
+<ul>
+<li>Documented behavior of replacing ally anchors on islands</li>
+</ul></li>
+<li>Engine Fixes: 
+<ul>
+<li>Reduced bytecode of isLocationOccupied to 5 to match senseRobotAtLocation</li>
+<li>Added deprecation messages in outdated methods</li>
+<li>getAnchor now throws exception if not called by carrier</li>
+<li>Carriers can no longer utilize collectResource to obtain negative inventory</li>
+<li>Gradle now has the option to remove map validation</li>
+</ul></li>
+<li>Client Fixes:
+<ul>
+<li>islandIDs no longer clue you in on where other islands are ;)</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.1 (January 11, 2023)</p>
+<ul>
+<li>Spec Fixes:
+<ul>
+<li>Updated new well rates in general spec</li>
+</ul></li>
+<li>Engine Fixes:
+<ul>
+<li>MapInfo's isPassable method no longer returns incorrect values</li>
+<li>Changed default map to DefaultMap rather than maptestsmall</li>
+</ul></li>
+<li>Client Fixes:
+<ul>
+<li>Old maps now have continuous IDs</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.0 (January 11, 2023)</p>
+<ul>
+<li>Balance changes:
+<ul>
+<li>GameConstants.WELL<em>STANDARD</em>RATE 4 --&gt; 2, reduces the standard max ouput rate of a well</li>
+<li>GameConstants.WELL<em>ACCELERATED</em>RATE 10 --&gt; 6, reduces the accelerated max output rate of a well</li>
+<li>GameConstants.UPGRADE<em>TO</em>ELIXIR 1500 --&gt; 1000, reduces the amount needed to upgrade a well to elixir</li>
+<li>GameConstants.UPGRADE<em>WELL</em>AMOUNT 3600 --&gt; 2400, reduces the amount needed to upgrade a well to have the accelerated max output rate</li>
+</ul></li>
+<li>Spec Fixes:
+<ul>
+<li>Added statement of guarantee of 4-35 sky islands and no sky islands with greater than 20 area</li>
+</ul></li>
+<li>Engine Fixes:
+<ul>
+<li>Can no longer build headquarters</li>
+<li>Communication bug (can always communicate) is fixed</li>
+<li>Added hasCloud method to MapInfo</li>
+<li>Added isPassable method to MapInfo</li>
+<li>Inventories in RobotInfo are now private, use getResourceAmount, getNumAnchors, getTotalAnchors instead</li>
+<li>Calling canTransferResource with 0 resources no longer works</li>
+<li>Added getIslandCount to robotController</li>
+<li>Added getWeight to robotController</li>
+<li>Changed onTheMap to not check for visibility</li>
+<li>Added canReturnAnchor and returnAnchor to place anchor back in headquarter</li>
+</ul></li>
+<li>Client Fixes:
+<ul>
+<li>Island IDs are now continuous and can be displayed in client</li>
+<li>Added support for returning anchors to headquarters</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.1.0 (January 10, 2023)</p>
+<ul>
+<li>Spec Fixes:
+<ul>
+<li>Communication max value: 216 -&gt; $2^{16}$</li>
+<li>Clarified rules of communication (near <em>own</em> headquarters or planted anchor)</li>
+<li>Moved defintion of units to top of document</li>
+<li>Clarified time-bending effects stack additively</li>
+<li>Added links to allowed and disallowed classes (thanks stefangimmillaro)</li>
+</ul></li>
+<li>Engine Fixes:
+<ul>
+<li>Added sensing mapInfo to detect currents, clouds and time-bending effects</li>
+<li>Fixed assert bug on checking for adjacency in collecting and transfering resources and anchors</li>
+<li>Resigning now means the other player wins automatically</li>
+</ul></li>
+<li>Client Fixes:
+<ul>
+<li>Fixed client style scrollbars to prevent blocked content</li>
+</ul></li>
+</ul></li>
+</ul>
+
+  </main>
+</body>
+</html>

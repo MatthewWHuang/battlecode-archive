@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2024 · Battlecode specifications · final release</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://releases.battlecode.org/specs/battlecode24/3.0.5/specs.md.html" target="_blank" rel="noopener noreferrer">Battlecode specifications · final release</a></p>
+    
+<h1 id="formal-specification"><strong>Formal specification</strong></h1>
+<p><em>This is the formal specification of the Battlecode 2024 game.</em> Current version: <em>3.0.5</em> </p>
+<p><strong>Welcome to Battlecode 2024: Breadwars.</strong></p>
+<p>This is a high-level overview of this year's game. It is highly recommended to read this entire document before you begin writing bots.</p>
+<p><em>This document and the game it describes may be tweaked as the competition progresses. We'll try to keep changes to a minimum, but may have to make modifications to keep the game balanced. Any changes will be announced in the official Discord channel. You may find a Changelog at the bottom of this document.</em></p>
+<h1 id="background"><strong>Background</strong></h1>
+<p>Flowers blossom and snowfall melts. Civilization has eroded away after millenia, giving way to a beautiful oceanic world teeming with life. Hiding away on an unnamed island is a lake where a great city once stood – for thousands of years in this lake, the last remaining magical and mutant robots of the past have slowly evolved to suit their surroundings. </p>
+<p>But where could they be? Amongst the chatter, a pair of loud quacks ring out. Small feet splash through the water and metallic feathers fall as the robots, now two opposing flocks of avian adversaries, prepare to fight. Spring is coming, and with it, the annual avian bread battles. Scramble, scamper, swerve, and swim as you dodge your opponents to steal their bread and put your flock on top. </p>
+<h1 id="objective"><strong>Objective</strong></h1>
+<p>In Battlecode: Breadwars, your goal is to capture the opponent’s flags. The first team to capture all 3 flags wins the game.</p>
+<p><strong>Setup Phase</strong></p>
+<p>The two teams will be separated by an impassable dam during the first <strong>200</strong> rounds of the game. Teams will use this period to collect resources, modify the terrain, and set up defenses for their flags. After the setup phase, the dam will collapse and allow both teams to move freely.</p>
+<p>Each team has <strong>3</strong> flags. When the game starts, flags are located at the centers of each team’s three spawn zones. Any unit can pick up and place a flag at any time during the setup phase. When the setup phase ends, the new locations of the flags will become the default flag locations for the remainder of the game. If a flag is being carried, it will be automatically dropped at the robot’s location. Default flag placements must be a minimum distance of <strong>$\sqrt{36}$</strong> units apart on the map. If two flags are less than this distance apart at the end of the setup phase, all flags for the team will be teleported back to the spawn zones, which will become their default locations.</p>
+<p><strong>Tiebreakers</strong></p>
+<p>If neither team has captured all 3 flags after 2000 rounds, the game will end immediately. The following tiebreakers are applied in order to determine the winning team:</p>
+<ul>
+<li>Number of flags captured</li>
+<li>Sum of all unit levels across all skills</li>
+<li>Amount of crumbs</li>
+<li>A uniformly random team will be selected</li>
+</ul>
+<h1 id="map"><strong>Map</strong></h1>
+<p>Each Battlecode game will be played on a map. The map is a discrete 2-dimensional rectangular grid of size ranging between 30×30 and 60×60 inclusive. The bottom-left corner of the map will have coordinates (0, 0); coordinates increase East (right) and North (up). Coordinates on the map are represented as MapLocation objects holding the x and y coordinates of the location.</p>
+<p>In order to prevent maps from favoring one player over another, it is guaranteed that the world is symmetric either by rotation or reflection.</p>
+<p><strong>Spawn zones</strong></p>
+<p>Each team has <strong>3</strong> spawn zones, which are 3x3 in size and pre-placed on the map. The zones cannot be moved, destroyed, or covered with water. The centers of spawn zones for each team will be at least  <strong>$\sqrt{36}$</strong> units apart.</p>
+<p><strong>Resources</strong></p>
+<p>Building, digging, and filling all require spending crumbs. Each game will start with a finite amount of crumbs scattered around the map. Either team can access the crumbs and collect them for their own use. A bot collects crumbs by simply moving onto the tile. Upon collection, the crumbs are immediately added to the team’s global resource pool. No additional crumbs will spawn on the map, but each team will passively gain <strong>10</strong> crumbs at the beginning of every round. Teams start with <strong>400</strong> crumbs before collecting any crumbs from the map.</p>
+<p><strong>Passability and Visibility</strong></p>
+<p>Walls may be sparingly scattered around the map and will be impassable to either team’s robots. Walls will remain fixed throughout the game and cannot be destroyed. Patches of water may also be scattered around the map. These tiles are also impassable by default, but can be built over using the fill action. Water can also be created by performing the dig action.</p>
+<p>Robots can always sense map features and other robots up to $\sqrt{20}$ units away, regardless of the presence of walls or water.</p>
+<h1 id="units"><strong>Units</strong></h1>
+<p>The game is turn-based and divided into rounds. In each round, every robot gets a turn in which it gets a chance to run code and take actions. Code that a robot runs costs bytecodes, a measure of computational resources. A robot only has a predetermined amount of bytecodes available per turn, after which the robot's turn is immediately ended and computations are resumed on its next turn. If your robot has finished its turn, it should call Clock.yield() to wait for the next turn to begin.</p>
+<p>All robots have <strong>1000</strong> HP (also known as hitpoints, health, life, or such). When a robot's HP reaches zero, the robot is sent to jail (described below).</p>
+<p>Robots are assigned unique random IDs no smaller than 10,000. Robots interact with only their nearby surroundings through sensing, moving, and other actions. Each robot runs an independent copy of your code. Robots will be unable to share static variables (they will each have their own copy), because they are run in separate JVMs.</p>
+<p>Every unit is initially identical with the same base stats and attributes. Each team always has <strong>50</strong> robots, although robots are not all necessarily spawned into the game at all times.</p>
+<p><strong>Spawning</strong></p>
+<p>At the start of the game, no units are present on the map. All units must be manually spawned in by specifying a location in one of the spawn zones. All 50 robots still run their code once per turn regardless of if they are spawned, but all actions besides spawning are impossible when not spawned.</p>
+<p><strong>Specializations</strong></p>
+<p>Specializations allow robots to become more powerful in specific skills. When a unit attacks, heals, or builds (including building traps and digging), it gains one experience point in that skill. When experience reaches a certain threshold, the skill is automatically upgraded to the next level. Once a unit reaches the <strong>fourth level</strong> of any specialization, the unit gains “mastery” in that action. This means that only this action is allowed to progress to the fifth and sixth levels of specialization, and every other action is capped at level three. Specialization stats are provided in the Specialization Stats section.</p>
+<p><strong>Jail</strong></p>
+<p>Once a unit reaches health &lt;= 0, it immediately leaves the map and goes to ‘jail.’ It must wait for <strong>25</strong> rounds before it can be respawned at a spawn zone. The unit also receives a penalty to their highest level specialization (tiebreakers resolved from left to right as indicated in the destruction penalty table).</p>
+<p><strong>Communication</strong></p>
+<p>Units can only see their immediate surroundings and are independently controlled by copies of your code, making coordination very challenging. You will be unable to share any variables between them; note that even static variables will not be shared, as each unit will receive its own copy.</p>
+<p>However, robotic voice boxes programmed with the team’s dialect allow each unit to quack to all other ducks in their language from anywhere on the map. To communicate, units can read and write from a shared array of 64 non-negative integers strictly less than 2<sup>16</sup>. Array values persist across turns; ie. they are not reset.</p>
+<h1 id="actions"><strong>Actions</strong></h1>
+<p>The following are all actions that a robot can perform. Robots are only allowed to perform actions when the corresponding cooldown value is <strong>&lt; 10</strong>. Movement has its own cooldown counter, while all other types of actions share a single cooldown counter. Both cooldown counters decrease by <strong>10</strong> each turn.</p>
+<p><strong>Movement</strong></p>
+<p>Each unit can move by one tile in any unobstructed and unoccupied direction. Units can move in all 4 cardinal directions and diagonally. After moving, the movement cooldown counter is increased by <strong>+10</strong>. When carrying a flag, this cooldown cost is increased to <strong>+20.</strong></p>
+<p><strong>Attacking</strong></p>
+<p>Robots can attack enemy robots within <strong>$\sqrt{4}$</strong> tiles. Robots may only attack tiles that contain an enemy robot (no missed attacks are allowed). Attacking incurs a base health penalty of <strong>-150</strong> points to the enemy robot and adds <strong>+20</strong> to the attacking robot’s action cooldown. If your robot kills an enemy robot while your robot is in enemy territory, your team gains <strong>30</strong> crumbs. Enemy territory consists of all tiles that were originally accessible to the enemy during the setup phase.</p>
+<p><strong>Healing</strong></p>
+<p>Heals a friendly unit within <strong>$\sqrt{4}$</strong> tiles. Healing is only allowed when the friendly unit is below max health, and can only heal the unit up to the maximum health. Healing increases health by <strong>+80</strong> and has a cooldown cost of <strong>+30</strong>. Units cannot heal themselves.</p>
+<p><strong>Building</strong></p>
+<p>Uses crumbs to build a trap at a location at most <strong>$\sqrt{2}$</strong> units away from the robot. The trap is constructed immediately. Traps cannot be built on a tile occupied by or adjacent to an enemy robot or a tile that already has a trap. The cooldown and crumb cost depend on the trap and are specified in the Traps section.</p>
+<p><strong>Pickup/Drop Flag</strong></p>
+<p>A robot can pick up or drop a flag at a location at most <strong>$\sqrt{2}$</strong> units away. During the setup phase, robots can carry flags from their own team, but after the setup phase robots may only pick up flags from the enemy team. Flags cannot be dropped on water, walls, or the dam. More details on flag mechanics are specified in the Flags section. Action cooldown cost is <strong>+10</strong>, and dropping the flag also increases the movement cooldown by <strong>+10</strong>.</p>
+<p><strong>Digging</strong></p>
+<p>Digs at a location up to <strong>$\sqrt{2}$</strong> units away, creating water on the tile. Robots cannot dig on water tiles, walls, spawn zones, or tiles occupied by other robots or flags. Digging on an explosive trap will activate the trap. Digging costs <strong>20</strong> crumbs and has a base cooldown of <strong>+20</strong>.</p>
+<p><strong>Filling</strong></p>
+<p>Fills at a location up to <strong>$\sqrt{2}$</strong> units away, converting water to land. Filling costs <strong>30</strong> crumbs and has a base cooldown of <strong>+30</strong>.</p>
+<h1 id="flags"><strong>Flags</strong></h1>
+<p>The goal of attacking is to retrieve your opponent’s flags and bring them to your side. To retrieve this flag, your robots must first find the opponent's flag. </p>
+<p>Robots can sense all flags within vision radius at all times, including flags that are picked up by other robots. Additionally, at the end of the setup phase, dropped enemy flags start broadcasting their approximate locations, which serves as a hint for seeking them out. Robots can sense locations of dropped enemy flags outside of vision radius that are accurate within a radius of <strong>$\sqrt{100}$</strong> cells. Every <strong>100</strong> turns, the broadcast location is updated to a new random location within that radius.</p>
+<p>Robots can pick up and drop flags as described in the actions section. While holding a flag, robots cannot perform any actions besides movement, and robots may carry only one flag at a time. If your robot enters a friendly spawn zone while carrying an enemy flag, your team captures the flag and it is permanently removed from the game. Flags cannot be captured by being dropped into the spawn zone.</p>
+<p>If a robot dies while carrying a flag, the flag is immediately dropped on the ground at the robot’s location. The defenders must prevent the flag from being reacquired. If the flag remains on the ground for a base of <strong>4</strong> rounds, it instantly returns to its default location as described in the Setup section.</p>
+<p>Flags can potentially be stacked on the same tile if two units carrying flags are jailed in the same location. Both flags will maintain independent timers before they return to their original locations. When performing a pickup on that tile, the oldest dropped flag will be picked up first.</p>
+<h1 id="traps"><strong>Traps</strong></h1>
+<p><strong>Your team can place traps to help defend your flags</strong>. No friendly traps are triggered by friendly units. No traps can be built on any tile occupied by or adjacent to an enemy robot, but the traps can be built anywhere on the map. Friendly traps can be sensed, but enemy traps are invisible.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Cost</th>
+<th>Function</th>
+<th>Action cooldown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explosive trap</td>
+<td>200 crumbs</td>
+<td>Can be built on land or in water. When an opponent robot enters the cell containing this trap, it explodes dealing <strong>750</strong> damage to all opponent robots within a radius of $\sqrt{4}$ cells. When an opponent robot digs, fills, or builds on the trap, it explodes dealing <strong>200</strong> damage to all opponent robots within a radius of $\sqrt{2}$ cells. The build will fail when this happens, while dig and fill will succeed.</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Water trap</td>
+<td>100 crumbs</td>
+<td>Can only be built on land. Digs all non-occupied land in a radius of $\sqrt{9}$ when an opponent robot enters a tile within $\sqrt{2}$ units of the trap.</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Stun trap</td>
+<td>100 crumbs</td>
+<td>Can only be built on land. Stuns all enemy robots in a radius of $\sqrt{13}$ when an opponent enters a tile within $\sqrt{2}$ units of the trap, setting all of those robots’ movement and action cooldowns to <strong>40</strong>.</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h1 id="global-upgrades"><strong>Global Upgrades</strong></h1>
+<p>Every <strong>600</strong> rounds, each team is awarded one upgrade point. These points can be spent on global upgrades that apply to all units on the team. Each upgrade has a maximum of one level and can only be activated once.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attack Upgrade - Swift Beaks</td>
+<td>Increases base attack by <strong>+60</strong>.</td>
+</tr>
+<tr>
+<td>Healing Upgrade - Down Feathers</td>
+<td>Increases base heal by <strong>+50</strong> health points.</td>
+</tr>
+<tr>
+<td>Capturing Upgrade - Thin Slices</td>
+<td>Increases the dropped flag return delay of the other team’s flag to <strong>25</strong> rounds. Decreases movement cooldown when carrying the flag to <strong>+12</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="specialization-stats"><strong>Specialization Stats</strong></h1>
+<p><strong>Level requirements (# of actions)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Attack Exp</th>
+<th>Build Exp</th>
+<th>Heal Exp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>15</td>
+<td>5</td>
+<td>20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30</td>
+<td>10</td>
+<td>40</td>
+</tr>
+<tr>
+<td>3</td>
+<td>45</td>
+<td>15</td>
+<td>70</td>
+</tr>
+<tr>
+<td>4</td>
+<td>75</td>
+<td>20</td>
+<td>100</td>
+</tr>
+<tr>
+<td>5</td>
+<td>110</td>
+<td>25</td>
+<td>140</td>
+</tr>
+<tr>
+<td>6</td>
+<td>150</td>
+<td>30</td>
+<td>180</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Specialization Jailed Penalty</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Attack</th>
+<th>Build</th>
+<th>Heal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>-2</td>
+<td>-2</td>
+<td>-5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>-2</td>
+<td>-2</td>
+<td>-5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>-5</td>
+<td>-3</td>
+<td>-10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>-5</td>
+<td>-3</td>
+<td>-10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>-10</td>
+<td>-4</td>
+<td>-15</td>
+</tr>
+<tr>
+<td>6</td>
+<td>-12</td>
+<td>-6</td>
+<td>-18</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Specialization Effects Per Action</strong></p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Attack</th>
+<th>Build</th>
+<th>Heal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Base</td>
+<td>Base</td>
+<td>Base</td>
+</tr>
+<tr>
+<td>1</td>
+<td>-5% Cooldown Cost <br/> +5% Damage</td>
+<td>-5% Cooldown <br/> -10% Cost</td>
+<td>-5% Cooldown <br/> +3% Heal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>-7% Cooldown Cost <br/> +7% Damage</td>
+<td>-10% Cooldown <br/> -15% Cost</td>
+<td>-10% Cooldown <br/> +5% Heal</td>
+</tr>
+<tr>
+<td>3</td>
+<td>-10% Cooldown Cost <br/> +10% Damage</td>
+<td>-15% Cooldown <br/> -20% Cost</td>
+<td>-15% Cooldown <br/> +7% Heal</td>
+</tr>
+<tr>
+<td>4</td>
+<td>-20% Cooldown Cost <br/> +30% Damage</td>
+<td>-20% Cooldown <br/> -30% Cost</td>
+<td>-15% Cooldown <br/> +10% Heal</td>
+</tr>
+<tr>
+<td>5</td>
+<td>-35% Cooldown Cost <br/> +35% Damage</td>
+<td>-30% Cooldown <br/> -40% Cost</td>
+<td>-15% Cooldown <br/> +15% Heal</td>
+</tr>
+<tr>
+<td>6</td>
+<td>-60% Cooldown Cost <br/> +60% Damage</td>
+<td>-50% Cooldown <br/> -50% Cost</td>
+<td>-25% Cooldown <br/> +25% Heal</td>
+</tr>
+</tbody>
+</table>
+<h1 id="bytecode-limits"><strong>Bytecode limits</strong></h1>
+<p>Robots are also very limited in the amount of computation they are allowed to perform per turn. Bytecodes are a convenient measure of computation in languages like Java, where one Java bytecode corresponds roughly to one basic operation such as “subtract” or “get field”, and a single line of code generally contains several bytecodes (for details see<a href="http://en.wikipedia.org/wiki/Java_bytecode" rel="noopener noreferrer" target="_blank"> here</a>). Because bytecodes are a feature of the compiled code itself, the same program will always compile to the same bytecodes and thus take the same amount of computation on the same inputs. This is great, because it allows us to avoid using time as a measure of computation, which leads to problems such as nondeterminism. With bytecode cutoffs, re-running the same match between the same bots produces exactly the same results - a feature you will find very useful for debugging.</p>
+<p>Every round each robot sequentially takes its turn. If a robot attempts to exceed its bytecode limit (usually unexpectedly, if you have too big of a loop or something), its computation will be paused and then resumed at exactly that point next turn. The code will resume running just fine, but this can cause problems if, for example, you check if a tile is empty, then the robot is cut off and the others take their turns, and then you attempt to move into a now-occupied tile. Instead, use the Clock.yield() function to end a robot's turn. This will pause computation where you choose, and resume on the next line next turn.</p>
+<p>The bytecode limit for all units is <strong>25,000</strong>.</p>
+<p>Some standard functions such as the math library and sensing functions have fixed bytecode costs, available <a href="https://github.com/battlecode/battlecode24/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/MethodCosts.txt" rel="noopener noreferrer" target="_blank">here</a>. More details on this at the end of the spec.</p>
+<h1 id="appendix-other-resources-and-utilities"><strong>Appendix: Other resources and utilities</strong></h1>
+<h2 id="sample-player"><strong>Sample player</strong></h2>
+<p>examplefuncsplayer, a simple player which performs various game actions, is included with battlecode. It includes helpful comments and is a template you can use to see what RobotPlayer files should look like.</p>
+<p>If you are interested, you may find the full game engine implementation <a href="https://github.com/battlecode/battlecode24/tree/master/engine" rel="noopener noreferrer" target="_blank">here</a>. This is not at all required, but may be helpful if you are curious about the engine's implementation specifics.</p>
+<h2 id="debugging"><strong>Debugging</strong></h2>
+<p>Debugging is extremely important. See the debugging tips to learn about our useful debug tools.</p>
+<h2 id="monitoring"><strong>Monitoring</strong></h2>
+<p>The Clock class provides a way to identify the current round (rc.getRoundNum()), and how many bytecodes have been executed during the current round (Clock.getBytecodeNum()).</p>
+<h2 id="gameactionexceptions"><strong>GameActionExceptions</strong></h2>
+<p>GameActionExceptions are thrown when something cannot be done. It is often the result of illegal actions such as moving onto another robot, or an unexpected round change in your code. Thus, you must write your player defensively and handle GameActionExceptions judiciously. You should also be prepared for any ability to fail and make sure that this has as little effect as possible on the control flow of your program.</p>
+<p>Throwing any Exceptions cause a bytecode penalty of 500 bytecodes. Unhandled exceptions may paralyze your robot.</p>
+<h2 id="complete-documentation"><strong>Complete documentation</strong></h2>
+<p>Every function you could possibly use to interact with the game can be found in our javadocs.</p>
+<h1 id="appendix-other-restrictions"><strong>Appendix: Other restrictions</strong></h1>
+<h2 id="java-language-usage"><strong>Java language usage</strong></h2>
+<p>Players may use classes from any of the packages listed in AllowedPackages.txt, except for classes listed in DisallowedPackages.txt. These files can be found <a href="https://github.com/battlecode/battlecode24/tree/engine-functional/engine/src/main/battlecode/instrumenter/bytecode/resources" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p>Furthermore, the following restrictions apply:</p>
+<p>Object.wait, Object.notify, Object.notifyAll, Class.forName, and String.intern are not allowed. java.lang.System only supports out, arraycopy, and getProperty. Furthermore, getProperty can only be used to get properties with names beginning with "bc.testing.". java.io.PrintStream may not be used to open files.</p>
+<p>Note that violating any of the above restrictions will cause the robots to explode when run, even if the source files compile without problems.</p>
+<h2 id="memory-usage"><strong>Memory usage</strong></h2>
+<p>Robots must keep their memory usage reasonable. If a robot uses more than 8 Mb of heap space during a tournament or scrimmage match, the robot may explode.</p>
+<h2 id="more-information-on-bytecode-costs"><strong>More information on bytecode costs</strong></h2>
+<p>Classes in java.util, java.math, and scala and their subpackages are bytecode counted as if they were your own code. The following functions in java.lang are also bytecode counted as if they were your own code.</p>
+<p><code>Math.random StrictMath.random String.matches String.replaceAll String.replaceFirst String.split</code></p>
+<p>The function System.arraycopy costs one bytecode for each element copied. All other functions have a fixed bytecode cost. These costs are listed in the<a href="https://github.com/battlecode/battlecode24/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/MethodCosts.txt" rel="noopener noreferrer" target="_blank"> MethodCosts.txt file</a>. Methods not listed are free. The bytecode costs of battlecode.common functions are also listed in the javadoc.</p>
+<p>Basic operations like integer comparison and array indexing cost small numbers of bytecodes each.</p>
+<p>Bytecodes relating to the creation of arrays (specifically NEWARRAY, ANEWARRAY, and MULTIANEWARRAY; see<a href="https://en.wikipedia.org/wiki/Java_bytecode_instruction_listings" rel="noopener noreferrer" target="_blank"> here</a> for reference) have an effective cost greater than a single bytecode. This is because these instructions, although they are represented as a single bytecode, can be vastly more expensive than other instructions in terms of computational cost. To remedy this, these instructions have a bytecode cost equal to the total length of the instantiated array. Note that this should have minimal impact on the typical team, and is only intended to prevent teams from repeatedly instantiating excessively large arrays.</p>
+<h1 id="appendix-lingering-questions-and-clarifications"><strong>Appendix: Lingering questions and clarifications</strong></h1>
+<p>If something is unclear, direct your questions to our Discord where other people may have the same question. We'll update this spec as the competition progresses.</p>
+<h1 id="appendix-changelog"><strong>Appendix: Changelog</strong></h1>
+<ul>
+<li><p>Version 3.0.5 (February 1, 2024)</p>
+<ul>
+<li>Engine improvements
+<ul>
+<li>Add HS &amp; newbie maps</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Add HS &amp; newbie maps</li>
+</ul></li>
+</ul></li>
+<li><p>Version 3.0.4 (January 30, 2024)</p>
+<ul>
+<li>Engine improvements
+<ul>
+<li>Replay filename now gets truncated if it is too long</li>
+</ul></li>
+</ul></li>
+<li><p>Version 3.0.3 (January 29, 2024)</p>
+<ul>
+<li>Engine improvements
+<ul>
+<li>Add qualifier maps</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Add qualifier maps</li>
+<li>Double elim visualizer improvements</li>
+</ul></li>
+</ul></li>
+<li><p>Version 3.0.2 (January 28, 2024)</p>
+<ul>
+<li>Client improvements
+<ul>
+<li>Tournament mode improvements</li>
+</ul></li>
+</ul></li>
+<li><p>Version 3.0.1 (January 26, 2024)</p>
+<ul>
+<li>Bug fixes
+<ul>
+<li>Fix issue with capturing upgrade movement cooldown</li>
+</ul></li>
+</ul></li>
+<li><p>Version 3.0.0 (January 24, 2024)</p>
+<ul>
+<li>Balance changes
+<ul>
+<li>Explosive trap cost 250 -&gt; 200</li>
+<li>Stun trap stun cooldown 50 -&gt; 40</li>
+<li>Kill crumb reward 50 -&gt; 30</li>
+<li>Capturing upgrade flag return delay 8 -&gt; 21 (for a total of 25 rounds)</li>
+<li>Attack upgrade attack increase 75 -&gt; 60</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Added sprint 2 maps</li>
+<li>Global upgrades now display in chronological order</li>
+<li>Console performance improved (esp with lots of printed exceptions)</li>
+<li>Tournament mode improvements</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.3 (January 22, 2024)</p>
+<ul>
+<li>Client improvements
+<ul>
+<li>Added HungerGames sprint 1 map</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.2 (January 20, 2024)</p>
+<ul>
+<li>Engine fixes
+<ul>
+<li>Corrected issue where stun trap was using old cooldown (40)</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.1 (January 17, 2024)</p>
+<ul>
+<li>Engine fixes
+<ul>
+<li>getSpawnZoneTeam() will still return int for backwards compatability</li>
+<li>getSpawnZoneTeamObject() will return a Team object</li>
+<li>'ACTION' global upgrade retained for backwards compatability, will function as 'ATTACK'</li>
+<li>Fixed null pointer exception with senseLegalStartingFlagPlacement</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2.0.0 (January 17, 2024)</p>
+<ul>
+<li>Balance changes
+<ul>
+<li>Decreased attack level XP requirements</li>
+<li>Increased heal level XP requirements</li>
+<li>Increased attack skill effects (greater cooldown reduction, greater damage bonus)</li>
+<li>Increased jailed penalties for healing, decreased for attacking and building</li>
+<li>Units can no longer heal themselves</li>
+<li>Filling crumb cost 20 -&gt; 30, cooldown 10 -&gt; 30, removed movement cooldown penalty</li>
+<li>Explosive trap nerf
+<ul>
+<li>Radius when triggered by walking on trap $\sqrt{13}$ -&gt; $\sqrt{4}$</li>
+<li>Radius when triggered by building $\sqrt{9}$ -&gt; $\sqrt{2}$</li>
+<li>Damage when triggered by building, digging, or filling 500 -&gt; 200 (fixed bug causing damage to always be 750)</li>
+</ul></li>
+<li>Stun trap and water trap trigger radius 1 -&gt; $\sqrt{2}$</li>
+<li>Stun trap stun rounds 40 -&gt; 50</li>
+<li>Flag broadcast radius $\sqrt{10}$ -&gt; $\sqrt{100}$</li>
+<li>Global upgrades can now be acquired every 600 rounds instead of 750</li>
+<li>Changed action global upgrade to attack upgrade</li>
+<li>Capturing upgrade now also decreases movement cooldown while carrying a flag to +12</li>
+<li>Robots can now sense the global upgrades owned by either team using getGlobalUpgrades()</li>
+</ul></li>
+<li>Engine improvements
+<ul>
+<li>The senseLegalStartingFlagPlacement method no longer checks if the location is adjacent to the robot</li>
+<li>Added getAttackDamage() and getHealAmount() methods</li>
+<li>getSpawnZoneTeam() now returns a Team object</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.5 (January 16, 2024)</p>
+<ul>
+<li>Engine improvements
+<ul>
+<li>Added sprint 1 maps</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Added sprint 1 maps</li>
+<li>Tournament mode enhancements</li>
+<li>Fix occasional whitescreening issue</li>
+<li>Add config to enable map validation</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.4 (January 15, 2024)</p>
+<ul>
+<li>Client improvements
+<ul>
+<li>Distinguish between match winner (medal icon) and overall game winner (crown icon)</li>
+<li>Display flagID in robot and map tooltips</li>
+<li>Fix errors when a player resigns</li>
+<li>Improvements to tournament mode</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.3 (January 14, 2024)</p>
+<ul>
+<li>Engine fixes
+<ul>
+<li>senseLegalFlagPlacement now only considers dropped flags as intended</li>
+<li>Fixed RobotInfo incorrect hasFlag value</li>
+</ul></li>
+<li>Javadoc / spec fixes
+<ul>
+<li>Clarified sensePassability javadoc, fixed javadoc typos</li>
+<li>Fixed incorrect flag broadcast radius in spec</li>
+<li>Clarified senseLegalFlagPlacement behavior</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Fixed desync visual issue when streaming live replays</li>
+<li>Draggable tooltip can now be moved outside of the map area </li>
+<li>Spawn zone map guarantee check now considers walls and more than two map segments </li>
+<li>Improve scaffold locator to prevent empty map and player lists</li>
+<li>Changed upload replay hotkey from 'Shift' to 'Ctrl/Cmd + O'</li>
+<li>Map tooltip now updates immediately when editing in the map editor</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.2 (January 12, 2024)</p>
+<ul>
+<li>Spec fixes
+<ul>
+<li>Minor typo fixes</li>
+</ul></li>
+<li>Engine fixes / improvements
+<ul>
+<li>Added more isSpawned assertions</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Fixed dams crashing the map editor</li>
+<li>Runner console quality-of-life additions</li>
+<li>Added version # to sidebar</li>
+<li>Added update rechecking while client is open</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.2.1 (January 11, 2024)</p>
+<ul>
+<li>Hotfix relating to game tab scrolling in the client</li>
+</ul></li>
+<li><p>Version 1.2.0 (January 11, 2024)</p>
+<ul>
+<li>Spec fixes
+<ul>
+<li>Clarified definition of enemy territory</li>
+<li>Clarified trap triggering behavior</li>
+<li>Fixed incorrect respawn delay value</li>
+</ul></li>
+<li>Engine fixes / improvements
+<ul>
+<li>Added flag IDs to FlagInfo</li>
+<li>Added dams to MapInfo</li>
+<li>Added team territory to MapInfo</li>
+<li>Fixed enemy tetrritory detection issue for crumb rewards</li>
+<li>Fixed javadoc typos</li>
+<li>Fixed negative XP issue</li>
+</ul></li>
+<li>Balance changes
+<ul>
+<li>Base healing cooldown increased from 20 to 30 (to match spec)</li>
+<li>Dropping the flag now incurs a +10 movement cooldown</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Added config for live match streaming (default false)</li>
+<li>Improve live match streaming performance &amp; reliability</li>
+<li>Added cooldowns &amp; team color to robot tooltip</li>
+<li>Fixed robot incorrect location when moving and being jailed on the same turn </li>
+<li>Fixed inconsistent map info tooltips</li>
+<li>Better error handling when pressing 'Run Game' </li>
+<li>Hovering a tile will now display map info (no longer click)</li>
+<li>Fix startup crash on MacOS</li>
+<li>Fixed parts of the client getting highlighted that shouldn't</li>
+<li>Fixed some issues with scrubbing in the control bar</li>
+</ul></li>
+</ul></li>
+<li><p>Version 1.1.0 (January 9, 2024)</p>
+<ul>
+<li>Spec fixes
+<ul>
+<li>Clarified general robot behavior in intro of Units section</li>
+<li>Clarified spawning mechanics</li>
+<li>Fixed typos</li>
+</ul></li>
+<li>Balance changes
+<ul>
+<li>Killing a robot while in enemy territory now results in a reward of <strong>50</strong> crumbs</li>
+<li>Filling no longer yields building XP (but still receives benefits from building level)</li>
+<li>Jailed rounds increased from <strong>10</strong> to <strong>25</strong></li>
+<li>Increased healing specialization XP requirements (see table)</li>
+</ul></li>
+<li>Engine fixes
+<ul>
+<li>Picking up an enemy flag in a friendly spawn zone now results in capture</li>
+<li>Robots can no longer dig on friendly traps</li>
+</ul></li>
+<li>Client improvements
+<ul>
+<li>Games executed in the runner now display live as the game is being played</li>
+<li>Multiple indicator dots &amp; lines per robot can be visualized</li>
+<li>Attempted fix for client config being reset between games</li>
+<li>Added new spawn zone map guarantee checks in the map editor</li>
+<li>Fixed some issues with the default scaffold locator</li>
+<li>Fixed overscrolling and overflow styling issues</li>
+</ul></li>
+</ul></li>
+</ul>
+
+<h2 id="notes">Notes</h2>
+<div>
+<hr/>
+<ol>
+</ol>
+</div>
+
+  </main>
+</body>
+</html>

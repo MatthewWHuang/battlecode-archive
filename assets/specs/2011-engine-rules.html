@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battlecode 2011 gameplay rules</title>
+  <link rel="stylesheet" href="reconstructed-rules.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="document-type">Unofficial engine reconstruction</p>
+      <h1>Battlecode 2011 gameplay rules</h1>
+      <p>Teams mine flux, build chassis, and equip robots with specialized components. A team must keep at least one robot powered on to avoid elimination. This reference follows the official 1.0.15 engine, also tagged <code>2011-final</code>.</p>
+    </header>
+
+    <section>
+      <h2>Maps, flux, and mines</h2>
+      <p>The engine supports map dimensions from 20 to 70 tiles per side. The map defines starting units, flux mines, terrain, and the round limit. Each team begins with 30 flux in a shared balance for construction, upkeep, and broadcasts.</p>
+      <p>A recycler over a mine adds flux to its team’s balance at the start of its scheduled turn, before the chassis upkeep check. The mine’s output starts at one flux per extraction. After 2,000 extractions, it drops by 0.01 every five further extractions to a floor of 0.15 flux. The mine’s depletion follows total extractions, so an idle mine does not age. <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/world/InternalMine.java" target="_blank" rel="noopener noreferrer">Mine implementation</a> · <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/world/Miner.java" target="_blank" rel="noopener noreferrer">Recycler turn logic</a></p>
+    </section>
+
+    <section>
+      <h2>Chassis and construction</h2>
+      <p>Every robot has a chassis with a weight allowance for components. Chassis size sets base hit points, build cost, and upkeep. Standard chassis come with a zero-weight motor. Buildings are stationary and also start with a sensor. Flying units occupy the air layer. <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/common/Chassis.java" target="_blank" rel="noopener noreferrer">Chassis definitions</a></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="2011 chassis statistics">
+        <table>
+          <thead><tr><th scope="col">Chassis</th><th scope="col">Weight capacity</th><th scope="col">Base HP</th><th scope="col">Build cost</th><th scope="col">Upkeep per turn</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Light</th><td>6</td><td>12</td><td>30</td><td>0.25</td></tr>
+            <tr><th scope="row">Medium</th><td>12</td><td>20</td><td>40</td><td>0.45</td></tr>
+            <tr><th scope="row">Heavy</th><td>18</td><td>36</td><td>60</td><td>1.00</td></tr>
+            <tr><th scope="row">Flying</th><td>5</td><td>10</td><td>50</td><td>0.35</td></tr>
+            <tr><th scope="row">Building</th><td>20</td><td>30</td><td>80</td><td>0.20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Builders spend team flux to place a chassis in a free, traversable square or install equipment on a nearby allied robot with enough capacity. A recycler builds light chassis and can equip a constructor. A constructor builds buildings and outfits them as recyclers, factories, or armories. A factory builds light, medium, and heavy chassis. An armory builds light, medium, and flying chassis. Each builder has its own component list. <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/common/BuildMappings.java" target="_blank" rel="noopener noreferrer">Builder permissions</a> · <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/world/Builder.java" target="_blank" rel="noopener noreferrer">Placement and equipment rules</a></p>
+    </section>
+
+    <section>
+      <h2>Components and turns</h2>
+      <p>Equipment determines what actions a robot can take. Bots use their installed controllers for movement, weapons, sensing, radio, and construction. Components have their own weight, purchase cost, range, and cooldown. A newly equipped component has a 10-turn wake delay during play. A robot powered back on has a 20-turn component wake delay.</p>
+      <p>For example, a blaster weighs two, costs 18 flux, and deals three base damage at a maximum squared range of 16 with a four-turn cooldown. A railgun weighs five, costs 25 flux, and deals eight at a maximum squared range of 25 with a five-turn cooldown. Both have a 90-degree firing arc. Armor can absorb damage, and plating adds seven maximum hit points per piece. <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/common/ComponentType.java" target="_blank" rel="noopener noreferrer">Complete component statistics</a> · <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/world/InternalRobot.java" target="_blank" rel="noopener noreferrer">Robot and equipment behavior</a></p>
+      <p>A powered chassis pays upkeep at the beginning of its turn and shuts down when the team cannot afford that payment. A robot can shut itself down or switch on an allied robot within squared distance two. A powered robot has a 3,000-bytecode budget plus 4,500 per processor. The budget drops to zero during transport. A broadcast costs 0.0002 flux plus 0.000002 per byte. The engine also provides 32 long integers of team memory between games. <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/world/RobotControllerImpl.java" target="_blank" rel="noopener noreferrer">Controller implementation</a> · <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/common/GameConstants.java" target="_blank" rel="noopener noreferrer">Game constants</a></p>
+    </section>
+
+    <section>
+      <h2>Winning a match</h2>
+      <p>The engine evaluates the result at the end of the round when either team has no powered robots or the map reaches its round limit. It compares the following in order.</p>
+      <ol>
+        <li>Whether one team still has powered robots while the other team is eliminated.</li>
+        <li>Flux mined in the final round, rounded to the nearest hundredth.</li>
+        <li>Total remaining hit points of powered robots.</li>
+        <li>The remaining team flux balance.</li>
+        <li>The team names in lexicographic order, with Team A first if the names match.</li>
+      </ol>
+      <p><a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/world/GameWorld.java#L77-L161" target="_blank" rel="noopener noreferrer">Scoring in the 1.0.15 engine</a></p>
+    </section>
+
+    <section>
+      <h2>Bot API and sources</h2>
+      <p>Start with <code>RobotController.components()</code> to get the installed controllers. <code>newComponents()</code> returns the controllers added since its previous call. Check component cooldowns before issuing actions and yield to continue on the next turn. <a href="https://github.com/battlecode/battlecode-server-2017/blob/d01e581e64dea75f54dbe5c3e7b4b922d9141af2/src/main/battlecode/common/RobotController.java" target="_blank" rel="noopener noreferrer">Java controller interface</a></p>
+      <ul>
+        <li>Primary source <a href="https://github.com/battlecode/battlecode-server-2017/tree/2011-1.0.15" target="_blank" rel="noopener noreferrer">Battlecode 2011 engine 1.0.15</a></li>
+        <li><a href="2011-reference.html" target="_blank" rel="noopener noreferrer">Preserved Java API constants</a> · <a href="https://stevearc.blogspot.com/2011/12/battlecode-postmortem-2011.html" target="_blank" rel="noopener noreferrer">Gunface’s tournament postmortem</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+

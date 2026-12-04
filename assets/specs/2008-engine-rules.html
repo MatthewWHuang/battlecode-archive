@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battlecode 2008 gameplay rules</title>
+  <link rel="stylesheet" href="reconstructed-rules.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="document-type">Unofficial engine reconstruction</p>
+      <h1>Battlecode 2008 gameplay rules</h1>
+      <p>Archons produce energon and create units. Teams fight over towers that open new spawning areas and determine the result at the round limit. This reference describes the preserved 2008 engine.</p>
+    </header>
+
+    <section>
+      <h2>Maps and turns</h2>
+      <p>Each map sets its starting units, towers, terrain, and round limit. The engine’s map bounds are 25 to 50 tiles per side. Air and ground occupy separate layers. Ground robots can cross land, while air robots can also cross water. Both need a vacant destination at their level.</p>
+      <p>Actions such as moving, turning, and attacking are queued and processed at the end of the robot’s turn. Movement and attacks have cooldowns. Ground movement takes longer on higher terrain, based on the destination elevation. A ground attacker gets 5% more damage per level of height advantage against a ground target. Attacks also check the unit’s range and facing.</p>
+    </section>
+
+    <section>
+      <h2>Energon and units</h2>
+      <p>Energon pays for spawning, evolution, and broadcasts. Losing all energon normally destroys a robot at round end. An archon generates one energon per round. When upkeep is enabled, each unit also pays its listed upkeep at round end. Transfers can fill a reserve of up to 10 energon, which feeds into the recipient’s main pool at up to one per round.</p>
+      <p>An archon can spawn a soldier or scout on the tile in front for 20 energon. The standard engine setting also requires the archon to be within the spawn radius of a friendly tower. Combat units can change to a different combat unit on the same layer for five energon.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="2008 unit statistics">
+        <table>
+          <thead><tr><th scope="col">Unit</th><th scope="col">Layer</th><th scope="col">Max energon</th><th scope="col">Upkeep</th><th scope="col">Targets</th><th scope="col">Range²</th><th scope="col">Base damage</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Archon</th><td>Ground</td><td>50</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">Soldier</th><td>Ground</td><td>20</td><td>0.2</td><td>Air, ground</td><td>0–9</td><td>7</td></tr>
+            <tr><th scope="row">Scout</th><td>Air</td><td>10</td><td>0.1</td><td>Air</td><td>0–2</td><td>1</td></tr>
+            <tr><th scope="row">Mortar</th><td>Ground</td><td>40</td><td>0.4</td><td>Ground</td><td>9–25</td><td>10 total</td></tr>
+            <tr><th scope="row">Sniper</th><td>Ground</td><td>40</td><td>0.4</td><td>Ground</td><td>0–25</td><td>10</td></tr>
+            <tr><th scope="row">Bomber</th><td>Air</td><td>40</td><td>0.4</td><td>Ground</td><td>0–9</td><td>10</td></tr>
+            <tr><th scope="row">Tower</th><td>Ground</td><td>150 initially</td><td>0</td><td>Air, ground</td><td>0–25</td><td>2.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ranges are squared distances in tiles. Mortar fire applies its damage in ten installments to the ground occupant of the target tile. Firing at a tower multiplies that shot’s damage by four. Towers run the engine’s <code>neutralplayer</code> code even after they change hands.</p>
+    </section>
+
+    <section>
+      <h2>Capturing towers</h2>
+      <p>At the start, a tower has 150 energon, produces one energon per round, is worth 1,500 points, and has a spawn radius of 10 tiles. If its energon remains at or below zero when the engine finishes its end-of-round updates, the tower changes hands.</p>
+      <ul>
+        <li>A neutral tower goes to the team that dealt the most damage to it that round. The last team to hit the tower breaks a tie.</li>
+        <li>A tower already owned by a team switches to the other team.</li>
+        <li>After capture, its production, maximum energon, point value, and spawn radius fall to two-thirds of their previous values. The spawn radius has a floor of two tiles. The tower refills to its new maximum and gains a ten-round window of protection against attack damage.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Winning a match</h2>
+      <p>A match ends at the map’s round limit or when either team is out of non-tower robots. The engine compares the following in order.</p>
+      <ol>
+        <li>Whether one team still has a non-tower robot while the other team is eliminated.</li>
+        <li>The total current point value of each team’s towers.</li>
+        <li>The number of remaining archons.</li>
+        <li>The total energon of the team’s surviving units, including its towers.</li>
+        <li>The team names in lexicographic order, with Team A first if the names match.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Bot API and sources</h2>
+      <p>The Java controller exposes sensing, movement, attacks, energon transfers, and broadcasts. Each robot has a 6,000-bytecode turn budget. One queued broadcast per turn costs 0.01 energon plus 0.0001 per byte.</p>
+      <ul>
+        <li>The reconstruction uses <code>GameWorldImpl</code>, <code>InternalTower</code>, <code>InternalMortar</code>, <code>InternalRobot</code>, <code>RobotType</code>, and <code>RobotControllerImpl</code> from the preserved 2008 distribution. <a href="https://github.com/jburly/battlecode/blob/26875c65978a9702a6befc658744837eaff9b9f1/lib/battlecode.jar" target="_blank" rel="noopener noreferrer">Preserved engine JAR</a></li>
+        <li>SHA-256 of the inspected JAR <code>e66c40c8f165acaa79cdb2410e51d7f7bc624ba24ab4ba6177b90229e605944a</code></li>
+        <li><a href="2008-reference.html" target="_blank" rel="noopener noreferrer">Preserved Java API constants</a> · <a href="2008-mit-course-exercise.html" target="_blank" rel="noopener noreferrer">MIT course exercise and practice materials</a> · <a href="https://web.archive.org/web/20080220104126/http://battlecode.mit.edu/2008/contestants/downloads" target="_blank" rel="noopener noreferrer">Archived 2008 downloads page</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+

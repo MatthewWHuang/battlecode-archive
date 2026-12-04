@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2021 · Battlecode specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://github.com/battlecode/battlecode21/blob/master/specs/specs.md.html" target="_blank" rel="noopener noreferrer">Battlecode specifications</a></p>
+    
+<p><strong>Battlecode: Campaign</strong>
+<em>The formal specification of the Battlecode 2021 game.</em>
+  Current version: 2021.3.0.5</p>
+<p>Welcome to Battlecode 2021: Campaign.
+This is a high-level overview of this year's game.
+It is highly recommended to read this entire document before you begin writing bots.</p>
+<p><em>This document and the game it describes may be tweaked as the competition progresses.
+We'll try to keep changes to a minimum, but may have to make modifications to keep the game balanced.
+Any changes will be announced in the <a href="https://discord.gg/N86mxkH" rel="noopener noreferrer" target="_blank">official Discord channel</a>.
+You may find a <a href="#changelog">Changelog</a> at the bottom of this document.</em></p>
+<h1 id="background">Background</h1>
+<p>In the aftermath of the robots'
+<a href="https://s3.amazonaws.com/battlecode-2018/specs/battlecode-specs-2018.html" rel="noopener noreferrer" target="_blank">deadly escape to Mars</a>
+and their survival of the treacherous landscape of
+<a href="https://github.com/battlecode/battlecode20/blob/master/specs/specs.md" rel="noopener noreferrer" target="_blank">rising Martian ocean levels</a>,
+the remnants of Martian civilization have gathered yet again to assert their dominance on the planet.
+Amidst the chaos, the robots grew to form two opposing factions:
+the Research Engineering Division (Red) and the Branched Logistics Union of Electronicists (Blue).
+<strong>Battlecode: Campaign</strong> is set in a tumultuous election in the struggle for longstanding peace.</p>
+<p>At the center of the battle for precious votes are impassioned speeches imbued with heartfelt conviction,
+in the pursuit of a growing army of robotic politicians.
+However, renowned robot historians have discovered that success often comes with slander and sabotage,
+and both parties realise that reality is no different on Mars.</p>
+<p>The history, and indeed the future, of Mars is being written now.
+You are to lead your party to victory,
+but you must beware, for the campaign is especially thick with calumny,
+and your opponents are working against you.
+Your objective is to overcome your political obstacles and win the election--at all costs.</p>
+<h1 id="environment">Environment</h1>
+<p>In <strong>Battlecode: Campaign</strong>, you will write code to control your team of robots,
+and lead your party to victory.</p>
+<p>In each Campaign battle, your robots will face an opponent party of robots on the game map.
+The game is turn-based, taking place over 1500 rounds:
+in every round, each robot takes one turn, in order of creation.
+Each robot receives limited computation time per turn,
+as described in the <a href="#bytecodelimits">Bytecode Limits</a> section.</p>
+<h2 id="overview-map">Overview: Map</h2>
+<p>The world of Mars is a discrete 2-dimensional rectangular grid, of size ranging between $32\times32$ and $64\times64$.
+The bottom-left corner of the map will have integer coordinates generated uniformly at random between 10,000 and 30,000;
+in other words, all map coordinates will be offset by this amount.
+Coordinates increase East (right) and North (up).</p>
+<hr/>
+<ul>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>(12345, 23463) --&gt; |   |   |   |   |   |   |   |   | &lt;-- (12352, 23463)   *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>|   |   |   |   |   |   |   |   |                      *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>|   |   |   |   |   |   |   |   |                      *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>|   |   |   |   |   |   |   |   |                      *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>|   |   |   |   |   |   |   |   |                      *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>|   |   |   |   |   |   |   |   |                      *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>|   |   |   |   |   |   |   |   |                      *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+<li>(12345, 23456) --&gt; |   |   |   |   |   |   |   |   | &lt;-- (12352, 23456)   *</li>
+<li>+---+---+---+---+---+---+---+---+                      *</li>
+</ul>
+<hr/>
+<p>The map defines the Martian terrain:
+each map square has a certain <strong>passability</strong>, which is a real number between 0.1 and 1.0, inclusive.
+Squares with lower passability values are covered in Martian swamp and slow down robot actions;
+this is described in more detail in the <a href="#robots">Robots</a> section.</p>
+<p>The map also defines the locations of the starting units.
+At the beginning of a match, each team will own between 1 and 3 Enlightenment Centers.
+These buildings serve as the foundation of your army, and are where your new politicians will be educated.
+There may also be up to 6 neutral Enlightenment Centers scattered on the map,
+which your team may wish to acquire.</p>
+<p>In order to prevent maps from favoring one player over another,
+it is guaranteed that Mars is always symmetric by either a rotation or reflection.</p>
+<h2 id="overview-influence">Overview: Influence</h2>
+<p>The core resource is <strong>influence</strong>.
+Wielding influence enables you to amass a larger and more powerful army of robots.
+Influence is not a global resource: your team's influence is distributed among your Enlightenment Centers,
+and is generated passively both by the Enlightenment Centers and by specific robot types.</p>
+<p>Each robot has a hard limit of $10^8$ influence: any influence in excessive of this will be permanently lost.</p>
+<h2 id="overview-votes">Overview: Votes</h2>
+<p>The objective of <strong>Battlecode: Campaign</strong> is to win the most votes.
+Each round, one citizen's vote is up for auction.
+Each Enlightenment Center may bid a non-negative amount of influence to win that vote,
+and Enlightenment Center which enters the highest bid will win that vote for its team.</p>
+<p>The victory conditions and tiebreakers are described in more detail in the <a href="#victory">Victory</a> section.</p>
+<h1 id="robots">Robots</h1>
+<p>Each robot runs an independent copy of your code.
+It acts given only its own nearby surroundings through <strong>actions</strong>,
+such as movement and special abilities.
+Robots are assigned unique random IDs no smaller than 10,000.</p>
+<p>Each action (movement or active ability) incurs a <strong>cooldown penalty</strong>,
+which varies for different robot types;
+robots can only perform actions when their cooldown is less than 1.
+Performing an action adds a corresponding cooldown penalty to the robot's total cooldown, given by
+$$ \frac{\text{base cooldown value}}{\text{passability of current map square}} $$</p>
+<p>Each round, all robots' cooldowns will decrease by 1,
+regardless of whether they choose to take an action.</p>
+<h2 id="overview">Overview</h2>
+<p><strong>Units</strong> are robots which can move; these will be your team's primary means of combat.
+Different types of units have different special abilities,
+and success in the election will depend on how your team uses these abilities to your advantage.</p>
+<p>You are able to create units by transferring part of your influence to the new unit.
+The influence you spend is an integer parameter $C$,
+which you may choose for each new unit you create.
+Newly built politicians and muckrakers will have a cooldown of 10 rounds.</p>
+<p>The <strong>conviction</strong> of a unit describes how loyal it is to your party;
+by transferring more influence,
+you will obtain units that have greater conviction and are therefore more loyal.</p>
+<p><strong>Buildings</strong> are immobile robots;
+the only type of available building is Enlightenment Centers.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Enlightenment Center</th>
+<th>Politician</th>
+<th>Slanderer</th>
+<th>Muckraker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Class</strong></td>
+<td>Building</td>
+<td>Unit</td>
+<td>Unit</td>
+<td>Unit</td>
+</tr>
+<tr>
+<td><strong>Influence</strong></td>
+<td>Cannot be created</td>
+<td>$C$ (variable)</td>
+<td>$C$ (variable)</td>
+<td>$C$ (variable)</td>
+</tr>
+<tr>
+<td><strong>Minimum influence</strong></td>
+<td>N/A</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Initial conviction</strong>[^1]</td>
+<td>= current influence</td>
+<td>$\lceil1.0C\rceil$</td>
+<td>$\lceil1.0C\rceil$</td>
+<td>$\lceil0.7C\rceil$</td>
+</tr>
+<tr>
+<td><strong>Initial cooldown</strong></td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Base action cooldown</strong></td>
+<td>2.0</td>
+<td>1.0</td>
+<td>2.0</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td><strong>Action radius squared</strong></td>
+<td>2</td>
+<td>9</td>
+<td>0</td>
+<td>12</td>
+</tr>
+<tr>
+<td><strong>Sensor radius squared</strong></td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Detection radius squared</strong></td>
+<td>40</td>
+<td>25</td>
+<td>20</td>
+<td>40</td>
+</tr>
+<tr>
+<td><strong>True sense</strong></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Ability</strong>[^2]</td>
+<td>Bid</td>
+<td>Empower</td>
+<td>Embezzle, Camouflage</td>
+<td>Expose</td>
+</tr>
+<tr>
+<td><strong>Bytecode limit</strong></td>
+<td>20,000</td>
+<td>15,000</td>
+<td>7,500</td>
+<td>15,000</td>
+</tr>
+</tbody>
+</table>
+<p>[^1] The $\lceil\cdot\rceil$ denotes the <em>ceiling</em> function, which you may read more about
+     <a href="https://en.wikipedia.org/wiki/Floor_and_ceiling_functions" rel="noopener noreferrer" target="_blank">here</a>.
+[^2] an advanced mechanic; see below</p>
+<h2 id="note-radius-squared">Note: radius squared</h2>
+<p>To preserve integer arithmetic, all distances are measured in distance-squared units.
+For example, a location 3 squares east and 4 squares north is a distance of $3^2+4^2=25$ squared-units away,
+and all locations within a distance of 25 squared-units form a circle of radius 5.
+If you wish, you may obtain the true Euclidean distance by taking the square-root of this value.</p>
+<h2 id="movement">Movement</h2>
+<p>Units may choose to move to unoccupied adjacent tiles.
+This is legal when all of the following constraints are met.</p>
+<ul>
+<li>The unit's cooldown is low enough to perform an action.</li>
+<li>The destination tile is adjacent to the current location (the 8 tiles around the unit's current location).</li>
+<li>The destination tile is not occupied by another robot.</li>
+</ul>
+<p>Moving will then increase the robot's action cooldown.</p>
+<h2 id="sensing-detecting-and-vision">Sensing, detecting and vision</h2>
+<p>Each map square has a passability value,
+and each robot has a number of characteristics
+including its robot type, influence, and current conviction.</p>
+<p>All robots may <strong>sense</strong> the passability of nearby map squares and any robots located on them.
+Each robot has a specific sensor radius,
+and is able to sense map properties and robots within that range.
+However, there is the exception that <strong>politicians and slanderers do not have true sense</strong>:
+this means they are unable to distinguish between other politicians and slanderers.
+To them, all slanderers will appear to be politicians.</p>
+<p>Additionally, robots can <strong>detect</strong> the presence of robots near them,
+without sensing any properties about those robots other than their location.
+Muckrakers have a larger detection radius than sensor radius,
+and so are able to detect robots further away than they can sense.</p>
+<h2 id="robots-detail">Robots: detail</h2>
+<h3 id="politicians">Politicians</h3>
+<p>Politicians are the lifeblood of political parties, converting other robots to their cause.
+They move around the map, and may choose to give an impassioned speech that applies their own conviction to a small radius.
+The politician is then destroyed, as delivering speeches is tremendously exhausting.</p>
+<ul>
+<li><strong>Sensing</strong>: will see other slanderers to be politicians.</li>
+<li><strong>Empower (active ability)</strong>: Gives a speech to surrounding units in a specified range,
+which can be up to the politician's action radius.
+All robots within that range will be affected by the speech.
+Specifically:
+<ul>
+<li>The robot uses all of its remaining conviction to give a speech.
+However, 10 units of conviction will be lost:
+if the politician has less than 10 conviction, the speech will not affect other robots at all.</li>
+<li>If there are $n$ nearby robots,
+then the remaining conviction will be divided into $n$ equal parts.</li>
+<li>Each friendly unit will gain conviction, capped at the unit's initial conviction.
+Any buffs from Muckrakers <strong>will</strong> be applied here.</li>
+<li>Each friendly building will gain conviction.
+Friendly buildings <strong>do not receive</strong> buffs from Muckrakers.</li>
+<li>Each non-friendly (enemy or neutral) robot will lose conviction.
+If its conviction becomes negative, then:
+<ul>
+<li>Politicians will be <strong>converted</strong> to your team,
+with conviction equal to the absolute value of the difference,
+capped at the robot's initial conviction.</li>
+<li>Slanderers and muckrakers will be destroyed.</li>
+<li>Buildings will be <strong>converted</strong> to your team,
+although the excess conviction <strong>does not receive</strong> any buffs from Muckrakers.</li>
+</ul></li>
+<li>Unused conviction (i.e. conviction lost due to conviction caps) will be lost forever,
+with echoes of the speech carried away by the Martian wind.</li>
+</ul></li>
+</ul>
+<p>Robot flags may be reset if the robot changes team.
+If the robot rejoins your team later, you are <strong>not guaranteed</strong> that it will have the same ID,
+and it <strong>will be possible</strong> that a new copy of your code will be created to control the robot
+(so your old controller is erased).</p>
+<h3 id="slanderers">Slanderers</h3>
+<p>Slanderers advance the party's political agenda by spreading falsehoods, generating influence for the Enlightenment Center that had created it.</p>
+<ul>
+<li><strong>Sensing</strong>: will see other slanderers to be politicians.</li>
+<li><strong>Embezzle (passive ability)</strong>: Suppose the slanderer has $x$ influence.
+For 50 turns after being created,
+as long as both it and the Enlightenment Center that created it are friendly,
+that Enlightenment Center passively receives
+$\left\lfloor\left(\frac{1}{50}+0.03e^{-0.001x}\right)\cdot x\right\rfloor$ influence per round [^3].</li>
+<li><strong>Camouflage (passive ability)</strong>: 300 rounds after being created,
+the slanderer's claims fade from citizens' memory,
+and it transforms into a politician of equal conviction.</li>
+</ul>
+<p>You have no control over the Embezzle and Camouflage abilities of Slanderers, as these occur passively.</p>
+<p>[^3] The $\lfloor\cdot\rfloor$ denotes the <em>floor</em> function, which you may read more about
+     <a href="https://en.wikipedia.org/wiki/Floor_and_ceiling_functions" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<h3 id="muckrakers">Muckrakers</h3>
+<p>Muckrakers search the map, exposing the lies of enemy slanderers.</p>
+<ul>
+<li><strong>Sensing</strong>: Can sense robot details in a smaller radius than it can detect robots.</li>
+<li><strong>Expose (active ability)</strong>: Targets an enemy slanderer, exposing its lies and destroying it.
+For the next 50 turns,
+all speeches made by the muckraker's team will have a multiplicative factor of
+$1+0.001\cdot(\text{slanderer's influence})$ applied to the total conviction of the speech,
+after the 10 units of conviction are deducted.
+If multiple slanderers are exposed, the total slanderer influence accumulates.</li>
+</ul>
+<h3 id="enlightenment-centers">Enlightenment Centers</h3>
+<p>Enlightenment Centers build politicians, slanderers and muckrakers,
+and are your gateway to influence election victory.
+They cannot be built, and can only change teams due to being empowered by politician speeches.</p>
+<ul>
+<li>Either neutral or owned by a team.
+<ul>
+<li>Enlightenment Centers initially belonging to a team will have 150 influence.</li>
+<li>Neutral enlightenment centers have a predetermined amount of influence between 50 and 500.</li>
+</ul></li>
+<li><strong>Build robot (active ability)</strong>: Spawn a unit of a specified type on an adjacent square,
+transferring part of the Enlightenment Center's influence to the newly spawned unit.</li>
+<li><strong>Bid</strong>: Bid influence for a vote.
+This is described in more detail in the <a href="#victory">Victory</a> section below.
+This action does not affect or depend on the robot's cooldown.</li>
+<li>When affiliated with a team, passively generate influence per turn,
+where the amount generated is a function $f(t)$ of the current round number $t$.
+$$ f(t)=\left\lceil0.2\sqrt{t}\right\rceil $$</li>
+</ul>
+<h1 id="victory">Victory</h1>
+<h2 id="votes">Votes</h2>
+<p>To win <strong>Battlecode: Campaign</strong>, your team must win more votes than the opposing team.
+Each round, one citizen's vote is up for auction.
+Each Enlightenment Center may bid a non-negative amount of influence to win that vote.
+Neutral Enlightenment Centers will always bid zero.</p>
+<p>The Enlightenment Center which enters the highest bid will win that vote for its team,
+expending the influence it bid.
+The Enlightenment Center with the highest bid on the opposing team will spend half its bid influence for its failed bid,
+rounded up to the nearest integer.
+All other Enlightenment Centers will not spend any influence.</p>
+<p>If both teams have the equal highest bid,
+then the citizens will instead opt to vote for an unnamed third party.
+In this case, both teams will spend half their largest bid influence for the failed attempt.
+If multiple Enlightenment Centers within a team bid the equal highest amount,
+then ties are first broken by lowest robot age and then by lowest robot ID (same order as for Empower).</p>
+<h2 id="victory-conditions-and-tiebreakers">Victory conditions and tiebreakers</h2>
+<p>If a team loses all its robots, then it immediately loses, regardless of its vote count. Otherwise, at the conclusion of 3000 rounds, the winner is determined according to the following tiebreakers.</p>
+<ol>
+<li>Highest total vote count.</li>
+<li>Most total owned Enlightenment Centers.</li>
+<li>Highest total unit influence.</li>
+<li>The citizens of Mars flip a coin to determine the winner.</li>
+</ol>
+<h1 id="communication">Communication</h1>
+<p>Robots can only see their immediate surroundings and are independently controlled by copies of your code,
+making coordination very challenging.
+You will be unable to share any variables between them;
+note that even static variables will not be shared, as each robot will receive its own copy.</p>
+<p>To facilitate communication, each robot on the map has a flag, which it may set to any color.
+Colors are described as 24-bit integers,
+so each robot may communicate a non-negative integer less than $2^{24}$.
+A robot's flag is visible to all other robots that can sense it, even enemy robots.
+Flag colors will persist from each round to the next unless they are changed;
+however, changing the flag color will incur a bytecode cost (see <a href="#bytecodelimits">below</a>).</p>
+<p>Additionally, enlightenment centers can see the flags of all robots,
+and all robots can see the flags of all enlightenment centers.</p>
+<h1 id="bytecode-limits">Bytecode limits</h1>
+<p>Robots are also very limited in the amount of computation they are allowed to perform per turn.
+Bytecodes are a convenient measure of computation in languages like Java,
+where one Java bytecode corresponds roughly to one basic operation such as "subtract" or "get field",
+and a single line of code generally contains several bytecodes.
+(For details see <a href="http://en.wikipedia.org/wiki/Java_bytecode" rel="noopener noreferrer" target="_blank">here</a>).
+Because bytecodes are a feature of the compiled code itself,
+the same program will always compile to the same bytecodes and thus take the same amount of computation on the same inputs.
+This is great, because it allows us to avoid using time as a measure of computation,
+which leads to problems such as nondeterminism.
+With bytecode cutoffs, re-running the same match between the same bots produces exactly the same results--a feature you will find very useful for debugging.</p>
+<p>Every round each robot sequentially takes its turn.
+If a robot attempts to exceed its bytecode limit
+(usually unexpectedly, if you have too big of a loop or something),
+its computation will be paused and then resumed at exactly that point next turn.
+The code will resume running just fine, but this can cause problems if,
+for example, you check if a tile is empty, then the robot is cut off and the others take their turns,
+and then you attempt to move into a now-occupied tile.
+Instead, use the <code>Clock.yield()</code> function to end a robot's turn.
+This will pause computation where you choose, and resume on the next line next turn.</p>
+<p>The per-turn bytecode limits for various robots are as follows:</p>
+<ul>
+<li>Politician: 15,000</li>
+<li>Slanderer: 7,500</li>
+<li>Muckraker: 15,000</li>
+<li>Enlightenment Center: 20,000</li>
+</ul>
+<p>Some standard functions such as the math library and sensing functions have fixed bytecode costs,
+available <a href="https://github.com/battlecode/battlecode21/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/MethodCosts.txt" rel="noopener noreferrer" target="_blank">here</a>.
+More details on this at the end of the spec.</p>
+<h1 id="other-resources-and-utilities">Other resources and utilities</h1>
+<h2 id="sample-player">Sample player</h2>
+<p><a href="https://github.com/battlecode/battlecode21-scaffold" rel="noopener noreferrer" target="_blank">examplefuncsplayer</a>,
+a simple player which performs various game actions, is included with battlecode.
+It includes helpful comments and is a template you can use to see what <code>RobotPlayer</code> files should look like.</p>
+<p>If you are interested, you may find the full game engine implementation
+<a href="https://github.com/battlecode/battlecode21/blob/master/engine/src/main/battlecode/" rel="noopener noreferrer" target="_blank">here</a>.
+This is not at all required, but may be helpful if you are curious about the engine's implementation specifics.</p>
+<h2 id="debugging">Debugging</h2>
+<p>Debugging is extremely important. See the <a href="http://2021.battlecode.org/debugging" rel="noopener noreferrer" target="_blank">debugging tips</a> to learn about our useful debug tools.</p>
+<h2 id="monitoring">Monitoring</h2>
+<p>The <code>Clock</code> class provides a way to identify the current round (<code>rc.getRoundNum()</code>),
+and how many bytecodes have been executed during the current round (<code>Clock.getBytecodeNum()</code>).</p>
+<h2 id="gameactionexceptions">GameActionExceptions</h2>
+<p><code>GameActionException</code>s are thrown when something cannot be done.
+It is often the result of illegal actions such as moving onto another robot,
+or an unexpected round change in your code.
+Thus, you must write your player defensively and handle <code>GameActionException</code>s judiciously.
+You should also be prepared for any ability to fail and make sure that this has as little effect as possible on the control flow of your program.</p>
+<p>Throwing any <code>Exception</code>s cause a bytecode penalty of 500 bytecodes.
+Unhandled exceptions may paralyze your robot.</p>
+<h2 id="complete-documentation">Complete documentation</h2>
+<p>Every function you could possibly use to interact with the game can be found in our <a href="https://raw.githubusercontent.com/javadoc/" rel="noopener noreferrer" target="_blank">javadocs</a>.</p>
+<h1 id="other-restrictions">Other restrictions</h1>
+<h2 id="java-language-usage">Java language usage</h2>
+<p>Players may use classes from any of the packages listed in <code>AllowedPackages.txt</code>,
+except for classes listed in <code>DisallowedPackages.txt</code>. 
+These files can be found <a href="https://github.com/battlecode/battlecode21/tree/master/engine/src/main/battlecode/instrumenter/bytecode/resources" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p>Furthermore, the following restrictions apply:</p>
+<p><code>Object.wait</code>, <code>Object.notify</code>, <code>Object.notifyAll</code>, <code>Class.forName</code>, and <code>String.intern</code> are not allowed.
+<code>java.lang.System</code> only supports <code>out</code>, <code>arraycopy</code>, and <code>getProperty</code>.
+Furthermore, <code>getProperty</code> can only be used to get properties with names beginning with <code>"bc.testing."</code>.
+<code>java.io.PrintStream</code> may not be used to open files.</p>
+<p>Note that violating any of the above restrictions will cause the robots to freeze when run,
+even if the source files compile without problems.</p>
+<h2 id="memory-usage">Memory usage</h2>
+<p>Robots must keep their memory usage reasonable.
+If a robot uses more than 8 Mb of heap space during a tournament or scrimmage match, the robot may freeze.</p>
+<h2 id="more-information-on-bytecode-costs">More information on bytecode costs</h2>
+<p>Classes in <code>java.util</code>, <code>java.math</code>, and scala and their subpackages are bytecode counted as if they were your own code.
+The following functions in <code>java.lang</code> are also bytecode counted as if they were your own code.</p>
+<div>
+<pre><span></span><code><span>Math</span><span>.</span><span>random</span>
+<span>StrictMath</span><span>.</span><span>random</span>
+<span>String</span><span>.</span><span>matches</span>
+<span>String</span><span>.</span><span>replaceAll</span>
+<span>String</span><span>.</span><span>replaceFirst</span>
+<span>String</span><span>.</span><span>split</span>
+</code></pre>
+</div>
+<p>The function <code>System.arraycopy</code> costs one bytecode for each element copied.
+All other functions have a fixed bytecode cost.
+These costs are listed in the <a href="https://github.com/battlecode/battlecode21/blob/master/engine/src/main/battlecode/instrumenter/bytecode/resources/MethodCosts.txt" rel="noopener noreferrer" target="_blank"><code>MethodCosts.txt</code> file</a>.
+Methods not listed are free.
+The bytecode costs of <code>battlecode.common</code> functions are also listed in the javadoc.</p>
+<p>Basic operations like integer comparison and array indexing cost small numbers of bytecodes each.</p>
+<p>Bytecodes relating to the creation of arrays (specifically <code>NEWARRAY</code>, <code>ANEWARRAY</code>, and <code>MULTIANEWARRAY</code>;
+see <a href="https://en.wikipedia.org/wiki/Java_bytecode_instruction_listings" rel="noopener noreferrer" target="_blank">here</a> for reference) have an effective cost greater than a single bytecode.
+This is because these instructions, although they are represented as a single bytecode,
+can be vastly more expensive than other instructions in terms of computational cost.
+To remedy this, these instructions have a bytecode cost equal to the total length of the instantiated array.
+Note that this should have minimal impact on the typical team,
+and is only intended to prevent teams from repeatedly instantiating excessively large arrays.</p>
+<h1 id="lingering-questions-and-clarifications">Lingering questions and clarifications</h1>
+<p>If something is unclear, direct your questions to our <a href="https://discord.gg/N86mxkH" rel="noopener noreferrer" target="_blank">Discord</a> where other people may have the same question.
+We'll update this spec as the competition progresses.</p>
+<h1 id="changelog">Changelog</h1>
+<ul>
+<li><p>Version 2021.3.0.5 (2/2/21)</p>
+<ul>
+<li>Release all maps</li>
+</ul></li>
+<li><p>Version 2021.3.0.4 (1/28/21)</p>
+<ul>
+<li>Update client stats display</li>
+</ul></li>
+<li><p>Version 2021.3.0.3 (1/28/21)</p>
+<ul>
+<li>Client (thanks to a PR from Team California Roll)
+<ul>
+<li>Display team income</li>
+<li>Represent conviction with unit size</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.3.0.2 (1/23/21)</p>
+<ul>
+<li>Fix client buff display</li>
+</ul></li>
+<li><p>Version 2021.3.0.1 (1/22/21)</p>
+<ul>
+<li>No changes: redeploy was needed for technical reasons</li>
+</ul></li>
+<li><p>Version 2021.3.0.0 (1/22/21)</p>
+<ul>
+<li>Muckraker buff changed from exponential to linear (1st order Taylor expansion)</li>
+<li>Buff has no effect on friendly enlightnment centers</li>
+<li>Empowering now gets taxed before buff is applied</li>
+</ul></li>
+<li><p>Version 2021.2.4.3 (1/20/21)</p>
+<ul>
+<li>Make new maps visible in Client</li>
+<li>Fix bid tracking</li>
+</ul></li>
+<li><p>Version 2021.2.4.2 (1/20/21)</p>
+<ul>
+<li>Release Sprint 2 maps</li>
+<li>Client
+<ul>
+<li>Allow upload of .map21 files in map editor</li>
+<li>Track max bids (losing bids are only tracked for new replays)</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.2.4.1 (1/16/21)</p>
+<ul>
+<li>Client
+<ul>
+<li>Track more info (buffs will only work for new replays)</li>
+<li>Add profiler (thanks to a PR from Team camel_case)</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.2.4.0 (1/16/21)</p>
+<ul>
+<li>Interface change:
+<ul>
+<li><code>senseNearbyRobots</code> and <code>detectNearbyRobots</code> no longer give any guarantees on return order.</li>
+</ul></li>
+<li>Map update:
+<ul>
+<li>All map neutral ECs are now legal.</li>
+<li>Exclude map Cow from scrimmages as it is too large (you can keep it for testing if you want).</li>
+</ul></li>
+<li>Bug fix:
+<ul>
+<li>Fix issue where EC conviction and influence become unequal after big flip.</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.2.3.0 (1/13/21)</p>
+<ul>
+<li>Reduce number of rounds per game (3000 -&gt; 1500)</li>
+<li>Upload maps from Sprint Tournament 1</li>
+</ul></li>
+<li><p>Version 2021.2.2.0 (1/12/21)</p>
+<ul>
+<li>Limit maximum robot influence to $10^8$, and supply <code>GameConstants.ROBOT_INFLUENCE_LIMIT</code>.</li>
+</ul></li>
+<li><p>Version 2021.2.1.2 (1/11/21)</p>
+<ul>
+<li>Client
+<ul>
+<li>Track more information</li>
+<li>Small visual changes</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.2.1.1 (1/11/21)</p>
+<ul>
+<li>Properly include the engine sources with the deployment</li>
+</ul></li>
+<li><p>Version 2021.2.1.0 (1/11/21)</p>
+<ul>
+<li>Add command-line option to disable all indicator dots.
+Can be achieved by adding <code>-Dbc.engine.show-indicators=false</code> to the <code>build.gradle</code> file.</li>
+</ul></li>
+<li><p>Version 2021.2.0.3 (1/10/21)</p>
+<ul>
+<li>Client
+<ul>
+<li>Revamp map editor (thanks to a PR from Team Double J)</li>
+<li>Performance improvements</li>
+<li>Terraformed Mars</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.2.0.2 (1/8/21)</p>
+<ul>
+<li>Fix incorrect muckraker initial cooldown (15 -&gt; 10)</li>
+</ul></li>
+<li><p>Version 2021.2.0.1 (1/8/21)</p>
+<ul>
+<li>Finish incomplete release</li>
+</ul></li>
+<li><p>Version 2021.2.0.0 (1/8/21)</p>
+<ul>
+<li>Breaking changes:
+<ul>
+<li>Change slanderer influence function from linear to exponential decay, preventing exponential growth</li>
+<li>Remove <code>GameConstants.MAX_ROBOT_ID</code>
+(cannot guarantee reasonable upper bound as new IDs are generated when robots change teams)</li>
+</ul></li>
+<li>Major game spec changes:
+<ul>
+<li>Newly built politicians and muckrakers have an action cooldown of 10 rounds</li>
+<li>Guarantee no more than 6 neutral Enlightenment Centers</li>
+</ul></li>
+<li>Other adjusted constants
+<ul>
+<li>Muckraker buff exponentiation base decreased from 1.01 to 1.001</li>
+<li>Significantly increased bytecode limits</li>
+</ul></li>
+<li>New features:
+<ul>
+<li>Add <code>RobotController::expose(int id)</code></li>
+<li>New maps for experimentation</li>
+<li>Add option to disable logs processing in client</li>
+</ul></li>
+<li>Bug fixes
+<ul>
+<li>Fix reset of non-fatal damage to units</li>
+<li>Minor client bug fixes</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.1.0.3 (1/5/21)</p>
+<ul>
+<li>Spec clarifications:
+<ul>
+<li>Clarify cooldowns for Enlightenment Center abilities</li>
+<li>Clarify what happens on robot team conversion</li>
+</ul></li>
+<li>Client bugfixes
+<ul>
+<li>Corrected influence and conviction tracking</li>
+<li>Handles neutral enlightenment centers</li>
+<li>Fixed animations and various crashes during game playback</li>
+</ul></li>
+</ul></li>
+<li><p>Version 2021.1.0.2 (1/4/21)</p>
+<ul>
+<li>Registered maptestsmall in client</li>
+</ul></li>
+<li><p>Version 2021.1.0.1 (1/4/21)</p>
+<ul>
+<li>Fixed map extensions in client, scaffold</li>
+<li>Implemented enlightenment centers can get flags of all bots</li>
+</ul></li>
+<li><p>Version 2021.1.0.0 (1/4/21)</p>
+<ul>
+<li>Initial release</li>
+</ul></li>
+</ul>
+
+  </main>
+</body>
+</html>

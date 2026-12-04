@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2005 · RoboCraft specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html" target="_blank" rel="noopener noreferrer">RoboCraft specifications</a></p>
+    
+<table>
+<tr>
+<td>
+<h1><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/index.html" rel="noopener noreferrer" target="_blank">6.370 2005</a>: Specifications</h1>
+</td>
+</tr>
+<tr><td>
+
+
+<h2>Table of Contents</h2>
+<ul>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#intro" rel="noopener noreferrer" target="_blank">Introduction</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#world" rel="noopener noreferrer" target="_blank">Robocraft World Overview</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#robovm" rel="noopener noreferrer" target="_blank">The RoboVM</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#robots" rel="noopener noreferrer" target="_blank">Robot Types</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#abilities" rel="noopener noreferrer" target="_blank">Robot Abilities</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#writing" rel="noopener noreferrer" target="_blank">Writing Your Player</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#matches" rel="noopener noreferrer" target="_blank">Matches &amp; Maps</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#disclaimer" rel="noopener noreferrer" target="_blank">Disclaimer</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixA" rel="noopener noreferrer" target="_blank">Appendix A: Robot Ability Table</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixB" rel="noopener noreferrer" target="_blank">Appendix B: Robot Characteristics</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixC" rel="noopener noreferrer" target="_blank">Appendix C: Other Game Constants</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixD" rel="noopener noreferrer" target="_blank">Appendix D: Javadocs</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixE" rel="noopener noreferrer" target="_blank">Appendix E: Sensor and Attack Range Diagrams</a></li>
+</ul>
+
+
+<h2 id="intro">Introduction</h2>
+<p>This year's competition will once again be to write Java programs
+that play the game of Robocraft.  Robocraft is a realtime strategy
+game in which teams of robots battle each other head-to-head.  There
+are some important differences between Robocraft and the traditional
+realtime strategy games you may be familiar with:</p>
+<ul>
+<li> There is no omniscient player controlling a team.  Instead, each
+robot is controlled by its own instance of a Java program.</li>
+<li>Resources are not gathered and expended from a team's single
+  account.  Instead, each robot manages its own resources.</li>
+<li>There is no human intervention in the action of your robot army.
+  Once a match begins, software controls all the robots in the game,
+  until the match ends.</li>
+</ul>
+<p>The screenshot below is an example of a graphical view of a
+Robocraft match.  A Robocraft match is between two teams of robots
+which compete on a Robocraft map, trying to accomplish some objective.
+This year's objective is to capture the opposing team's flag and bring
+it together with your own.  As can be seen in the below image, the
+Robocraft world consists of varying terrain types, and a team consists
+of four different types of robots: Sentries, Falcons, Bombers, and
+Tanks.  The robots are autonomous and controlled by software that you
+write.  The remainder of this document will describe in detail the
+physics of the Robocraft world and how to write a player.</p>
+<img src="2005-1-figure-1.webp"/>
+
+
+<h2 id="world">Robocraft World Overview</h2>
+<p>
+<b>Map.</b> The Robocraft world is laid out on a grid of squares, each
+defined by a pair of integer coordinates. The "map" is a finite
+rectangular set of squares. Each square on the map is given a type of
+"terrain", which may be land or water. On top of the terrain sit
+GameObjects, each of which is either on the ground or in the air. A
+square may contain at most one ground object and at most one air
+object. Objects may not leave the map, and water terrain does not
+permit ground objects. All squares within the map permit air
+objects. The GameObjects that you will deal with are Mines and the
+various types of Robot.
+</p>
+<p>
+<b>Rounds.</b> Rounds are Robocraft's unit of time, defined in terms
+of bytecodes executed by a player (see the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#robovm" rel="noopener noreferrer" target="_blank">RoboVM</a> section).  In short, a player may perform a
+limited amount of computation during a single round.
+</p>
+<p>
+<b>Energon.</b> Energon is the universal life-force in the world of
+Robocraft.  Every robot has a supply of energon, and when a robot's
+energon supply falls to 0 or below, the robot "dies" and is removed
+from the game at the end of the round, unless its energon becomes
+positive before that time.  Not only do robots need energon to
+survive, but energon is also used as a resource, required to perform
+certain actions, such as spawning new robots or communicating.
+</p>
+
+
+<h2 id="robovm">The RoboVM</h2>
+<p>The Robocraft software contains a virtual machine called the
+RoboVM. It is the RoboVM that runs your compiled Java code during the
+game, and not your system's Java implementation. Compiled Java code
+(found in class files) consists of instructions called bytecodes, and
+the bytecodes that make up your player program are interpreted one by
+one by the RoboVM. This means that the RoboVM has complete control
+over the execution of your program. It also means that the only
+classes and language features accessible to your player are those
+explicitly supported by the RoboVM. 
+
+<p><b>Execution.</b> Each round, each robot's player is run for a
+certain number of bytecodes; the number is fixed for each kind of
+robot. At the end of the round, the state of the Robocraft world is
+updated. Then the next round begins and each player runs for another
+round's worth of bytecodes. Thus "time" in the Robocraft world is
+defined in terms of bytecodes executed. From the point of view of the
+player, however, the program runs <em>continuously</em>. The only
+evidence of changing rounds is that queries of the outside world
+return information that is only true for the duration of the current
+round. Furthermore, a round may end after any bytecode, even in the
+middle of evaluating an expression in your code. Individual bytecodes
+are simple instructions such as "subtract" or "get field", and Java
+statements are made up of many bytecodes. See <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#writing" rel="noopener noreferrer" target="_blank">Writing a Player</a> for more on the implications of
+this.</p>
+<p>When an ability is said to "end the current round", this is
+equivalent to saying that the ability uses up as many bytecodes as are
+left in the current round.</p>
+<p>Each robot essentially runs its own virtual machine, walled off
+from those of the other robots. Static fields are per-robot, for
+example. The only communication between robots is through broadcasting
+messages (which will be discussed later).</p>
+<p><b>Libraries.</b> The RoboVM loads its own runtime libraries,
+which contain independent but compatible implementations of most
+classes in the packages <code>java.lang</code> and
+<code>java.util</code> (but not subpackages of these), as well as
+<code>java.io.PrintStream</code> for output. Other standard Java
+library classes are not supported and are not accessible to your
+player, even if it compiles successfully with references to
+them. Notably, file access, reflection, threads, and date utilities
+are not supported. Also, the <code>synchronized</code> keyword and
+native code are not supported by the RoboVM.</p>
+<p>Note that since almost all of the classes in <code>java.lang</code>
+and <code>java.util</code> are written in Java, methods of these
+classes take up bytecodes in the same way as methods that you write.</p>
+<p>The RoboVM Java libraries are compatible with JDK 1.4 except for
+the absence of certain classes and methods. The following classes are
+absent:</p>
+<ul>
+<li><code>java.lang.ClassLoader</code></li>
+<li><code>java.lang.Compiler</code></li>
+<li><code>java.lang.InheritableThreadLocal</code></li>
+<li><code>java.lang.Package</code></li>
+<li><code>java.lang.Process</code></li>
+<li><code>java.lang.Runnable</code></li>
+<li><code>java.lang.RuntimePermission</code></li>
+<li><code>java.lang.SecurityManager</code></li>
+<li><code>java.lang.Thread</code></li>
+<li><code>java.lang.ThreadDeath</code></li>
+<li><code>java.lang.ThreadGroup</code></li>
+<li><code>java.lang.ThreadLocal</code></li>
+<li><code>java.util.Calendar</code></li>
+<li><code>java.util.Currency</code></li>
+<li><code>java.util.Date</code></li>
+<li><code>java.util.EventListener</code></li>
+<li><code>java.util.EventListenerProxy</code></li>
+<li><code>java.util.EventObject</code></li>
+<li><code>java.util.GregorianCalendar</code></li>
+<li><code>java.util.ListResourceBundle</code></li>
+<li><code>java.util.MissingResourceException</code></li>
+<li><code>java.util.Properties</code></li>
+<li><code>java.util.PropertyPermission</code></li>
+<li><code>java.util.PropertyPermissionCollection</code></li>
+<li><code>java.util.PropertyResourceBundle</code></li>
+<li><code>java.util.ResourceBundle</code></li>
+<li><code>java.util.SimpleTimeZone</code></li>
+<li><code>java.util.TimeZone</code></li>
+<li><code>java.util.Timer</code></li>
+<li><code>java.util.TimerTask</code></li>
+<li><code>java.util.WeakHashMap</code></li>
+</ul>
+<p>The following classes support only a subset of JDK 1.4:</p>
+<ul>
+<li><code>java.io.PrintStream</code></li>
+<ul><li>All <code>print</code> and
+<code>println</code> methods are supported.</li></ul>
+<li><code>java.lang.Class</code></li>
+<ul><li>The methods
+<code>toString</code>, <code>getName</code>, and <code>forName</code>
+are supported. (<code>forName</code> will not cause classes to be
+loaded that are not otherwise referenced.)</li></ul>
+<li><code>java.lang.Object</code></li>
+<ul><li>The methods
+<code>notify</code>, <code>notifyAll</code>, and <code>wait</code> are
+NOT supported.</li></ul>
+<li><code>java.lang.System</code></li>
+<ul><li><code>currentTimeMillis</code> cannot be used to get the
+current time; it will return an undefined
+value.</li><li><code>arraycopy</code> and
+<code>identityHashCode</code> are supported.</li><li><code>exit</code>
+is supported and will terminate the
+player.</li><li><code>System.out</code> and <code>System.err</code>
+are supported, but not <code>System.in</code>.</li></ul>
+</ul>
+
+
+<h2 id="robots">Robot Types</h2>
+<p>
+You will control four types of robots which vary greatly in their
+abilities. Some are ground robots, which can only traverse land, and
+some are air robots that can fly over water. Some can attack only
+ground robots, and some can attack only air robots. Additionally,
+robots vary in properties such as sensor and attack ranges, speed,
+and strength.
+</p>
+<table>
+<tr><th>Picture</th><th>Robot Type</th><th>Description</th></tr>
+<tr>
+<td><img src="2005-1-figure-2.webp"/></td>
+<td>Sentry</td>
+<td>
+A cheap and fast ground unit that attacks other ground
+units at close range.
+</td>
+</tr>
+<tr>
+<td><img src="2005-1-figure-3.webp"/></td>
+<td>Tank</td>
+<td>
+A slow and bulky ground unit that attacks air units with a ranged attack.
+</td>
+</tr>
+<tr>
+<td><img src="2005-1-figure-4.webp"/></td>
+<td>Falcon</td>
+<td>
+A quick and lightweight air unit that attacks other air units at close range.
+</td>
+</tr>
+<tr>
+<td><img src="2005-1-figure-5.webp"/></td>
+<td>Bomber</td>
+<td>
+A strong and powerful air unit that can bomb ground units below.
+</td>
+</tr>
+</table>
+
+
+<h2 id="abilities">Robot Abilities</h2>
+<p>
+Robots are instances of GameObject.  See the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/index.html" rel="noopener noreferrer" target="_blank">javadocs</a> for detailed information about the
+accessor methods for GameObjects and Robots.  This section describes
+the abilities that robots have.
+</p>
+<p><b>Abilities.</b> All abilities are accessed through method calls
+in <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html" rel="noopener noreferrer" target="_blank"><code>AbstractRobotPlayer</code></a>
+(which you will extend).  There are three different kinds of
+abilities: <ul>
+<li><i><b>Passive Abilities:</b></i> Called like normal
+methods.  Passive abilities do not affect the state of the world.
+
+<li><i><b>Active Abilities:</b></i> End the current round for the
+calling robot, once the method is called and returns. </li>
+<li><i><b>Actions:</b></i> End the current round for the calling
+robot, and also change the Robot's "current action" to a new <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/common/ActionType.html" rel="noopener noreferrer" target="_blank"><code>ActionType</code></a>.
+Once a robot is engaged in an action, it cannot engage in any other
+action for a certain number of rounds (specified in <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixB" rel="noopener noreferrer" target="_blank">Robot Characteristics</a>).  However, actions always
+take effect immediately (see Abilities and Timing, below). In
+addition, some active abilities require the robot to be idle, meaning
+not engaged in any action.  When a robot is idle, its current action
+is <code>ActionType.IDLE</code>.</li> </li></ul>
+<p>Now we shall describe some key robot abilities.  For a complete
+description of the ability methods, please refer to the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/index.html" rel="noopener noreferrer" target="_blank">javadocs</a>. For the numerical values of ranges,
+action durations, etc., see <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixB" rel="noopener noreferrer" target="_blank">Robot
+Characteristics</a>.</p>
+<p>
+<b>Direction.</b> Each robot is facing in a specific <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/common/Direction.html" rel="noopener noreferrer" target="_blank"><code>Direction</code></a>
+at any given time.  Robot players can change their direction with
+calls to the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#setDirection(robocraft.common.Direction)" rel="noopener noreferrer" target="_blank"><code>setDirection</code></a>
+active ability. A robot's current direction is important for many
+active abilities and actions.
+</p>
+<p>
+<b>Movement.</b> Robots can <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#moveForward()" rel="noopener noreferrer" target="_blank"><code>moveForward</code></a>
+and <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#moveBackward()" rel="noopener noreferrer" target="_blank"><code>moveBackward</code></a>,
+relative to the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/common/Direction.html" rel="noopener noreferrer" target="_blank"><code>Direction</code></a>
+they are currently facing.  Moving is an action ability.  Different
+robots move at different speeds.  Any ground robot may move into any
+square whose <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/common/TerrainType.html" rel="noopener noreferrer" target="_blank"><code>TerrainType</code></a>
+permits ground objects and which is not already occupied by another
+ground object.  Air robots can move into any square that is within the
+bounds of the map and is not occupied by another air robot.  A single
+movement action moves a robot to the adjacent square in front or
+behind.  Note that moving in a diagonal direction
+takes <code>sqrt(2)</code> times longer than moving in an orthogonal
+direction, rounded to the nearest integer.</p>
+<p>Movement completes as soon as it is initiated, like all actions,
+but for the purposes of animation it is drawn as if the robot moves
+smoothly over the duration of the action. In other words, once a robot
+begins to move towards an adjacent square on the screen, it is already
+there for the purposes of the game.</p>
+<p>
+<b>Sensors.</b> Robots use their sensors to inspect the world around
+them. Methods that access current information about the world require
+that the target GameObject or map square fall within the range of the
+calling robot's sensor equipment. This equipment varies between kinds
+of robots. Sensor ranges are sectors (pie-slices) of a circle centered
+at the robot's location.  The sectors are symmetric with respect to
+the robot's direction.  See <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixE" rel="noopener noreferrer" target="_blank">Appendix
+E</a> for graphical depictions of different units' sensor ranges.
+</p>
+<p>
+<b>Flags.</b> Any robot may query the location of its own team's flag
+at any time, using <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#senseTeamFlag()" rel="noopener noreferrer" target="_blank"><code>senseTeamFlag()</code></a>.
+The robot carrying your team's flag can additionally sense the
+location of the enemy team's flag, using <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#senseEnemyFlag()" rel="noopener noreferrer" target="_blank"><code>senseEnemyFlag()</code></a>.
+When a robot that is carrying a flag dies, the flag is immediately
+dropped into that robot's location.
+</p>
+<p>
+<b>Yielding.</b> Yielding is an active ability that simply ends the
+current round.  When your program has nothing better to do, it should
+<a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#yield()" rel="noopener noreferrer" target="_blank"><code>yield</code></a>
+instead of wasting bytecodes. Yielding when possible helps Robocraft
+run smoothly, and to encourage this, we award a small bonus of energon
+to a robot every time it yields.  See
+<code>GameConstants.YIELD_ENERGON_BONUS</code> in <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixC" rel="noopener noreferrer" target="_blank">Appendix C</a>.
+</p>
+<p>
+<b>Attacking.</b> Attacking is an action ability.  A robot chooses a
+map square to attack, which must be within the robot's attack range,
+and if there is a robot at that location, that robot will have its
+energon level decreased by the strength of the attack.  Different
+robots attack with different strengths and different attack ranges.
+Attack ranges are defined in a manner similar to sensor ranges
+(i.e. parameterized by the radius and angle of a sector).  Moreover,
+there are two types of attacks: a robot may <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#attackGround(robocraft.common.MapLocation)" rel="noopener noreferrer" target="_blank"><code>attackGround</code></a>
+or <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#attackAir(robocraft.common.MapLocation)" rel="noopener noreferrer" target="_blank"><code>attackAir</code></a>.
+In a ground attack, only ground robots at the attacked location can be
+harmed.  Similarly, only air robots can be harmed during an air
+attack.  Not all robots can attack both air and ground.  As with the
+movement action, attacks affect the state of the world immediately,
+and then occupy the attacking robot for a number of rounds.
+</p>
+<p>
+<b>Radio Communication.</b> Robots communicate by broadcasting
+messages. A message is an instance of class <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/Message.html" rel="noopener noreferrer" target="_blank"><code>Message</code></a>,
+and contains an array of integers, an array of Strings, and an array
+of MapLocations. When a robot broadcasts a message using the active
+ability <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#broadcastMessage(robocraft.player.Message)" rel="noopener noreferrer" target="_blank"><code>broadcastMessage</code></a>,
+the message is added to the message queue of each robot within the
+sender's communication range. Communication ranges are always
+circular. The receiving robots may use the passive ability <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#getNextMessage()" rel="noopener noreferrer" target="_blank"><code>getNextMessage</code></a>
+to retrieve the next message from their queue. This method returns
+null if there are no messages waiting. There is no other way to
+determine if there are messages in the queue, or how many there are.
+</p>
+<p>
+Any field of a Message instance may be null, and any element of
+an array may be null. Messages are essentially "cloned" when broadcast
+or received, so a single Message instance may be received, mutated,
+transmitted, mutated, and transmitted again.
+</p>
+<p>
+There is no limit to the size of messages or capacity of message
+queues, but sending a message requires an amount of energon that
+depends on the size of the message in bytes. Each integer element
+takes 4 bytes; each MapLocation takes 8 bytes, whether null or not;
+and each String element takes up a number of bytes equal to the
+length, with a minimum of 4 whether null or not. A null field of a
+Message (i.e. no array at all) takes 0 bytes. Sending a message
+requires <code>GameConstants.BROADCAST_FIXED_COST</code> in energon,
+plus <code>GameConstants.BROADCAST_COST_PER_BYTE</code> energon per
+byte. See <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixC" rel="noopener noreferrer" target="_blank">Appendix C</a>.
+</p>
+<p>
+<b>Energon.</b> Energon is the universal resource of the Robocraft
+world. Robots need energon to live and also to use certain
+abilities. A robot's energon may be temporarily negative (see
+Abilities and Timing).</p>
+<p>
+All robots start with a fixed energon level, and can gain or lose
+energon over time.  Every round that a robot is alive, it receives a
+bonus of <code>GameConstants.ROUND_ENERGON_BONUS</code>.  If a robot
+calls <code>yield()</code> before the round is up, it is rewarded an
+additional <code>GameConstants.YIELD_ENERGON_BONUS</code>.  However,
+once a robot has reached its <code>fullEnergon</code> level, it no
+longer recieves either of these bonuses.  (See the section on Robot
+Characteristics below). 
+
+<p>Robots can transfer energon between themselves using <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#transferEnergon(double)" rel="noopener noreferrer" target="_blank"><code>transferEnergon</code></a>
+and may exceed their <code>fullEnergon</code> level through a
+transfer.  Note that through transfers, a Robot may not exceed its
+<code>maxEnergon</code> level.  A robot can therefore never, under any
+circumstances, have an energon level greater
+than <code>maxEnergon</code> for that Robot.
+
+<p>
+<b>Spawning.</b> If a robot has enough energon, it may spawn a new
+robot in the square directly in front of it, by using the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#spawn(robocraft.common.RobotType)" rel="noopener noreferrer" target="_blank"><code>spawn</code></a>
+action.  Robots can only spawn when the square in front of them is
+empty and of a terrain type traversable by the child.  An air robot
+can spawn any type of air robot, and a ground robot can spawn any type
+of ground robot.  Some robots may need to get energon transfers so
+that they are above <code>fullEnergon</code> in order to spawn certain
+types. Child robots initially face in a random direction. They are
+always on the same team as their parents.
+</p>
+<p>
+The amount of energon required to spawn each robot is given in <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixB" rel="noopener noreferrer" target="_blank">Appendix B</a>.  Once a robot makes a call
+to <code>spawn</code>, the child robot appears immediately on the map
+in front of the parent and starts with that robot
+type's <code>startEnergon</code> amount of energon.  The parent is
+then engaged in <code>ActionType.SPAWNING</code> for some number of
+rounds, while the child is engaged in
+<code>ActionType.WAKING</code> for a certain number of rounds.
+</p>
+<p>
+Each team may have a maximum total
+of <code>GameConstants.TEAM_TOTAL_LIMIT</code> robots on the map at
+any given time.  Also, each team may have a maximum
+of <code>GameConstants.ROBOT_TYPE_LIMIT</code> of any one robot type.
+</p>
+<p>
+<b>Laying Mines.</b> Sentry robots have the special ability to lay
+energon land mines. A sentry can lay a mine into the square directly
+in front of it using the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#layMine(double)" rel="noopener noreferrer" target="_blank"><code>layMine</code></a>
+method. The sentry may choose the amount of energon used, subject to
+minimum and maximum constraints (see <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#appendixC" rel="noopener noreferrer" target="_blank">Appendix
+C</a> below).
+</p>
+<p>A mine may only be laid on a land square that does not contain a
+robot or flag. If a mine is laid into a square already containing a
+mine, the energon in the existing mine increases by the amount
+requested to be laid (as though there were two mines in the same
+square). Mines are generally undetectable; the exception is that a
+robot carrying a flag can sense a mine in the square in front of
+it.</p>
+<p>When a ground robot moves into a square containing a mine, the
+mine is triggered, and explodes shortly thereafter. When a mine explodes:</p>
+<ul>
+<li>It deals damage to any ground robot in the same square equal to:
+    <br/>(mine energon level) * GameConstants.MINE_DAMAGE_FACTOR</li>
+<li>It deals damage to any ground robot in one of the 8 neighboring
+     squares equal to:<br/> (mine energon level) *
+     GameConstants.MINE_DAMAGE_FACTOR *
+     GameConstants.FALLOUT_FRACTION</li>
+<li>It triggers any mines in the 8 neighboring squares</li>
+</ul>
+<p><b>Abilities and Timing.</b> During each game round, the existing
+robots are run sequentially, roughly in their order of creation. All
+active abilities and actions take effect immediately, even before the
+remaining robots of the round are run. This means that a movement
+action, for example, will not fail due to a "conflict" with another
+robot. If the robot can move forward, and does so before the end of
+the round, the movement will succeed. In the case of attacking, though
+the damage is done immediately, a robot that goes into negative energon
+is not removed until the end of the game round, i.e. after all
+robots have been run for the round. Thus a robot could theoretically
+be attacked, go into negative energon, pick up more energon and live
+within the same round.</p>
+<p>For the most part, the order in which robots are run during a round
+should have a minimal impact on gameplay. For most purposes all that
+matters is that between two consecutive rounds of a robot's execution,
+each other robot runs for one round's worth of bytecodes and
+abilities. The fact that robots do not die immediately after a fatal
+blow gives a very slight advantage to "newer" robots on offense, but
+this is expected to be negligible.</p>
+
+
+<h2 id="writing">Writing a Player</h2>
+<p>Your player program must reside in a Java package named
+<code>teamXXX</code>, where XXX is your three-digit team
+number, <i>with leading zeros included</i>. You may have
+whatever subpackages you like. You must define
+<code>teamXXX.RobotPlayer</code>, which extends
+<code>robocraft.player.AbstractRobotPlayer</code>. Whenever a new
+robot is created, your <code>RobotPlayer</code> class is instantiated
+by the game using a constructor with no arguments, and then the game
+calls your <code>run()</code> method. If this method ever finishes or
+terminates with an exception, the robot dies and is removed from the
+game. You are encouraged to wrap your code in loops and exception
+handlers so that this does not happen.</p>
+<p>Your <code>RobotPlayer</code> inherits the methods used to perform
+active abilities and actions. It also has access to
+<code>getRobot</code>, which returns a <code>Robot</code> object
+representing the calling robot. For your convenience,
+<code>AbstractRobotPlayer</code> has methods for accessing the
+properties of the player robot, such as <code>getLocation()</code>,
+which is equivalent to <code>getRobot().getLocation()</code>, except
+that the former is specified to not throw an exception.
+<code>AbstractRobotPlayer</code> implements the
+<code>GameConstants</code> interface, which means that the names of
+game constants can be used as if they are fields of your class. You
+may define other subclasses of <code>AbstractRobotPlayer</code>
+besides <code>RobotPlayer</code> in your package, and instantiate and
+run them.</p>
+<p>If you defined classes in your package called
+<code>SentryPlayer</code> and <code>FalconPlayer</code> that extend
+<code>AbstractRobotPlayer</code>, then the following might be the code
+of <code>teamXXX.RobotPlayer</code>:</p>
+<table>
+<tr><td>
+<pre>
+<b>package</b> team999;
+
+<b>import</b> robocraft.common.*;
+<b>import</b> robocraft.player.*;
+
+<b>public</b> <b>class</b> RobotPlayer <b>extends</b> AbstractRobotPlayer {
+    
+    AbstractRobotPlayer player;
+    
+    <b>public</b> RobotPlayer() {
+        <b>if</b> (getType() == RobotType.SENTRY) {
+            player = <b>new</b> SentryPlayer();
+        }
+        <b>else</b> <b>if</b> (getType() == RobotType.FALCON) {
+            player = <b>new</b> FalconPlayer();
+        }
+        <i>//...</i>
+    }
+    
+    <b>public</b> <b>void</b> run() {
+        player.run();
+    }
+}
+</pre>
+</td></tr></table>
+<p>And here is a possible implementation of
+a <code>SentryPlayer</code> that spins in a circle, laying mines when
+it has enough energon:</p>
+<table>
+<tr><td>
+<pre>
+<b>package</b> team999;
+
+<b>import</b> robocraft.common.*;
+<b>import</b> robocraft.player.*;
+  
+<b>public</b> <b>class</b> SentryPlayer <b>extends</b> AbstractRobotPlayer {
+    
+    <b>public</b> SentryPlayer() {
+    }
+    
+    <b>public</b> <b>void</b> run() {
+	<b>while</b> (<b>true</b>) {
+	    <b>try</b> {
+		<b>while</b>(getEnergonLevel() &lt; MIN_MINE_POWER)
+		    yield();
+
+		<b>while</b> (isActive())
+		    yield();
+		
+		layMine(MIN_MINE_POWER);
+		
+		<b>while</b> (isActive())
+		    yield();
+		
+		setDirection(getDirection().rotateRight());
+	    }
+	    <b>catch</b> (GameActionException e) {
+		System.out.println(<b>"GAE: "</b>+e.getMessage());
+	    }
+	}
+    }
+}
+</pre>
+</td></tr></table>
+<p>Although we do not necessarily recommend this as a winning
+strategy.</p>
+<p>As mentioned before, each robot runs the player program
+independently, and no information is shared between the robots'
+programs except for information that arrives in broadcast
+messages.</p>
+<p>Once a robot begins running your player program, the program
+retains control as long as the robot exists. Time passes as the
+bytecodes of your program are executed, but this is not directly
+detectable except through interactions with the world. (See the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/index.html#robovm" rel="noopener noreferrer" target="_blank">RoboVM</a> section.) It means, however, that
+you have to be prepared for the current round to end and the state of
+the world to change at any time. For example, if an object shows up on
+your robot's sensors and you then ask for the object's location, the
+object could theoretically now be out of sensor range, if a round has
+ended between the sensor reading and the location request, and in this
+case an exception will be thrown. Similarly, if a Robot has recently
+died then abilities referencing that robot will fail. A square seen to
+be unoccupied may become occupied before you have a chance to move
+into it. These possibilities are unavoidable, as all computation takes
+a certain number of bytecodes and only so many bytecodes fit in a
+round.</p>
+<p>One way to deal with this is to minimize the number of bytecodes
+you execute in a round. Actions and active abilities, including
+<code>yield</code>, end the current round, meaning that subsequent
+code is executed at the beginning of a new round. You could then try
+to make it likely that another action or active ability will be used
+before a round's worth of bytecodes have been executed. In any case,
+you will probably want to write your player efficiently because it
+only has so much time to "think". The <code>Clock</code> class
+provides a way to identify the current round and thus detect when a
+new round has begun, as well as to discover how many bytecodes have
+been executed during the current round and thus how many remain.</p>
+<p>One point to keep in mind regarding efficiency is that
+concatenating Strings, numbers and Objects takes up many bytecodes,
+because the classes String and StringBuffer are written in Java. When
+constructing debug messages to send to <code>System.out</code>, for
+example, you may wish to pass each piece of the message to the
+appropriate <code>System.out.print(...)</code> method rather than
+using the <code>+</code> concatenation operator. The print commands
+themselves are native and consume minimal numbers of
+bytecodes. Alternatively, see the "Debugging" section below for a way
+to print debug information without consuming bytecodes.</p>
+<p><b>GameActionExceptions.</b> There will very likely be times,
+however, when a round does end at some unpredictable place in the
+middle of your code. Therefore you must write your player defensively
+and handle GameActionExceptions judiciously. GameActionExceptions are
+thrown whenever an ability cannot be performed. This is often due to
+the changing state of the world. In this case it is usually better not
+to try to address and recover from the different kinds of
+GameActionExceptions individually, but to be prepared for any ability
+to fail and to make sure that this has as little effect as possible on
+the control flow of your program. This means catching
+GameActionExceptions close to where they may be thrown.</p>
+<p>GameActionExceptions may also be thrown by abilities as a result of
+faulty program logic as opposed to uncertainty about the world. For
+example, a robot may neglect to make sure it has enough energon before
+trying to spawn a new robot.  These kinds of exceptions should be
+preventable through good programming, and if one is thrown it may
+indicate a bug in your program. You may wish to re-throw such
+GameActionExceptions when caught, based on their error code, so that
+they are not ignored. This re-throwing could even be abstracted into a
+function called at the beginning of <code>catch</code> blocks.</p>
+<p>Since most GameActionExceptions are avoidable through programming
+logic or careful scheduling, there will be a minimal energon charge
+subtracted from your robot whenever it causes an exception to be
+thrown.  This penalty value is defined
+in <code>GameConstants.EXCEPTION_ENERGON_COST</code>, and should not
+be signficant unless you are sloppy about avoiding exceptions and
+cause many to be thrown.</p>
+<p><b>Debugging.</b> Any output that your robots print
+to <code>System.out</code> or <code>System.err</code> is directed to
+the output and error streams of the Robocraft engine, prefixed with
+information about the robot. This is very useful for debugging, but it
+can take many bytecodes to generate useful debugging output.</p>
+<p>For this reason, the RoboVM has a feature that allows you to
+separate out debugging code that is unimportant to your player's
+performance in the tournament. Methods that have names beginning with
+"<code>debug_</code>" and that have a <code>void</code> return type
+are given special status. By default, these methods are skipped during
+execution of the player. When the System property
+<code>robocraft.debugMethodsEnabled</code> is set to <code>true</code>,
+however, the methods are executed normally except that they <em>do not
+count against your robot's <code>bytecodesPerRound</code> limit</em>.
+(See the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/software.html" rel="noopener noreferrer" target="_blank">Software</a> page for more information
+about properties.) Code that prepares the arguments to such a method
+may consume bytecodes, but the body of the method and any methods that
+it invokes are not counted. This feature has a limit so as not to
+permanently stall the game engine; only 10,000 bytecodes may be
+"skipped" per round before they are once again counted in the usual
+way.
+
+<p><b>Heap Space.</b> Please keep your memory usage reasonable. If one
+of your robots uses more than 3 megabytes of memory during a match, we
+reserve the right to kill that robot or disqualify your team from that
+match.</p>
+
+
+<h2 id="matches">Matches &amp; Maps</h2>
+<p>
+Robocraft matches are between two teams at a time.  Each team begins
+with a Sentry and a Falcon, each with their <code>RobotType</code>'s
+<a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/common/RobotType.html#startEnergon()" rel="noopener noreferrer" target="_blank"><code>startEnergon</code></a>
+amount of energon.  The sentry will start out carrying its team's
+flag, and the falcon will be positioned directly above it.  The
+orientations of the robots will be random.  The teams will start in
+opposite corners of the map.
+</p>
+<p>
+<b>Objective.</b> The primary objective during a match is to capture
+the opposing team's flag and bring it together with your own.  As soon
+as a single ground robot carrying one flag picks up the other flag
+(thus holding both flags at once), the game is over and that robot's
+team wins.
+</p>
+<p>
+If many rounds elapse and neither team has captured both flags, then
+the match enters overtime, and the world begins to shrink inward from
+the outer edges.  Specifically,
+every <code>GameConstants.ROUNDS_PER_SHRINK</code> rounds, the outer
+border of the map will disappear, and any object in a border square
+will explode.  This will continue until either flag explodes, in which
+case that flag's team loses.  If a robot explodes while carrying a
+flag, the flag will explode in the next round.</p>
+<p>If both flags explode in the same round during a shrink, then the
+winning team is the team that made the most total calls to
+the <code>yield()</code> method.  If these counts are equal, the team
+with the highest total energon possessed by robots at the start of
+overtime wins. In the unlikely event that this still produces a tie,
+the 6.370 chairmen will provide an additional criterion, such as a
+rematch on a new map.
+</p>
+<p>You may detect that the map has begun shrinking using the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/robocraft/player/AbstractRobotPlayer.html#isMapShrinking()" rel="noopener noreferrer" target="_blank"><code>isMapShrinking</code></a>
+passive ability. If this returns true, you might want to move your
+flag away from the edge of the map. The shrinking of the map is not
+otherwise observable by a robot.</p>
+<p>
+<b>MapLocation Coordinates.</b> As an extra challenge, the coordinates
+of MapLocations on tournament maps are not based on the (0,0) origin.
+Instead, the coordinates are shifted; the upper-left corner of the map
+might be location (38282,1022101) (to pick two random numbers).  Thus
+you cannot use absolute map locations to infer the boundaries of the
+map.
+</p>
+<p>
+The coordinate system is oriented such that x-coordinates increase to
+the right ("east") and y-coordinates increase going down ("south").
+</p>
+<p>
+<b>Map Properties.</b> Maps will generally consist of large, connected
+areas of land terrain, separated from other areas by thin lines of
+water.  In general, all of the land areas will be fairly
+well-connected, but there will be at least 4 "dead-ends" on the map.
+Each team starts in an opposite corner area, and the entire map will
+be symmetrical enough not to favor either team.  Please refer to these
+examples that embody the spirit of such maps:
+
+<ul>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/examplemap1.jpg" rel="noopener noreferrer" target="_blank">Example Map #1</a></li>
+<li><a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/examplemap2.jpg" rel="noopener noreferrer" target="_blank">Example Map #2</a></li>
+</ul>
+</p>
+<p>
+In addition to the above, maps will specifically have the following
+properties:
+<ul>
+<li>They will be rectangular (i.e., within the rectangular bounds of
+the map, you will never get a TerrainType.OFF_MAP).</li>
+<li>Both the width and height of the Map will be between 20 and 30
+squares (inclusive).</li>
+<li>The maximum number of rounds in a match will be between 5000 and
+8000.  Once the maximum number of rounds has been reached, the match
+enters overtime and the map starts shrinking as described above.</li>
+<li>There will not be a direct ground path between the starting
+positions of the two flags.</li>
+<li>There will be some ground path between any two land squares.</li>
+</ul>
+</p>
+
+
+<h2 id="disclaimer">Disclaimer</h2>
+<p>
+We have done our best to test and balance the properties of the
+Robocraft world.  Inevitably, however, we will need to make
+adjustments in the interest of having a fair competition that allows a
+variety of creative strategies.  We will endeavor to keep these
+changes to a minimum, and release them as early as possible.  All
+changes will be carefully documented in the <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/changelog.html" rel="noopener noreferrer" target="_blank">ChangeLog</a>.
+</p>
+
+
+<h2 id="appendixA">Appendix A: Robot Ability Table</h2>
+<p>
+<h3>Passive Abilities (do not interrupt your bytecode execution)</h3>
+</p>
+<p>
+<table>
+<tr><th>Method</th> <th>Description</th></tr>
+<tr>
+<td><code>getTerrainType</code></td>
+<td>Sense the terrain at a given square</td>
+</tr>
+<tr>
+<td><code>senseNearbyGroundRobots</code></td>
+<td>return an array of nearby Robots on the ground.</td>
+</tr>
+<tr>
+<td><code>senseNearbyAirRobots</code></td>
+<td>return an array of nearby Robots in the air.</td>
+</tr>
+<tr>
+<td><code>senseMineAhead</code></td>
+<td>see if there is a mine in front of you (if you are carrying a flag).</td>
+</tr>
+<tr>
+<td><code>getGroundRobotAtLocation</code></td>
+<td>Inspect a location for a ground robot</td>
+</tr>
+<tr>
+<td><code>getAirRobotAtLocation</code></td>
+<td>Inspect a location for an airborne robot</td>
+</tr>
+<tr>
+<td><code>getFlagTeam</code></td>
+<td>Returns the team of the flag you are currently carrying.</td>
+</tr>
+<tr>
+<td><code>senseTeamFlag</code></td>
+<td>returns the location of your team's flag</td>
+</tr>
+<tr>
+<td><code>senseEnemyFlag</code></td>
+<td>returns the location of the opposing team's flag</td>
+</tr>
+<tr>
+<td><code>getNextMessage</code></td>
+<td>get the next message in your queue</td>
+</tr>
+<tr>
+<td><code>getUnitCount</code></td>
+<td>returns the number of units of a particular type your team has on the map</td>
+</tr>
+<tr>
+<td><code>isMapShrinking</code></td>
+<td>returns whether the map has begun to shrink inwards</td>
+</tr>
+</table>
+</p>
+<p>
+<h3>Active Abilities (end your bytecode execution for the round)</h3>
+</p>
+<table>
+<tr><th>Method</th> <th>Description</th></tr>
+<tr>
+<td><code>yield</code></td>
+<td>End program execution for the current round and receive an energon bonus</td>
+</tr>
+<tr>
+<td><code>setDirection</code></td>
+<td>Change your robot's direciton</td>
+</tr>
+<tr>
+<td><code>pickupFlag</code></td>
+<td>Pick up a flag</td>
+</tr>
+<tr>
+<td><code>depositFlag</code></td>
+<td>Drop your flag</td>
+</tr>
+<tr>
+<td><code>transferEnergon</code></td>
+<td>Transfer some of your energon to another robot</td>
+</tr>
+<tr>
+<td><code>broadcastMessage</code></td>
+<td>Send out a message</td>
+</tr>
+</table>
+</p>
+<p>
+<h3>Action Abilities (end your bytecode execution and require multiple rounds)</h3>
+(In the following table, rt stands for one of {RobotType.SENTRY, RobotType.TANK, RobotType.FALCON, or RobotType.BOMBER}).
+</p>
+<table>
+<tr><th>Method</th> <th>Description</th> <th>Duration</th></tr>
+<tr>
+<td><code>moveForward</code></td>
+<td>Immediately jump your robot to the square directly in front of you</td>
+<td><code>rt.moveDelayOrthogonal()</code> (for non-diagonal movement)<br/>
+<code>rt.moveDelayDiagonal()</code> (for diagonal movement)</td>
+</tr>
+<tr>
+<td><code>moveBackward</code></td>
+<td>Immediately jump your robot to the square directly behind you</td>
+<td><code>rt.moveDelayOrthogonal()</code> (for non-diagonal movement)<br/>
+<code>rt.moveDelayDiagonal()</code> (for diagonal movement)</td>
+</tr>
+<tr>
+<td><code>attackGround</code></td>
+<td>Initiate a ground attack.  Damage is dealt immediately.</td>
+<td><code>rt.attackDelay()</code></td>
+</tr>
+<tr>
+<td><code>attackAir</code></td>
+<td>Initiate an air attack.  Damage is dealt immediately.</td>
+<td><code>rt.attackDelay()</code></td>
+</tr>
+<tr>
+<td><code>layMine</code></td>
+<td>Create a mine in front of you.</td>
+<td><code>rt.mineDelay()</code></td>
+</tr>
+<tr>
+<td><code>spawn</code></td>
+<td>Create a new robot in front of you.  The robot appears immediately.</td>
+<td><code>rt.spawnDelay()</code> (for the parent)<br/>
+<code>rt.wakeDelay()</code> (for the offspring)</td>
+</tr>
+</table>
+</p>
+
+
+<h2 id="appendixB">Appendix B: Robot Characteristics</h2>
+<p>
+Robot Comparison Chart
+</p>
+
+<p>
+<table>
+<tr><th>Property</th><th>Sentry</th><th>Tank</th><th>Falcon</th><th>Bomber</th></tr>
+<tr><td colspan="5"><b>General</b></td></tr>
+<tr><td>bytecodesPerRound</td><td>2500</td><td>2500</td><td>2500</td><td>2500</td></tr>
+<tr><td>startEnergon</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+<tr><td>fullEnergon</td><td>65.0</td><td>80.0</td><td>35.0</td><td>80.0</td></tr>
+<tr><td>maxEnergon</td><td>130.0</td><td>160.0</td><td>70.0</td><td>160.0</td></tr>
+<tr><td>spawnCost</td><td>25.0</td><td>60.0</td><td>30.0</td><td>50.0</td></tr>
+<tr><td>spawnDelay</td><td>50</td><td>100</td><td>50</td><td>100</td></tr>
+<tr><td>wakeDelay</td><td>50</td><td>100</td><td>50</td><td>100</td></tr>
+<tr><td>broadcastRadius</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>isAirborne</td><td>false</td><td>false</td><td>true</td><td>true</td></tr>
+<tr><td>canLayMine</td><td>true</td><td>false</td><td>false</td><td>false</td></tr>
+<tr><td>mineDelay</td><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+<tr><td>canCarryFlag</td><td colspan="4">(! isAirborne)</td></tr>
+<tr><td colspan="5"><b>Movement</b></td></tr>
+<tr><td>moveDelayOrthogonal</td><td>20</td><td>25</td><td>15</td><td>20</td></tr>
+<tr><td>moveDelayDiagonal</td><td colspan="4">((int)Math.round((double)moveDelayOrthogonal*Math.sqrt(2.0)))</td></tr>
+<tr><td colspan="5"><b>Sensor</b></td></tr>
+<tr><td>sensorRadius</td><td>2</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td>sensorAngle</td><td>180.0</td><td>90.0</td><td>180.0</td><td>360.0</td></tr>
+<tr><td colspan="5"><b>Attack</b></td></tr>
+<tr><td>attackAngle</td><td>0.0</td><td>45.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>attackRadiusMin</td><td>0</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>attackRadiusMax</td><td>1</td><td>5</td><td>1</td><td>0</td></tr>
+<tr><td>canAttackAir</td><td>false</td><td>true</td><td>true</td><td>false</td></tr>
+<tr><td>canAttackGround</td><td>true</td><td>false</td><td>false</td><td>true</td></tr>
+<tr><td>attackDelay</td><td>15</td><td>25</td><td>15</td><td>25</td></tr>
+<tr><td>attackPower</td><td>20</td><td>15</td><td>10</td><td>50</td></tr>
+</table>
+</p>
+
+
+<h2 id="appendixC">Appendix C: Other Game Constants</h2>
+<p>
+<table>
+<tr>
+<th>Name</th>
+<th>Description</th>
+<th>Value</th>
+</tr>
+<tr>
+<td>BROADCAST_FIXED_COST</td>
+<td>Fixed cost to send a message</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>BROADCAST_COST_PER_BYTE</td>
+<td>Additional cost per byte of message size</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>YIELD_ENERGON_BONUS</td>
+<td>Amount of energon you get for calling yield()</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>ROUND_ENERGON_BONUS</td>
+<td>Amount of energon you get every round, unconditionally</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>EXCEPTION_ENERGON_COST</td>
+<td>Amount of energon you lose for causing a GameActionException</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>ROBOT_TYPE_LIMIT</td>
+<td>Max number of robots each team can have of a single RobotType at a given time</td>
+<td>24</td>
+</tr>
+<tr>
+<td>TEAM_TOTAL_LIMIT</td>
+<td>Max number of robots each team can have total at a given time</td>
+<td>32</td>
+</tr>
+<tr>
+<td>ROUNDS_PER_SHRINK</td>
+<td>Number of rounds between shrink events when a match goes into overtime.</td>
+<td>100</td>
+</tr>
+<tr>
+<td>MIN_MINE_POWER</td>
+<td>Minimum amount of energon you can use to build a mine</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>MAX_MINE_POWER</td>
+<td>Maximum amount of energon you can use to build a mine</td>
+<td>Double.MAX_VALUE</td>
+</tr>
+<tr>
+<td>MINE_DELAY_ROUNDS</td>
+<td>Rounds between mine being triggered and exploding</td>
+<td>5</td>
+</tr>
+<tr>
+<td>MINE_DAMAGE_FACTOR</td>
+<td>Multiplied by energon in a mine when computing damage</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>FALLOUT_FRACTION</td>
+<td>Fraction of mine damage neighboring squares receive when mine explodes</td>
+<td>0.1</td>
+</tr>
+</table>
+</p>
+
+
+<h2 id="appendixD">Appendix D: Javadocs</h2>
+<p>
+Please help yourself to some <a href="https://web.mit.edu/6.370/mirror/robocraft.mit.edu/contestants/spec/javadoc/index.html" rel="noopener noreferrer" target="_blank">javadocs</a>.
+</p>
+
+
+<h2 id="appendixE">Appendix E: Sensor and Attack Range Diagrams</h2>
+<h3>Key</h3>
+<p><img src="2005-1-figure-6.webp"/>   In Sensor Range</p>
+<p><img src="2005-1-figure-7.webp"/>   In Attack Range</p>
+<p><img src="2005-1-figure-8.webp"/>   In Sensor &amp; Attack Ranges</p>
+<h3>Sentry</h3>
+<p><img src="2005-1-figure-9.webp"/></p>
+<h3>Tank</h3>
+<p><img src="2005-1-figure-10.webp"/></p>
+<h3>Falcon</h3>
+<p><img src="2005-1-figure-11.webp"/></p>
+<h3>Bomber</h3>
+<p><img src="2005-1-figure-12.webp"/></p>
+
+
+
+</p></p></p></td></tr></table>
+  </main>
+</body>
+</html>

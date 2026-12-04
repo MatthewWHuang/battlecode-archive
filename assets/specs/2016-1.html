@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data: https: http:; base-uri 'none'; form-action 'none'">
+  <title>2016 · Battlecode specifications</title>
+  <style>
+:root { color-scheme: light; }
+body { margin: 0; color: #272137; background: #fbf8f1; font: 1rem/1.6 system-ui,sans-serif; overflow-wrap: anywhere; }
+main { margin: 0 auto; max-width: 75ch; padding: 1.35rem 1.5rem 2.5rem; }
+h1, h2, h3, h4 { line-height: 1.22; color: #282042; }
+h1 { font-family: Georgia,serif; }
+h2 { margin-top: 1.6em; }
+h3 { margin-top: 1.35em; }
+li + li { margin-top: .24rem; }
+a { color: #593084; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #8e5bc3; outline-offset: 3px; }
+img { display: inline-block; max-width: 100%; height: auto; }
+pre { padding: .6rem; overflow: auto; white-space: pre; }
+code, pre, kbd { background: #efe9df; font-family: ui-monospace,monospace; }
+table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 1rem 0; }
+th, td { padding: .32rem .56rem; border: 1px solid #d2c8bb; vertical-align: top; }
+th { background: #ede4d9; }
+.source { border-bottom: 1px solid #d2c8bb; color: #645673; margin: 0 0 1rem; padding-bottom: .55rem; font-size: .9rem; }
+
+
+.pdf-sheet { margin: 1em auto; width: 100%; display: block; box-shadow: 0 2px 10px #372b4330; }
+.pdf-sheet img { width: 100%; display: block; }
+.rules-nav { margin-block: .6rem 1.15rem; }
+
+</style>
+</head>
+<body>
+  <main>
+    <p class="source">Source <a href="https://s3.amazonaws.com/battlecode-releases-2016/releases/specs-1.0.0.html" target="_blank" rel="noopener noreferrer">Battlecode specifications</a></p>
+    <p>content-panel</p>
+<h1 id="battlecode-2016-gameplay-specs-v100">﻿Battlecode 2016 Gameplay Specs v1.0.0</h1>
+<p><em>We highly recommend you read the <a href="#bcd99">changelog</a> to see what's changed since the last version.</em></p>
+<p><hr/>
+For a simplified version of these specs, visit the lectures page: http://www.battlecode.org/contestants/lectures/.</p>
+<p><a name="bcd01"></a><br/></p>
+<h2 id="plot-bcd01">Plot [bcd01]</h2>
+<hr/>
+<p>Military development continues to flourish during the most recent intergalactic war. In one particular secret research facility located on the edge of a solar system, researchers have developed an aggressive computer virus that proves to be the next gold standard in sowing chaos and destruction. The virus spreads between robots and overwrites programming in order to make robots go berserk and turn against former friends and allies. Unfortunately, it was realized too late that robotic researchers might not be the safest kind of researcher for this job. As is generally the case with secret doomsday bioweapons, the virus spread within the research facility and caused most of the robots within to run rampant. The two surviving factions must now struggle for resources and attempt to survive amidst the ruins.</p>
+<p><a name="bcd02"></a><br/></p>
+<h2 id="objective-bcd02">Objective [bcd02]</h2>
+<hr/>
+<p>Zombie robots will spawn on the map and attempt to attack the players. Each player will begin with several Archons, and the player who loses all Archons first loses the game. Players must scavenge the map for resources and units as they evade or fight the zombies and opposing player faction.</p>
+<p>Good luck!</p>
+<p><a name="bcd03"></a><br/></p>
+<h2 id="robot-overview-bcd03">Robot Overview [bcd03]</h2>
+<hr/>
+<p>The Battlecode world involves many robots of different kinds. These robots can perform actions such as attacking, moving, and communicating with each other. You job is to write the code to control these robots.</p>
+<p>The Battlecode game is turn-based and divided into 'rounds'. During each round, every robot gets a 'turn' in which each robot gets a chance to run code and perform actions. Code that a robot runs costs bytecodes, either a predetermined amount for certain game functions, or otherwise the amount of Java bytecode that the code generates. A robot only has a certain amount of bytecodes per turn, after which the robot's turn is immediately ended and the computation is continued on the next turn. Using <code>Clock.yield()</code> can end a turn early, saving bytecodes and ending computation. Using lots of bytecode per round will slow your robots down!</p>
+<p>All robots have a certain amount of HP (also known by hitpoints, health, life, or such). When a robot's HP reaches zero, the robot is immediately removed from the game.</p>
+<p>Each robot also has a unique ID, uniformly generated in the range [1, 32000].</p>
+<p>In this year's game, robots can be divided into three general factions: player-controlled, zombie (non-player-controlled), and neutral (inert and also non-player-controlled). Each player-controlled robot in the Battlecode game will run the <code>run()</code> function located in its team's RobotPlayer.java file, regardless of the type of robot. Each robot runs on a separate JVM, which means that static variables in RobotPlayer.java are not actually shared. 'Zombies' are computer-controlled units that run simple algorithms.</p>
+<p><a name="bcd04"></a><br/></p>
+<h2 id="zombie-robots-overview-bcd04">Zombie Robots Overview [bcd04]</h2>
+<hr/>
+<p>This year's Battlecode game will involve an additional, computer-controlled faction.</p>
+<p>This faction controls 'Dens', which are immobile structures that spawn zombies every so often, as well as mobile 'zombies' that move around the map and attack player factions. The term 'zombies' will hereafter only refer to these mobile robots. Dens will be referred to specifically as 'Dens'.</p>
+<p>Each map will have a certain number of Dens pre-placed on it. These Dens are tough and difficult to destroy, but will not come back if destroyed. At set intervals throughout the game (the first of which may be on turn 0), zombies will spawn next to Dens. These instances are referred to as 'waves'. Zombies belonging to a wave will not disappear once the next wave begins. However, stronger and stronger zombies will be spawned wave after wave.</p>
+<p>Zombies have actiondelay systems just like player-controlled robots. Each turn, a zombie will first check whether any player-controlled unit is in its attack range. If there is one, and if the zombie is able to attack that turn, it will attack a random unit within range. Next, the zombie will check whether it can move this turn. If so, the zombie will move towards the closest (by Euclidean distance) player-controlled unit, breaking ties randomly between equally-close player-controlled units. If the zombie's path is blocked by rubble, it will spend its turn clearing the rubble instead. If it’s path is blocked by a neutral unit, it will attack that neutral unit.</p>
+<p>There are several types of zombies: a 'normal' type, a 'ranged' type, a 'fast' type, and a 'big' type. Specific unit statistics vary with the wave number, but these adjectives more or less describe the zombie's characteristics. More detailed information is available in a later section.</p>
+<p><a name="bcd05"></a><br/></p>
+<h2 id="player-robots-overview-bcd05">Player Robots Overview [bcd05]</h2>
+<hr/>
+<p>The following is an overview of the robots that players can control. Detailed unit statistics can be found in a later section.</p>
+<h4 id="archon">ARCHON</h4>
+<p>Archons are important units that cannot be constructed - the mobile equivalent of a HQ from previous years. Each team starts the game with several of these.
+- Each team starts with one to four archons pre-placed on the map.
+- Cannot attack
+- Can produce other units
+- Can activate neutral units
+- Can repair nearby units
+- Can send message signals
+- Per-turn bytecode limit of 20000</p>
+<h4 id="soldier">SOLDIER</h4>
+<p>Soldiers are all-around ranged units.
+- Mediocre attack with medium range
+- Per-turn bytecode limit of 10000</p>
+<h4 id="guard">GUARD</h4>
+<p>Guards are melee units equipped for anti-zombie combat.
+- Mediocre attack with short range
+- Bonus damage against zombies
+- High health
+- Block some damage from powerful attacks
+- Per-turn bytecode limit of 10000</p>
+<h4 id="viper">VIPER</h4>
+<p>Vipers are special units capable of infecting robots with a malignant strain of the zombie virus.
+- Weak attack with medium range
+- Attacks infect non-zombie units, slowly dealing damage over time and causing them to become zombies upon death.
+- Per-turn bytecode limit of 10000</p>
+<h4 id="turret">TURRET</h4>
+<p>Turrets are immobile, strategic emplacements designed to reinforce an area.
+- Strong attack with long range (however; also has a minimum range)
+- Cannot move
+- Cannot clear rubble
+- Can spend turns to transform into a TTM
+- Per-turn bytecode limit of 10000</p>
+<h4 id="ttm">TTM</h4>
+<p>A TTM (Turret - Transport Mode) is the packed-up, mobile mode of Turrets. TTM allows Turrets to move around for redeployment elsewhere.
+- Cannot attack
+- Cannot clear rubble
+- Can spend turns to transform into a Turret
+- Per-turn bytecode limit of 10000</p>
+<h4 id="scout">SCOUT</h4>
+<p>Scouts are fast units that move around without obstruction.
+- Cannot attack
+- Large sight radius
+- Fast
+- Movement is not obstructed by rubble
+- Can send message signals
+- Per-turn bytecode limit of 20000</p>
+<p><a name="bcd06"></a><br/></p>
+<h2 id="neutral-robots-bcd06">Neutral Robots [bcd06]</h2>
+<hr/>
+<p>Maps can start with neutral robots of player-controllable types placed on certain squares. These robots do not perform any actions until 'activated' by an Archon. When activated, a neutral robot will join the team of the Archon that activated it and run that team's player code from then onwards. The captured robot will also receive a new ID.</p>
+<p>Neutral archons can exist, but there will be no more than 4 neutral archons per map.</p>
+<p>Zombies will not attack unactivated neutral robots (when they are activated, they count as a player-controlled robot and are no longer neutral), unless their path is blocked by a neutral robot.</p>
+<p><a name="bcd07"></a><br/></p>
+<h2 id="infection-bcd07">Infection [bcd07]</h2>
+<hr/>
+<p>Non-zombie, non-den robots can become infected with the zombie virus. Any such robot that is attacked by a zombie or a Viper will become infected for a certain amount of time.</p>
+<p>When an infected robot is destroyed, it will be replaced by a zombie, whose type depends on the type of the robot. Archons will become big zombies; Vipers, Turrets and TTMs will become ranged zombies; Scouts will become fast zombies; Soldiers and Guards will become normal zombies.</p>
+<p>The infection from a a Viper's attack will also deal damage every turn until it wears off. Zombie infections last 10 turns, and viper infections last 20 turns.</p>
+<p>Robots can tell whether they and other robots are infected or not.</p>
+<p><a name="bcd08"></a><br/></p>
+<h2 id="map-overview-bcd08">Map Overview [bcd08]</h2>
+<hr/>
+<p>Each Battlecode round will be played on a map. A 'map' consists of a rectangular grid ranging from 30x30 to 80x80. Coordinates on the map are represented by 'MapLocation' objects, which hold the x and y coordinates of the location. All MapLocations are offset by the same random amount. The top left corner has coordinates in the range [0, 500].</p>
+<p>Each square of the grid may start with a certain amount of 'rubble' on it (up to 1,000,000 per square), and some squares may also have a certain number of 'parts'. Each team will start with one to four 'Archons' pre-placed on the map. Maps will also begin with an arbitrary number of 'dens' on the map. Maps are specified in xml format, which is discussed in further detail in the appendix.</p>
+<p>Each map will have a unique 'schedule' for zombie spawns, and the number and types of zombies spawned may depend on the map. Players can sense this schedule in order to vary their strategy! Schedules are discussed in further detail in the appendix.</p>
+<p>Naturally, each map will be symmetric by either a reflection or a rotation.</p>
+<p>The only possible starting units on the map are Archons, Zombie dens, and neutral units. There may be neutral archons. You can get the initial (not current) location of your team's archons or the enemy archons using <code>getInitialArchonLocations()</code>.</p>
+<p>Additional map restrictions (starting from the seeding tournament onwards):
+  - No square will start with more than 1,000,000 rubble.
+  - Each zombie den will be at least 30% closer (in terms of radiusSquared) to one team's closest archon than to the other team's closest archon.
+  - There will be no more than 4 neutral archons on the map.
+  - Maps will be no larger than 80x80.</p>
+<p><a name="bcd09"></a><br/></p>
+<h2 id="parts-bcd09">Parts [bcd09]</h2>
+<hr/>
+<p>Archons need 'Parts' to construct new robots. Each team has a certain stockpile of parts (which can be a non-integer number), and constructing robots subtracts from this stockpile. Construction costs depend on the robot type.</p>
+<p>Each team gains 2 parts per round, decreased by 0.01 parts per robot owned (part gain does not go negative, however). In addition, some squares of the map may have large caches of parts on them at the start. An archon that moves over these squares will immediately add those parts to its team's stockpile.</p>
+<p>Both teams start the game with 300 parts. You can query your team's robot count at any time with <code>getRobotCount()</code>.</p>
+<p>Part costs for robot construction can be found in the in-depth section further down.</p>
+<p>You can use <code>sensePartLocations()</code> to sense nearby MapLocations with part stocks on them, and <code>senseParts()</code> to sense parts at a particular location.</p>
+<p><a name="bcd10"></a><br/></p>
+<h2 id="rubble-bcd10">Rubble [bcd10]</h2>
+<hr/>
+<p>Each square of the map starts with some amount of 'rubble' on it. Rubble can slow down or stop robots from moving onto the square.</p>
+<p>Most robots cannot move onto a square with more than 100 rubble (&gt;= 100). Most robots moving onto a square with less than 100 but more than 50 rubble (&gt;= 50 but &lt; 100) will suffer actiondelay penalties (all actiondelay generated by the move will be doubled). Scouts, fast zombies, and big zombies are exempt from these penalties and ignore rubble entirely.</p>
+<p>When a robot on a square (both player-controlled and non-player-controlled) is destroyed without turning into a zombie, the square gains an amount of rubble equal to the robot's maximum health. The one exception is if a robot is killed by a Turret, in which the robot will leave rubble equal to one-third of its maximum health.</p>
+<p>Most robots can attempt to clear rubble from adjacent squares. A single attempt to clear rubble first removes 5% of the rubble currently on the square, followed by another flat 10 units of rubble, down to a minimum of 0.</p>
+<p><a name="bcd11"></a><br/></p>
+<h2 id="signaling-bcd11">Signaling [bcd11]</h2>
+<hr/>
+<p>Each player-controlled robot will have a queue for incoming 'signals'. All player-controlled robots are able to send a basic signal for a small bytecode and actiondelay cost. A sent signal is immediately placed in the signal queues of all player-controlled robots (including enemy robots) within signaling range (the range of a broadcasted signal can be increased at an increased cost). Basic signals include the location, team, and ID of the sending robot and nothing else. Archons and Scouts are capable of sending 'message signals', which contain two additional integer values as well as location, team, and ID.</p>
+<p>A robot can retrieve the next signal in its queue at any time during its execution or retrieve its entire queue.</p>
+<p>Note that robots on both teams will receive sent signals if they are in range. Robots that are being built will still receive signals.</p>
+<p>Non-player-controlled robots do not use or react to signals whatsoever.</p>
+<p>When sending a signal, you can use either the <code>broadcastSignal</code> or <code>broadcastMessageSignal</code> methods. The last argument of both methods is the square of the broadcast radius. Sending a signal with a (squared) range of (sightRange * (2+x)) increases both weapon and core delays by (0.05 + 0.03x), and costs 100 bytecode. In the formula, both ranges are expressed in squared units (a distance of sqrt(5) is equivalent to 5 squared units).</p>
+<p>There are some limitations to signaling. On any turn, one robot cannot send more than 5 basic signals and 20 message signals. A robot's signal queue will never exceed 1000 in size. If a signal queue is at its maximum size and a new signal arrives, then the oldest one will be removed.</p>
+<p><em>Finally, an important thing to know:</em> in Battlecode, we express distances using the squared values of the distances. That way, all distances are integers and our code becomes a lot simpler. For example, if we have a robot at location (2, 3) and another robot at robot (7, 4), then the Euclidean distance is sqrt(26). In Battlecode, we would instead say that they are within a radiusSquared of 26 of each other. Each robot will have a sight radius and an attack radius, and these values will be expressed using these squared distance values.</p>
+<p><a name="bcd12"></a><br/></p>
+<h2 id="sensing-and-vision-bcd12">Sensing and Vision [bcd12]</h2>
+<hr/>
+<p>A robot can 'sense' a square if the square is within the robot's sight range. A robot can 'sense' Robot Two if it can sense Robot Two's square. Vision is NOT shared between robots, so Team A Robot One cannot necessarily sense info about robots in sight range of Team A Robot Two.</p>
+<p>Sensing range is measured in squared units (Euclidean distance squared). Archons have sight range 35 (they can see within sqrt(35) units). Scouts have sight range 53. All other robots have sight range 24.</p>
+<p>Note that zombies can sense player-controlled units wherever they are on the map.</p>
+<p>The rubble amount and amount of parts on a map square can only be sensed when that map square is within your sight range. You can also check whether a tile is on the map with <code>onTheMap()</code>.</p>
+<p>Sensing info on a robot includes the robot's location, delays, its team, its type, its health, its infection status, and more. See the <code>RobotInfo</code> Java documentation for more details, as well as the <code>senseNearbyRobots()</code> method. There are a number of other useful sensing methods which are mentioned in the documentation (<code>senseHostileRobots()</code>, <code>canSense()</code>, <code>senseRobot()</code>, <code>senseRobotAtLocation()</code>, etc.).</p>
+<p><a name="bcd13"></a><br/></p>
+<h2 id="victory-and-tiebreaks-bcd13">Victory and Tiebreaks [bcd13]</h2>
+<hr/>
+<p>A team whose last Archon is destroyed immediately loses (and conversely, a team who destroys the opponent's last Archon immediately wins!).</p>
+<p>Games must end in finite amounts of time. We assume that waves of increasingly-numerous and increasingly-powerful zombies will generally ensure this. However, if the game has not ended by turn 3000, it will be decided by the following tiebreakers:</p>
+<ol>
+<li>Number of Archons controlled</li>
+<li>Total Archon health</li>
+<li>Sum of part stockpile plus part costs of all surviving robots</li>
+<li>Highest Archon ID</li>
+</ol>
+<p><a name="bcd14"></a><br/></p>
+<h2 id="actions-and-delays-bcd14">Actions and Delays [bcd14]</h2>
+<hr/>
+<p>Robots can perform 'actions' to interact with the game world, and some cannot be performed multiple times in a single turn or short period of time.
+These actions are:</p>
+<h4 id="attacking">Attacking</h4>
+<p>Attacking can only be done when the robot's weapon delay is &lt;1 (which can be checked using the <code>isWeaponReady()</code> method), and can be performed by calling the <code>attackLocation()</code> method. This deals damage to the unit on the targeted square, if the square is within the robot's attack range.</p>
+<p>This increases core delay up to the robot type's COOLDOWN<em>DELAY and increases weapon delay up to the robot's ATTACK</em>DELAY.</p>
+<h4 id="moving">Moving</h4>
+<p>Moving can only be done when the robot's core delay is &lt;1 (which can be checked using the <code>isCoreReady()</code> method), and can be performed by calling the <code>move()</code> method. This moves the unit in the specified direction. If you wish to check whether a move is valid, you can use the <code>canMove()</code> method.</p>
+<p>This increases core delay up to the robot type's MOVEMENT<em>DELAY and increases weapon delay up to the robot's COOLDOWN</em>DELAY.</p>
+<h4 id="clearing-rubble">Clearing Rubble</h4>
+<p>Clearing rubble can only be done when the robot's core delay is &lt;1 (which can be checked using the <code>isCoreReady()</code> method), and can be performed by calling the <code>clearRubble()</code> method. This clears rubble off of the square in the specified direction (a direction of NONE will result in clearing rubble from the robot's current location).</p>
+<p>This sets core delay to the robot type's MOVEMENT<em>DELAY and sets weapon delay to the maximum of the robot's COOLDOWN</em>DELAY and it’s current value.</p>
+<h4 id="constructing">Constructing</h4>
+<p>Archons can construct other robots, but only when the Archon's coreDelay is &lt;1 (<code>isCoreReady()</code>). Construction can be performed by calling the <code>build()</code> method. This deducts the part cost of the robot from the player's stockpile, then creates one robot of the specified type in the specified direction. The Archon's delays are increased by the turn cost of the spawned robot type. The <code>hasBuildRequirements()</code> and <code>canBuild()</code> methods can be used to check whether a construction is legal.</p>
+<h4 id="messaging-and-signaling">Messaging and signaling</h4>
+<p>All robots can send signals using <code>broadcastSignal</code> (or <code>broadcastMessageSignal</code> for scouts and archons) to a specified range. You can send signals regardless of your delays, but sending signals will increase your delays.</p>
+<h4 id="repairing">Repairing</h4>
+<p>Archons can repair one non-Archon robot within their attack range per turn. This can be performed by calling the <code>repair()</code> method. This increases the health of the robot that is repaired by 1. It does not interact with weapon delay or core delay.</p>
+<h4 id="activating">Activating</h4>
+<p>Archons can activate and take control of neutral units on adjacent squares. This can be performed using the <code>activate()</code> method, but only when the Archon's core delay is &lt;1. This increases core delay by the Archon's MOVEMENT_DELAY.</p>
+<h4 id="disintegrating">Disintegrating</h4>
+<p>Any robot can call the <code>disintegrate()</code> method. This immediately destroys the robot that calls it (spawning a zombie if that robot was infected).</p>
+<h3 id="explanation-of-delays">Explanation of Delays</h3>
+<h4 id="tldr-version">TL;DR version</h4>
+<p>Each type of unit has an associated fixed movement delay and fixed attack delay. Roughly put, units can only move once every (MOVE<em>DELAY) turns and can only attack once every (ATTACK</em>DELAY) turns. In addition, a robot cannot do anything for (COOLDOWN_DELAY) turns after it moves or attacks.</p>
+<h4 id="detailed-version">Detailed version</h4>
+<p>The rest of this section details the exact implementation of delays. It may be complicated and is not fully necessary for writing a bot.</p>
+<p>Each individual robot has two changing delay counters: a core delay and a weapon delay. Delays are (possibly fractional) numbers that represent some amount of time that must pass before an action can be taken. Weapon delay pertains to the action of attacking, while core delay pertains to all other actions (moving, clearing rubble, and activating for Archons). Specifically, these actions cannot be performed unless the associated delay is &lt;1. Normally, both delays automatically decrease by 1.0 per turn down to a minimum of 0. However, using excessive bytecode causes delays to decrement slower than usual. Specifically, a robot’s delays decrement by 1.0 - 0.3 * (max(0, U + 8000 - M)/8000)^1.5 per turn, where M is the robot’s bytecode maximum and U is the number of bytecodes used that turn. Several key points are:</p>
+<p>Using max bytecodes every turn will cause delays to decrement by 0.7 per turn, resulting in an action only once every 1.42 turns (instead of once every 1.00 turns). This is very significant!
+Going 4000 under the bytecode limit every turn will cause delays to decrement by 0.925 per turn, resulting in an action only once every 1.12 turns. This is not too bad.
+Staying 8000 under the bytecode limit will result in no actiondelay penalties.</p>
+<p>Delays increase when actions are performed. Naturally, attacking increases weapon delay and moving/clearing/activating increases core delay. Attacking increases the weapon delay of the robot by the ATTACK<em>DELAY of the unit type. Similarly, moving or clearing increases the core delay of the robot by the MOVEMENT</em>DELAY of the unit type (1.4*MOVEMENT<em>DELAY if the movement was in a diagonal direction). However, attacking can also increase core delay up to the COOLDOWN</em>DELAY of the unit type, and moving can increase the weapon delay of the robot up to the COOLDOWN_DELAY of the unit type. This means that attacking and movement are not completely independent of each other, and that units must wait some turns after attacking in order to move, or vice versa. Movement onto a square with too much rubble doubles both the core and weapon delay increases from that move.</p>
+<p>In other words:
+- Attacking means that a robot must wait ATTACK<em>DELAY turns before attacking again, and at least COOLDOWN</em>DELAY turns before moving.
+- Moving means that a robot must wait MOVE<em>DELAY turns before moving again, and at least COOLDOWN</em>DELAY turns before attacking.</p>
+<p>We can also look at the delays from another perspective:
+- If a robot wants to attack, it must have not attacked for ATTACK<em>DELAY turns and must have not moved for COOLDOWN</em>DELAY turns.
+- If a robot wants to move, it must have not moved for MOVE<em>DELAY turns and must have not attacked for COOLDOWN</em>DELAY turns.</p>
+<p><a name="bcd15"></a><br/></p>
+<h2 id="player-robots-in-depth-bcd15">Player Robots In-Depth [bcd15]</h2>
+<hr/>
+<h4 id="all-robots">All robots</h4>
+<ul>
+<li>All robots except the Archon, Scout, and TTM can attack.</li>
+<li>All robots except can send basic signals. Archons and Scouts can send message signals.</li>
+<li>Attack and sight ranges are squared. A sight range of 36 means the robot can see a MapLocation 6 tiles away.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Cost</th>
+<th>HP</th>
+<th>Atk</th>
+<th>Atk Range</th>
+<th>Sight Range</th>
+<th>MD</th>
+<th>AD</th>
+<th>CD</th>
+<th>Zombie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archon</td>
+<td>Can't be built</td>
+<td>1000</td>
+<td>n/a</td>
+<td>24</td>
+<td>35</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>Big</td>
+</tr>
+<tr>
+<td>Scout</td>
+<td>25 parts, 20 turns</td>
+<td>80</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>53</td>
+<td>1.4</td>
+<td>n/a</td>
+<td>1</td>
+<td>Fast</td>
+</tr>
+<tr>
+<td>Soldier</td>
+<td>30 parts, 12 turns</td>
+<td>60</td>
+<td>4</td>
+<td>13</td>
+<td>24</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Guard</td>
+<td>30 parts, 10 turns</td>
+<td>145*</td>
+<td>1.5</td>
+<td>2</td>
+<td>24</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>Standard</td>
+</tr>
+<tr>
+<td>Viper</td>
+<td>120 parts, 30 turns</td>
+<td>120</td>
+<td>2*</td>
+<td>20</td>
+<td>24</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>Ranged</td>
+</tr>
+<tr>
+<td>Turret</td>
+<td>130 parts, 25 turns</td>
+<td>100</td>
+<td>13</td>
+<td>40*</td>
+<td>24</td>
+<td>n/a</td>
+<td>3</td>
+<td>3</td>
+<td>Ranged</td>
+</tr>
+<tr>
+<td>TTM</td>
+<td>10 turns*</td>
+<td>100</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>24</td>
+<td>2</td>
+<td>n/a</td>
+<td>2</td>
+<td>Ranged</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>indicates some kind of special mechanic. See below for details.</li>
+</ul>
+<h3 id="unique-unit-abilities">Unique unit abilities:</h3>
+<h4 id="archon-2">Archon:</h4>
+<ul>
+<li>Can construct other non-Archon robots.</li>
+<li>Can repair other robots within attack range.</li>
+<li>Can activate adjacent neutral robots.</li>
+<li>Can pick up part caches.</li>
+<li>Can send message signals.</li>
+</ul>
+<h4 id="scout-2">Scout</h4>
+<ul>
+<li>Can send message signals.</li>
+<li>Can move over any amount of rubble and does not suffer actiondelay penalties from rubble.</li>
+</ul>
+<h4 id="guard-2">Guard</h4>
+<ul>
+<li>Attack doubles (to 3) against zombies.</li>
+<li>Guards block 4 damage from any attack that would deal more than 10 damage to them.</li>
+</ul>
+<h4 id="viper-2">Viper</h4>
+<ul>
+<li>Any player-controlled or neutral robot that a Viper attacks is infected for twenty turns. The infected robot takes 2 damage each turn, and becomes a zombie if destroyed while infected.</li>
+<li>A Viper's attack itself deals 2 damage, and the infection is applied immediately. If the target is already infected, the infection duration is refreshed.</li>
+</ul>
+<h4 id="turret-2">Turret</h4>
+<ul>
+<li>Turrets cannot attack any square within 5 range (square units).</li>
+<li>Turrets can <code>pack()</code>. This immediately turns the Turret into a TTM, but adds 10 to both weapon and core delays. ID, health, and infection status are retained.</li>
+<li>Robots destroyed by a turret drop one-third as much rubble as they ordinarily would.</li>
+</ul>
+<h4 id="ttm-2">TTM</h4>
+<ul>
+<li>TTMs can <code>unpack()</code>. This immediately turns the TTM into a Turret, but adds 10 to both weapon and core delays. ID, health, and infection status are retained.</li>
+</ul>
+<p><a name="bcd16"></a><br/></p>
+<h2 id="zombie-robots-and-dens-in-depth-bcd16">Zombie Robots and Dens In-Depth [bcd16]</h2>
+<hr/>
+<h3 id="zombies">Zombies</h3>
+<ul>
+<li>Note that while Dens are part of the zombie faction, Dens are not technically considered 'zombies' themselves. We use ‘zombies’ to refer to only the mobile units spawned from Dens. Therefore, anything said about 'zombies' does not apply to Dens.</li>
+</ul>
+<p>All Zombies run the same code on each turn. Pseudocode is as follows:</p>
+<ul>
+<li>Locate the nearest player-controlled robot by Euclidean distance. If there are ties, select one pseudorandomly. Call this robot the 'target'.</li>
+<li>If the target is within attack range, attack it if the zombie’s weapon delay is &lt;1 and end the zombie's turn.</li>
+<li>If the zombie's core delay is &lt;1, check the direction of the target (using Location.directionTo()). Call this direction the 'target direction'. If this direction is not blocked, move in that direction.
+<ul>
+<li>If the direction is blocked, randomly check a 45-degree-clockwise rotation of the target direction or a 45-degree-counterclockwise rotation. Move in this direction if possible.</li>
+<li>If the previous direction was also blocked, try the other rotation.</li>
+<li>If all three directions were blocked, then check in the original target direction. If the target direction is blocked by rubble, clear the rubble. If the target direction is blocked by a neutral robot, attack the neutral robot.</li>
+</ul></li>
+<li>End the zombie's turn.</li>
+</ul>
+<p>Any non-zombie robot attacked by a zombie will become infected for 10 turns. If a robot dies while infected, it becomes a zombie (the type of zombie depends on the robot's original type).</p>
+<p>In addition, you can get the zombie spawn schedule using <code>rc.getZombieSpawnSchedule()</code> method. The zombie spawns vary widely across maps. Checking the schedule may be important for determining strategy!</p>
+<h2 id="outbreak-mechanics">Outbreak Mechanics</h2>
+<p>The base statistics of the zombie robots are given below.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>HP*</th>
+<th>Attack*</th>
+<th>Attack Range</th>
+<th>MD</th>
+<th>AD</th>
+<th>CD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td>60</td>
+<td>2.5</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ranged</td>
+<td>60</td>
+<td>3</td>
+<td>13</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Fast</td>
+<td>80</td>
+<td>3</td>
+<td>2</td>
+<td>1.4</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Big</td>
+<td>500</td>
+<td>25</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The HP and attack values of zombies spawned in wave N are equal to the base values multiplied by the outbreak multiplier. The first outbreak level, starting at turn 0, is level 1, and the level increases by one every 300 turns. For levels 9 and past, the multiplier increases by 1.0 every subsequent level.</p>
+<table>
+<thead>
+<tr>
+<th>Outbreak</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiplier</td>
+<td>1.00</td>
+<td>1.10</td>
+<td>1.20</td>
+<td>1.30</td>
+<td>1.50</td>
+<td>1.70</td>
+<td>2.00</td>
+<td>2.30</td>
+<td>2.60</td>
+<td>3.00</td>
+</tr>
+</tbody>
+</table>
+<p>Keep in mind that outbreak level increases have nothing to do when zombies are spawned - they just determine the strength of zombies that do get spawned.</p>
+<h3 id="dens">Dens</h3>
+<p>Dens have 2000 hp and do not move. However, they are the points at which zombies spawn.</p>
+<h2 id="zombie-spawning-mechanics">Zombie Spawning Mechanics</h2>
+<p>Each map will specify certain rounds in which zombies are spawned, along with the numbers of each type of zombie to be spawned during that round. When the round for a spawn arrives, the zombies to be spawned will be equally and symmetrically distributed across the map's den locations (regardless of what dens are currently still alive). Note that this implies that certain dens may receive different numbers or types of zombies than other dens - for example, if there are only 4 dens but 6 zombies are to be spawned. After distribution, zombies corresponding to currently-living dens will be spawned onto the map. Therefore, destroying dens reduces the number of zombies spawned.</p>
+<p>When a zombie is spawned, it will be placed on a random location adjacent to the den's location, unless all such locations are occupied by robots. If this is the case, the zombie will be placed in a den-specific queue to be spawned. Each turn that the den's queue is not empty, all non-zombie robots adjacent to the den will take 10 damage each. Following that, if there are any open adjacent spaces, as many zombies as possible will be spawned to them.</p>
+<p>Note that spawning rounds are map-dependent and may not coincide with changes in outbreak levels.</p>
+<p>Any player that destroys a den will be immediately rewarded with 200 parts.</p>
+<p><a name="bcd17"></a><br/></p>
+<h2 id="getting-help-bcd17">Getting Help [bcd17]</h2>
+<hr/>
+<p>We have both a forum (https://www.battlecode.org/forum) and an IRC Channel (#battlecode on irc.freenode.net, or visit http://irc.lc/freenode/battlecode). Hang out and chat with us -- we're friendly!</p>
+<p><a name="bcd18"></a><br/></p>
+<h2 id="disclaimers-bcd18">Disclaimers [bcd18]</h2>
+<hr/>
+<p>We have done our best to test and balance the properties of the Battlecode world. Inevitably, however, we will need to make adjustments in the interest of having a fair competition that allows a variety of creative strategies. We will endeavor to keep these changes to a minimum, and release them as early as possible. All changes will be carefully documented in the Changelog.</p>
+<p>Despite our best efforts, there may be bugs or exploits that allow players to operate outside the spirit of the competition. Using such exploits for the tournament or scrimmage will result in immediate disqualification and/or withholding of prizes, at the discretion of the devs. Such exploits might include, but are not limited to, robot communication using means other than signals, bypassing the bytecode limit, or terminating the game engine. If you are not sure what qualifies as "in the spirit of the competition", ask the devs before submitting your code.</p>
+<p><a name="bcd19"></a><br/></p>
+<h2 id="appendix-a-javadocs-and-other-references-bcd19">Appendix A: Javadocs and Other References [bcd19]</h2>
+<hr/>
+<p>Javadocs can be found <a href="https://www.battlecode.org/contestants/releases/" rel="noopener noreferrer" target="_blank">here</a>, included in the software distribution. Here, you'll find everything you need, as well as some helpful methods that might not be mentioned above.</p>
+<p>The javadocs include the values of the game constants and robot attributes. Look in <code>GameConstants</code> for specific constants related to the whole game (such as the part generation per round) and look in <code>RobotType</code> for stats relating to a specific robot type.</p>
+<p>For instructions on installation and how to use the client (keyboard shortcuts, etc.), please visit <a href="https://github.com/battlecode/battlecode-scaffold/blob/master/README.md" rel="noopener noreferrer" target="_blank">this page</a>.</p>
+<p>MethodCosts.txt, AllowedPackages.txt, and DisallowedPackages.txt can be found <a href="https://github.com/battlecode/battlecode-server-2016/tree/master/src/main/battlecode/instrumenter/bytecode/resources" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p>The XML for maps can be found <a href="https://github.com/battlecode/battlecode-server-2016/tree/master/src/main/battlecode/world/resources" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<h3 id="sample-player">Sample Player</h3>
+<p>Examplefuncsplayer, a very simple player that performs various game actions, is included with battlecode. It includes helpful comments and is a template by which a new player can figure out what RobotPlayer files should look like.</p>
+<p><a name="bcd20"></a><br/></p>
+<h2 id="appendix-b-more-in-depth-mechanics-bcd20">Appendix B: More In-depth Mechanics [bcd20]</h2>
+<hr/>
+<h3 id="team-memory">Team Memory</h3>
+<p>Official matches will usually be sets of multiple games. Each team can save a small amount of information (<code>GameConstants.TEAM_MEMORY_LENGTH</code> longs) for the next game using the function <code>setTeamMemory()</code>. This information may be retrieved using <code>getTeamMemory()</code>. If there was no previous game in the match, or no information was saved, then the memory will be filled with zeros.</p>
+<h3 id="execution-order">Execution Order</h3>
+<p>Unlike previous years, actions are performed instantaneously this year! This makes execution much more intuitive and understandable. Note that your robot may change locations during a turn, so if you're calling a move() method or some other action, previously-stored data may be out-of-date.</p>
+<p>The game is divided into rounds, and within each round, every robot gets a turn, one robot at a time. The order the robots get their turns is equal to the order in which they were spawned. This also means that if a robot builds another robot during a round, the new robot will get a turn later in that round. Methods such as <code>senseNearbyRobots()</code> will return (visible) robots ordered by execution order.</p>
+<h3 id="timing">Timing</h3>
+<p>Each robot is allowed a certain amount of computation each round. Computation is measured in terms of Java bytecodes, the atomic instructions of compiled Java code. Individual bytecodes are simple instructions such as "subtract" or "get field", and a single line of code generally contains several bytecodes. (For details see http://en.wikipedia.org/wiki/Java_bytecode) Each round, every player runs a number of bytecodes determined by the robot's individual properties. When a robot hits the bytecode limit, its computation is paused while other robots get to do their computation for the same round or the next round. On the next round, the robot's computation is resumed exactly where it left off. Thus, to the robot's code, the round change is invisible. Nothing will jump out and shout at the robot when a round ends.</p>
+<h3 id="monitoring">Monitoring</h3>
+<p>The Clock class provides a way to identify the current round ( <code>rc.getRoundNum()</code> ), and how many bytecodes have been executed during the current round ( <code>Clock.getBytecodeNum()</code> ).</p>
+<h3 id="gameactionexceptions">GameActionExceptions</h3>
+<p>GameActionExceptions are thrown when something cannot be done. It is often the result of uncertainty about the game world, or an unexpected round change in your code. Thus, you must write your player defensively and handle GameActionExceptions judiciously. You should also be prepared for any ability to fail and make sure that this has as little effect as possible on the control flow of your program.</p>
+<p>Exceptions cause a bytecode penalty of 500 bytecodes. Unhandled exceptions cause your robot to explode.</p>
+<h3 id="java-language-usage">Java Language Usage</h3>
+<p>The next few sections deal with some of the mechanics of how your players are run in the game engine, including bytecode-counting, library restrictions, etc.</p>
+<p>Players may use classes from any of the packages listed in AllowedPackages.txt, except for classes listed in DisallowedPackages.txt. These files can be found <a href="https://github.com/battlecode/battlecode-server-2016/tree/master/src/main/battlecode/instrumenter/bytecode/resources" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p>Furthermore, the following restrictions apply:</p>
+<p><code>Object.wait</code>, <code>Object.notify</code>, <code>Object.notifyAll</code>, <code>Class.forName</code>, and <code>String.intern</code> are not allowed.
+<code>java.lang.System</code> only supports <code>out</code>, <code>arraycopy</code>, and <code>getProperty</code>. Furthermore, <code>getProperty</code> can only be used to get properties with names beginning with "bc.testing."
+<code>java.io.PrintStream</code> may not be used to open files.</p>
+<p>Note that violating any of the above restrictions will cause the robots to self-destruct when run, even if the source files compile without problems.</p>
+<h3 id="bytecode-costs">Bytecode costs</h3>
+<p>Classes in <code>java.util</code>, <code>java.math</code>, and scala and their subpackages are bytecode counted as if they were your own code. The following functions in <code>java.lang</code> are also bytecode counted as if they were your own code.</p>
+<pre><code>Math.random
+StrictMath.random
+String.matches
+String.replaceAll
+String.replaceFirst
+String.split
+</code></pre>
+<p>The function <code>System.arraycopy</code> costs one bytecode for each element copied. All other functions have a fixed bytecode cost. These costs are listed in the <a href="https://github.com/battlecode/battlecode-server-2016/tree/master/src/main/battlecode/instrumenter/bytecode/resources" rel="noopener noreferrer" target="_blank"><code>MethodCosts.txt</code> file</a>. Methods not listed are free. The bytecode costs of battlecode.common functions are also listed in the javadoc.</p>
+<p>Basic operations like integer comparison and array indexing cost small numbers of bytecodes each.</p>
+<h3 id="memory-usage">Memory Usage</h3>
+<p>Robots must keep their memory usage reasonable. If a robot uses more than 8 Mb of heap space during a tournament or scrimmage match, the robot may explode.</p>
+<h3 id="debugging">Debugging</h3>
+<p>This section describes some of the features of the game engine intended to make debugging somewhat less painful. Debug mode reveals valuable information about robots at development time but will be turned off for scrimmages and real tournaments.</p>
+<h4 id="systemout">System.out</h4>
+<p>Any output that your robots print to System.out is directed to the output stream of the Battlecode engine, prefixed with information about the robot.</p>
+<h4 id="indicator-items-and-control-bits">Indicator Items and Control Bits</h4>
+<p>You'll find that your primary source of debugging is setting one of 3 indicator strings that are viewable in the client.  Unlike System.out which is not synchronized to match execution (as the engine precomputes the game faster than the client views it), Indicator strings are synchronized to the round number and can be used for debugging complex robot behaviors.</p>
+<p>Use <code>setIndicatorString(int,String)</code> to change a robot's indicator string. The are viewable in the top right corner of the client when the robot is selected. Indicator strings maintain value until they are changed.</p>
+<p>In addition, there exist <code>setIndicatorDot()</code> and <code>setIndicatorLine()</code>, which draw visuals on the map when the robot is selected. Second, the user can manually set a long for each robot, which the robot can query using <code>getControlBits()</code>.</p>
+<h4 id="debug-methods">Debug Methods</h4>
+<p>The game engine has a feature that allows you to separate out debugging code that is unimportant to your player's performance in the tournament. Methods that have names beginning with <code>debug_</code> and that have a void return type are given special status. By default, these methods are skipped during execution of the player. When <code>bc.engine.debug-methods</code> is set to true, however, these methods are executed normally except that they do not count against your robot's bytecode limit. Code that prepares the arguments to such a method may consume bytecodes, but the body of the method and any methods that it invokes are not counted.</p>
+<p>To turn on debug methods (and have debug methods execute normally but with no bytecode cost), include a line in your bc.conf like this:</p>
+<pre><code>bc.engine.debug-methods=true
+</code></pre>
+<p>By default, debug methods are turned off and the property is set to false. During tournaments and scrimmages, debug methods will always be turned off and debug methods will never execute.</p>
+<h4 id="system-properties">System Properties</h4>
+<p>Your robot can read system properties whose names begin with "bc.testing.". You can set a property by adding a line to bc.conf like this:</p>
+<pre><code>bc.testing.team-a-strategy=experimental
+</code></pre>
+<p>You can check the value of the property like this:</p>
+<div>
+<pre><span></span><code><span>String</span><span> </span><span>strategy</span><span> </span><span>=</span><span> </span><span>System</span><span>.</span><span>getProperty</span><span>(</span><span>"bc.testing.team-a-strategy"</span><span>);</span>
+</code></pre>
+</div>
+<p><a name="bcd21"></a><br/></p>
+<h2 id="appendix-c-map-xml-bcd21">Appendix C: Map XML [bcd21]</h2>
+<hr/>
+<p>Maps are presented as XML files. </p>
+<ul>
+<li>The <code>&lt;game-map&gt;</code> tag defines key properties of the map, including width, height, coordinates of the top-left square, random number generator seed, number of rounds (always 3000 for this year) and map name.</li>
+<li>The <code>&lt;initial-rubble&gt;</code> tag is a matrix of values that specifies the starting rubble values for each square of the map.</li>
+<li>The <code>&lt;initial-parts&gt;</code> tag is similar, but for parts.</li>
+<li>The <code>&lt;zombieSpawnSchedule&gt;</code> tag lists a number of  tags. Each  tag specifies a round number and a set of zombies to be spawned. As you might expect, at the specified round, the map will spawn the specified zombies evenly distributed around the map’s zombie dens. For the sake of symmetry, zombies should always be spawned in even numbers.</li>
+<li>The <code>&lt;initialRobots&gt;</code> tag lists a number of ’s. Each  tag specifies a robot and a location. The map begins with these robots spawned at the given locations. In legal map files, the only robots that will start on the map are Archons, Zombie Dens, and robots belonging to the Neutral faction.</li>
+</ul>
+<p>Note that there is little reason to edit the xml files directly! Battlecode 2016 comes with a visual map editor that is much easier to manipulate and automatically takes care of symmetry. It can be accessed from the terminal using the command <code>ant mapeditor</code> or by running <code>Map Editor</code> using your IDE.</p>
+<p>If you make your own maps, make a <code>maps/</code> folder in your scaffold and put the XML files there.</p>
+<p><a name="bcd22"></a><br/></p>
+<h2 id="appendix-s-single-player-mode-zombie-armageddon-bcd22">Appendix S: Single-player Mode (Zombie Armageddon) [bcd22]</h2>
+<hr/>
+<p>!?</p>
+<p>This year we have a special game mode, and the winner of the tournament in this game mode will get a separate prize. Read more <a href="http://s3.amazonaws.com/battlecode-releases-2016/releases/specs-armageddon.html" rel="noopener noreferrer" target="_blank">here</a>.</p>
+<p><a name="bcd99"></a><br/></p>
+<h2 id="changelog-bcd99">Changelog [bcd99]</h2>
+<hr/>
+<ul>
+<li>0.0.0 (1/4/16) - Initial release.</li>
+<li>0.0.1 (1/4/16) - Actual release.</li>
+<li>0.0.2 (1/4/16) - The release, for real this time.</li>
+<li>0.0.3 (1/5/16) - Bug fixes. <em>BACKWARDS INCOMPATIBLE</em>
+<ul>
+<li>Fix specs to be consistent with game (stats of various units, ranged zombie infection does not deal damage)</li>
+<li>Fix bug: you can now use ZombieSpawnSchedule without any problems. However, the API has changed. <em>Backwards Incompatible</em></li>
+<li>Fix bug: <code>canSense</code>, <code>senseNearbyRobots</code>, and <code>senseRobot</code> should properly not sense allied robots out of sight range</li>
+<li>A few client fixes. The R hotkey should work now.</li>
+<li>Zombie dens correctly spawn with 2000 HP.</li>
+<li>Archons can no longer build zombies!?!</li>
+<li>Added new methods for sensing your own infection status and senseHostileRobots.</li>
+<li>Turrets and TTM now get 10000 bytecode per turn, and turrets correctly cannot attack units 5 square units away.</li>
+<li>Improve documentation and clarify specs in a few places.</li>
+</ul></li>
+<li>0.0.4 (1/7/16) - Some game changes and bug fixes.
+<ul>
+<li>Match files were getting too large (think 60MB) due to the high round limit and large numbers of robots on the map. As such, we increased the part costs of all player-controlled robots to keep robot numbers down. In addition, the health of most player-controlled robots were increased.
+<ul>
+<li>Changed the formula for passive part generation. Now, both players receive a flat 2 parts per turn, minus 0.01 parts per robot owned (this does not go negative). Zombie dens reward 200 parts now instead of 300.</li>
+<li>From now on, maps will have between one to four archons per map (previously stated to be three to six). All current maps are still legal.</li>
+<li>Each robot can send at most 5 basic signals and 20 message signals per round, and a robot's signal queue will not exceed 1000 signals.</li>
+<li>Added methods <code>getRobotCount</code>, <code>getBasicSignalCount</code>, and <code>getMessageSignalCount</code>.</li>
+</ul></li>
+<li>Turret attack reduced from 18 to 14.</li>
+<li>Ranged zombie health increased from 40 to 60.</li>
+<li>Fix bugs:
+<ul>
+<li>Java 8 lambdas and method references now work correctly.</li>
+<li>Disabled classes are now properly disabled.</li>
+<li>Correct malformed match files occasionally being written when more than one match was run in sequence.</li>
+<li>You can use Random() properly now.</li>
+</ul></li>
+</ul></li>
+<li>0.0.5 (1/11/16) - Bug fixes and client improvements.
+<ul>
+<li>Client update.</li>
+<li>Add method <code>sensePartLocations()</code> to sense nearby locations with parts.</li>
+<li>Fix bugs:
+<ul>
+<li>Properly count bytecodes in static initializers.</li>
+<li>rc.resign() and rc.disintegrate() now work.</li>
+<li>Properly throw exception when trying to clear rubble off map.</li>
+<li>Enable bc.testing system properties.</li>
+<li>Bytecode correctly overflows between turns.</li>
+<li>Turret transformation delay is now a game constant.</li>
+</ul></li>
+</ul></li>
+<li>0.0.6 (1/11/16) - Single bug fix
+<ul>
+<li>Don't accumulate available bytecode over multiple turns.</li>
+</ul></li>
+<li>0.1.0 (1/13/16) - Post-sprint changes and releases
+<ul>
+<li>Sprint tournament maps
+<ul>
+<li>Some of the maps in the sprint tournament had excessively powerful zombie spawns. The zombie spawns on the maps boxy.xml, factory.xml, collision.xml, farm.xml, streets.xml, barred.xml, and goodies.xml have been significantly reduced from the versions used in the sprint tournament. In particular, big zombie numbers have been slashed. Some zombie spawns on other maps have also been tweaked.
+<ul>
+<li>The sprint tournament was a low-stakes chance for us to experiment with zombie spawns. It's very difficult to quantify these things and thus very difficult to give definite constraints, but all future maps will have what we believe are 'reasonable' zombie spawns. No spawn schedule will be 'harder' than the hardest released sprint map (for example, the released version of factory.xml). In addition, the great majority of future spawn schedules will be identical or almost identical to a schedule in an already-released map.</li>
+<li>In the future, released maps will also be subject to the following conditions (these do not necessarily hold for all of the sprint tournament maps):
+<ul>
+<li>No square will start with more than 1,000,000 rubble.</li>
+<li>Each zombie den will be at least 30% closer (in terms of radiusSquared) to one team's closest archon than to the other team's closest archon.</li>
+<li>There will be no more than 4 neutral archons on the map.</li>
+<li>Maps will be no larger than 80x80.</li>
+</ul></li>
+<li>Please keep in mind that some maps are designed not to be 'survivable' to turn 3000.</li>
+</ul></li>
+</ul></li>
+<li>Gameplay changes
+<ul>
+<li>Robots will now be able to sense the initial locations of all your archons or opponent archons (the locations that the opponent archons started the game in): use <code>getInitialArchonLocations()</code></li>
+</ul></li>
+<li>Balance changes
+<ul>
+<li>Turret attack severely decreased from 14 to 13</li>
+<li>Turret part cost severely increased from 125 to 130</li>
+<li>Soldier turn cost increased from 10 to 12</li>
+<li>Viper range increased from 13 to 20</li>
+<li>Viper cost decreased from 150 to 120</li>
+<li>Bigzombie move delay increased from 3 to 4</li>
+<li>Bigzombie cooldown delay increased from 1 to 2</li>
+<li>Guards now block 4 damage from any attack that would deal more than 10 damage to them</li>
+<li>Guard hp decreased from 150 to 145</li>
+<li>Scout part cost decreased from 40 to 25</li>
+<li>Scout turn cost increased from 15 to 20</li>
+<li>Scout hp decreased from 100 to 80</li>
+</ul></li>
+<li>Bugfixes
+<ul>
+<li>TTM part cost now listed as 130 to match Turret part costs. This affects the GUI display of unit cost and can also potentially affect the part tiebreaker.</li>
+<li>Archons now automatically pick up parts on their initial locations.</li>
+</ul></li>
+</ul></li>
+<li>0.1.1 (1/15/16) - Fix bugs:
+<ul>
+<li>(Important) Previously, zombie dens were occasionally not spawning the correct number of zombies. Overall, the number of zombies spawned was less than what the map specified. This bug has been fixed, and the maps have been tweaked to keep the zombie spawns roughtly equivalent before and after the change.</li>
+<li>TTM/Turret transformations should be displayed properly on the client.</li>
+<li>Fix typos in maps barred, farm, and streets.</li>
+<li>The origin of the map will always have coordinates in the range [0, 500].</li>
+</ul></li>
+<li>0.2.0 (1/20/16) - Post-seeding changes and maps, plus important debug methods update:
+<ul>
+<li>Balance change: Turret attack range reduced from 48 to 40.</li>
+<li>Gameplay change: If a turret kills a robot, the robot only leaves 1/3 the amount of rubble it normally would.</li>
+<li>Fix client bug: a zombie's health bar will show percentage health remaining relative to its outbreak maximum health, not its base maximum health.</li>
+<li>The directions in which zombie dens spawn their zombies will now adhere to the map symmetry, making the game more fair for both teams.</li>
+<li><em>IMPORTANT</em>: any method whose name starts with <code>debug_</code> will no longer be executed. If you put <code>bc.engine.debug-methods=true</code> in your bc.conf file, then these methods will execute but cost no bytecode. During tournaments and scrimmages, the setting will always be false (debug methods will never run). See "Debug Methods" section for more details.</li>
+</ul></li>
+<li>0.2.1 (1/21/16) - Fixes important bugs with debug methods and loading maps.</li>
+<li>0.2.2 (1/23/16) - Two things:
+<ul>
+<li>In the case where there are multiple player-controlled robots tied for being the closest target, zombies now correctly pick a random target. This matches the description of zombie behavior in the specs. Previously, zombies broke ties by picking the first robot in its senseNearbyRobots() list.</li>
+<li>Clarify in documentation that methods like <code>senseNearbyRobots()</code> will return the list of robots in a consistent order (equivalent to execution order of robots).</li>
+</ul></li>
+<li>0.2.3 (1/27/16) - Add more resources to Zombie Armageddon sample map <code>boxy_armageddon.xml</code>.</li>
+<li>1.0.0 (2/2/16) - Release all maps.</li>
+</ul>
+
+  </main>
+</body>
+</html>
